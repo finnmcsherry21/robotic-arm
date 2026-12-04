@@ -1,0 +1,4 @@
+# Open CASCADE, the CAD library that reads STEP files.
+# The "novtk" build is enough: this check only measures geometry, it does not draw it.
+# Pinned so the result stays the same. Python 3.12.
+cadquery-ocp-novtk==7.9.3.1.1

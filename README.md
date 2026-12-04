@@ -1,1 +1,41 @@
-# robotic-arm
+# Robot arm
+
+Finn McSherry's 3D-printed robot arm.
+
+NEMA 17 stepper motors drive the joints. Each joint has a printed 19:1 cycloidal gearbox. The gearboxes use bearings and steel rods, and the rest of the structure is printed plastic.
+
+The later goal is to train the arm in Isaac Lab (a robot simulator) so it can slide and rotate a gripper around an upright cylinder.
+
+## Folders
+
+- `cad/` — SolidWorks files (the parts and assemblies you edit)
+- `step/` — STEP files exported from SolidWorks (these get checked automatically)
+- `sim/` — the Isaac Lab simulation, later
+- `bom/` — the parts list
+- `checks/` — the program that checks STEP files
+
+## How to upload a new version
+
+1. In SolidWorks, open the gearbox or the whole arm.
+2. Click **File > Save As**.
+3. Set the file type to **STEP AP242**.
+4. Save it into the `step` folder. Keep the parts separate when SolidWorks asks (do not merge everything into one solid).
+5. Open GitHub Desktop.
+6. The new STEP file shows up in the list of changes.
+7. Write a one-line note, for example `Update wrist gearbox`.
+8. Click **Commit to main**.
+9. Click **Push origin**.
+
+GitHub then runs a check called **STEP check**. On the website, open the **Actions** tab and click the latest run. The report at the top is in plain English.
+
+- A green check means no problems were found.
+- A red X means two parts collide, printed parts are closer than 0.15 mm, or a printed wall is thinner than 1.2 mm.
+- Bearings, pins, dowels, and steel rods are allowed to touch their holes. Name those parts so the name contains `bearing`, `608`, `6800`, `6705`, `688`, `MR`, `pin`, `dowel`, or `rod`.
+
+## Large files
+
+GitHub rejects a single file bigger than 100 MB. A normal gearbox STEP file is much smaller than that. If GitHub Desktop refuses the upload, export one gearbox at a time instead of the whole arm.
+
+## More detail
+
+The checker and its limits are described in `checks/README.md`.
