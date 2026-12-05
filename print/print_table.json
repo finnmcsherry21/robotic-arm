@@ -46,7 +46,7 @@
   "orientation": "as-is",
   "support": "none",
   "x_mm": 50.3,
-  "y_mm": 51.1,
+  "y_mm": 51.2,
   "z_mm": 23.4,
   "fits_P2S_A1": "yes",
   "note": "motor plate down"
@@ -156,6 +156,32 @@
   "note": "print with the main coupon, PLA and PETG"
  },
  {
+  "part": "calibration_coupon_gearbox",
+  "qty": 1,
+  "material": "PLA",
+  "profile": "STRONG",
+  "orientation": "as-is",
+  "support": "none",
+  "x_mm": 112.0,
+  "y_mm": 92.0,
+  "z_mm": 8.0,
+  "fits_P2S_A1": "yes",
+  "note": "print with the main coupon; check disc seat, pin holes, cam pegs, keyed hex and the 0.2 mm lobe gap (GEARBOX_VERIFICATION.md section 6)"
+ },
+ {
+  "part": "calibration_coupon_lobe_disc",
+  "qty": 1,
+  "material": "PLA",
+  "profile": "STRONG",
+  "orientation": "as-is",
+  "support": "none",
+  "x_mm": 24.1,
+  "y_mm": 13.9,
+  "z_mm": 10.0,
+  "fits_P2S_A1": "yes",
+  "note": "print with the gearbox coupon (100 % infill like the disc); fit into the ring sector"
+ },
+ {
   "part": "control_box_base",
   "qty": 1,
   "material": "PETG",
@@ -188,8 +214,8 @@
   "profile": "SOLID",
   "orientation": "as-is",
   "support": "none",
-  "x_mm": 52.2,
-  "y_mm": 52.3,
+  "x_mm": 52.3,
+  "y_mm": 52.4,
   "z_mm": 6.0,
   "fits_P2S_A1": "yes",
   "note": "flat, 100 %: the bearing seat is a grip fit on a thin ring"
@@ -253,8 +279,8 @@
   "profile": "SOLID",
   "orientation": "as-is",
   "support": "none",
-  "x_mm": 48.9,
-  "y_mm": 49.0,
+  "x_mm": 49.0,
+  "y_mm": 49.1,
   "z_mm": 6.0,
   "fits_P2S_A1": "yes",
   "note": "flat, 100 %: grip seat on thin ligaments"
@@ -312,6 +338,19 @@
   "note": "back face down"
  },
  {
+  "part": "drum_band",
+  "qty": 1,
+  "material": "PLA",
+  "profile": "STD",
+  "orientation": "as-is",
+  "support": "none",
+  "x_mm": 205.2,
+  "y_mm": 205.2,
+  "z_mm": 10.0,
+  "fits_P2S_A1": "yes",
+  "note": "orange accent band; slides over the drum top, VHB tape"
+ },
+ {
   "part": "fm_cap_20",
   "qty": 1,
   "material": "PLA",
@@ -358,7 +397,7 @@
   "orientation": "as-is",
   "support": "none",
   "x_mm": 35.4,
-  "y_mm": 64.5,
+  "y_mm": 64.6,
   "z_mm": 37.8,
   "fits_P2S_A1": "yes",
   "note": "print 2; rack down, teeth in XY"
@@ -383,8 +422,8 @@
   "profile": "GEAR",
   "orientation": "flip",
   "support": "none",
-  "x_mm": 40.2,
-  "y_mm": 40.1,
+  "x_mm": 40.0,
+  "y_mm": 39.9,
   "z_mm": 9.8,
   "fits_P2S_A1": "yes",
   "note": "gear face down"
@@ -448,8 +487,8 @@
   "profile": "GEAR",
   "orientation": "as-is",
   "support": "none",
-  "x_mm": 56.2,
-  "y_mm": 56.1,
+  "x_mm": 56.0,
+  "y_mm": 55.9,
   "z_mm": 9.6,
   "fits_P2S_A1": "yes",
   "note": "seam off the teeth"
@@ -518,6 +557,32 @@
   "z_mm": 9.3,
   "fits_P2S_A1": "yes",
   "note": "flat flange down, cone flange up; seam on a flange"
+ },
+ {
+  "part": "shell_forearm",
+  "qty": 2,
+  "material": "PLA",
+  "profile": "STD",
+  "orientation": "y-90",
+  "support": "none",
+  "x_mm": 32.0,
+  "y_mm": 38.0,
+  "z_mm": 3.0,
+  "fits_P2S_A1": "yes",
+  "note": "orange; print 2, outer face up; VHB tape"
+ },
+ {
+  "part": "shell_upper_arm",
+  "qty": 2,
+  "material": "PLA",
+  "profile": "STD",
+  "orientation": "y-90",
+  "support": "none",
+  "x_mm": 73.0,
+  "y_mm": 38.0,
+  "z_mm": 3.8,
+  "fits_P2S_A1": "yes",
+  "note": "orange; print 2, outer face up so the FM and chamfer stay clean; VHB tape"
  },
  {
   "part": "spring_anchor",
@@ -708,7 +773,7 @@
   "profile": "STRONG",
   "orientation": "as-is",
   "support": "build plate only",
-  "x_mm": 88.3,
+  "x_mm": 88.1,
   "y_mm": 65.0,
   "z_mm": 101.8,
   "fits_P2S_A1": "yes",

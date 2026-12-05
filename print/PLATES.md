@@ -15,8 +15,9 @@ Plates are 256 x 256 mm (P2S and A1). Each plate is one material and one profile
 | 9 | PLA | GEAR (FM_GEAR) | FM_j6_gear_servo, FM_gripper_pinion |
 | 10 | PLA | PULLEY (FM_PULLEY) | FM_j1_pulley_120T, FM_pulley_100T_J2, FM_pulley_60T_J3, FM_pulley_40T_J4 |
 | 11 | PLA | SOLID (FM_SOLID) | FM_cycL_disc x4, FM_cycS_disc x2, FM_gripper_jaw x2, FM_j2_spring_crank, FM_spring_yoke, FM_cycL_input_journal x2, FM_cycS_input_journal x2, FM_cycL_input_front x2, FM_cycS_input_front x2 |
-| 12 | PLA | STD (FM_STD) | FM_fm_cap_30 x2, FM_turret_clamp_ring, FM_fm_cap_20, FM_j3_encoder_bracket, FM_spring_idler_bracket_low, FM_spring_idler_bracket |
-| 13 | PLA | STRONG (FM_STRONG) | FM_turret_base, FM_wrist_frame, FM_J3_cheek_drive, FM_spring_anchor |
-| 14 | PLA | STRONG (FM_STRONG) | FM_J2_cheek_drive, FM_cycL_ring x2, FM_J4_cheek_drive, FM_turret_cheek_idle_J2, FM_j6_carrier |
-| 15 | PLA | STRONG (FM_STRONG) | FM_J5_cheek_drive, FM_cycL_flange x2, FM_turret_post, FM_upper_arm, FM_cycS_ring x2 |
-| 16 | PLA | STRONG (FM_STRONG) | FM_forearm, FM_wrist_yaw_body, FM_J2_motor_bracket, FM_J3_motor_bracket, FM_turret_boss_ring, FM_cycS_flange x2, FM_turret_bearing_spacer |
+| 12 | PLA | STD (FM_STD) | FM_drum_band, FM_fm_cap_20, FM_shell_forearm x2, FM_j3_encoder_bracket, FM_spring_idler_bracket_low, FM_spring_idler_bracket |
+| 13 | PLA | STD (FM_STD) | FM_fm_cap_30 x2, FM_turret_clamp_ring, FM_shell_upper_arm x2 |
+| 14 | PLA | STRONG (FM_STRONG) | FM_turret_base, FM_wrist_frame, FM_J3_cheek_drive, FM_spring_anchor |
+| 15 | PLA | STRONG (FM_STRONG) | FM_J2_cheek_drive, FM_cycL_ring x2, FM_J4_cheek_drive, FM_turret_cheek_idle_J2, FM_j6_carrier |
+| 16 | PLA | STRONG (FM_STRONG) | FM_J5_cheek_drive, FM_cycL_flange x2, FM_turret_post, FM_upper_arm, FM_cycS_ring x2 |
+| 17 | PLA | STRONG (FM_STRONG) | FM_forearm, FM_wrist_yaw_body, FM_J2_motor_bracket, FM_J3_motor_bracket, FM_turret_boss_ring, FM_cycS_flange x2, FM_turret_bearing_spacer |

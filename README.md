@@ -46,6 +46,7 @@ FM-6 is a complete 6-axis desktop arm with a gripper, built around your NEMA 17 
 
 **Open these first**
 1. `docs/verification/VERIFICATION_REPORT.md`: what was checked and the results
+   - `docs/verification/GEARBOX_VERIFICATION.md`: cycloid, belt, GT2 pulley and gear checks, compared against the exact curves
 2. `bom/BOM.md`: what to buy (owned vs to-buy)
 3. `docs/ASSEMBLY_ORDER.md`: build order
 4. `print/PRINT_GUIDE.md` and `print/PLATES.md`: what to print, in which material and orientation
@@ -57,3 +58,7 @@ FM-6 is a complete 6-axis desktop arm with a gripper, built around your NEMA 17 
 **Folders added:** `step/parts/` (part STEPs), `cad/fm_*.py` (CAD source, CadQuery 2.8), `solidworks/`, `urdf/`, `print/` (presets and guide; rebuild the STLs with `python cad/fm_print.py`), `docs/`, `calc/`, `electrical/`, `firmware/`, `software/`.
 
 **STEP check names:** magnets now count as press fits, like bearings. The thin-wall test is skipped for bought springs (`Spring_ext`), owned metal pulleys (`_owned`), GT2 belt pulleys (their teeth are about 1 mm wide by design) and the calibration coupons. Collisions and gaps are still checked for those parts.
+
+**Look:** dark grey links with orange side shells and an orange band round the base, with FM lettering. The shells and band are cosmetic and held on with M3x8 self-tapping screws. Renders are in `docs/renders/`; `docs/renders/compare_*.png` shows the earlier look next to the new one.
+
+**Print the gearbox coupons first:** `calibration_coupon_gearbox` and `calibration_coupon_lobe_disc` (see GEARBOX_VERIFICATION.md section 6).

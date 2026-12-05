@@ -9,7 +9,7 @@
 | E-stop 22 mm latching, 1NO+1NC | 22 mm mushroom | 1 | 0 | 1 | $7.35 | Harfington (https://www.harfington.com/products/p-1105166) |
 | GX16-8 aviation connector pair | GX16-8, solder cups | 1 | 0 | 1 | $6.80 | Harfington (https://www.harfington.com/products/p-1375237) |
 | Extension springs 1.2 x 10 x 115 mm, 8-pack | Harfington p-2034922 | 4 | 0 | 8 | $10.68 | Harfington (https://www.harfington.com/products/p-2034922) |
-| M3x8 socket head screws, 100 pcs | Uxcell 12.9 alloy steel | 40 | 20 | 100 | $6.82 | Harfington (https://www.harfington.com/products/p-1031341) |
+| M3x8 socket head screws, 100 pcs | Uxcell 12.9 alloy steel | 51 | 20 | 100 | $6.82 | Harfington (https://www.harfington.com/products/p-1031341) |
 | AS5600 encoder, 2-pack | AS5600 + magnet | 5 | 4 | 2 | $5.06 | eBay (https://www.ebay.com/itm/114471842333) |
 | TCA9548A I2C multiplexer | TCA9548A breakout | 1 | 0 | 1 | $1.65 | eBay (https://www.ebay.com/itm/254313983276) |
 | TTL-RS485 module, auto direction | MAX485-type auto-flow | 2 | 0 | 2 | $3.80 | esp32s.com (https://esp32s.com/product/ttl-turn-to-rs485-module-485-to-serial-uart-level-mutual-conversion-hardware-automatic-flow-control-3-3v-5v-power-supply-module/) |
@@ -74,6 +74,8 @@ Dropped since CP2: belts (yours fit), A4988 heatsinks (yours have them), wood sc
 | FM_base_floor | PETG, STRONG | 1 | step/parts/FM_base_floor.step; as-is; support none |
 | FM_calibration_coupon | PLA/PETG, STRONG | 2 | step/parts/FM_calibration_coupon.step; as-is; support none |
 | FM_calibration_coupon_6807 | PLA/PETG, STRONG | 2 | step/parts/FM_calibration_coupon_6807.step; as-is; support none |
+| FM_calibration_coupon_gearbox | PLA, STRONG | 1 | step/parts/FM_calibration_coupon_gearbox.step; as-is; support none |
+| FM_calibration_coupon_lobe_disc | PLA, STRONG | 1 | step/parts/FM_calibration_coupon_lobe_disc.step; as-is; support none |
 | FM_control_box_base | PETG, STRONG | 1 | step/parts/FM_control_box_base.step; as-is; support none |
 | FM_control_box_lid | PETG, STD | 1 | step/parts/FM_control_box_lid.step; as-is; support none |
 | FM_cycL_disc | PLA, SOLID | 4 | step/parts/FM_cycL_disc.step; as-is; support none |
@@ -86,6 +88,7 @@ Dropped since CP2: belts (yours fit), A4988 heatsinks (yours have them), wood sc
 | FM_cycS_input_front | PLA, SOLID | 2 | step/parts/FM_cycS_input_front.step; as-is; support none |
 | FM_cycS_input_journal | PLA, SOLID | 2 | step/parts/FM_cycS_input_journal.step; as-is; support none |
 | FM_cycS_ring | PLA, STRONG | 2 | step/parts/FM_cycS_ring.step; as-is; support none |
+| FM_drum_band | PLA, STD | 1 | step/parts/FM_drum_band.step; as-is; support none |
 | FM_fm_cap_20 | PLA, STD | 1 | step/parts/FM_fm_cap_20.step; as-is; support none |
 | FM_fm_cap_30 | PLA, STD | 2 | step/parts/FM_fm_cap_30.step; as-is; support none |
 | FM_forearm | PLA, STRONG | 1 | step/parts/FM_forearm.step; x+90; support build plate only |
@@ -102,6 +105,8 @@ Dropped since CP2: belts (yours fit), A4988 heatsinks (yours have them), wood sc
 | FM_pulley_30T_J5 | PLA, PULLEY | 1 | step/parts/FM_pulley_30T_J5.step; as-is; support none |
 | FM_pulley_40T_J4 | PLA, PULLEY | 1 | step/parts/FM_pulley_40T_J4.step; as-is; support none |
 | FM_pulley_60T_J3 | PLA, PULLEY | 1 | step/parts/FM_pulley_60T_J3.step; as-is; support none |
+| FM_shell_forearm | PLA, STD | 2 | step/parts/FM_shell_forearm.step; y-90; support none |
+| FM_shell_upper_arm | PLA, STD | 2 | step/parts/FM_shell_upper_arm.step; y-90; support none |
 | FM_spring_anchor | PLA, STRONG | 1 | step/parts/FM_spring_anchor.step; as-is; support none |
 | FM_spring_idler | PETG, SOLID | 2 | step/parts/FM_spring_idler.step; as-is; support none |
 | FM_spring_idler_bracket | PLA, STD | 1 | step/parts/FM_spring_idler_bracket.step; x+90; support none |

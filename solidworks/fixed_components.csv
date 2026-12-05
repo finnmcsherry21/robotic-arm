@@ -1,6 +1,7 @@
 instance
 base_floor
 base_drum
+drum_band
 turret_post
 turret_clamp_ring
 Encoder_AS5600_J1

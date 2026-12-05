@@ -25,7 +25,7 @@ Use this if `FM_BuildAssembly.bas` stops part-way. Everything here is the same d
 
 ## Fixed (base, never move)
 
-base_floor, base_drum, turret_post, turret_clamp_ring, Encoder_AS5600_J1, Motor_J1, Pulley_GT2_20T_owned_J1, Switch_V153_J1_0, Switch_V153_J1_1, Belt_GT2_280mm_J1
+base_floor, base_drum, drum_band, turret_post, turret_clamp_ring, Encoder_AS5600_J1, Motor_J1, Pulley_GT2_20T_owned_J1, Switch_V153_J1_0, Switch_V153_J1_1, Belt_GT2_280mm_J1
 
 ## Joint and gripper mates
 
@@ -161,12 +161,16 @@ base_floor, base_drum, turret_post, turret_clamp_ring, Encoder_AS5600_J1, Motor_
 | wrist_frame | Motor_J5 |
 | wrist_frame | Pulley_GT2_20T_owned_J5 |
 | wrist_frame | Belt_J5 |
+| upper_arm | shell_upper_arm_a |
+| upper_arm | shell_upper_arm_b |
 | upper_arm | j3_encoder_bracket |
 | upper_arm | j2_spring_crank |
 | upper_arm | Magnet_J2 |
 | upper_arm | Bearing_6802_J3_idle |
 | upper_arm | Encoder_AS5600_J3 |
 | upper_arm | fm_cap_J3 |
+| forearm | shell_forearm_a |
+| forearm | shell_forearm_b |
 | forearm | Magnet_J3 |
 | forearm | Bearing_608_J4_idle |
 | forearm | Encoder_AS5600_J4 |

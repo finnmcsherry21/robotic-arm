@@ -96,11 +96,11 @@
   "prof": "GEAR",
   "shelves": [
    {
-    "d": 56.1,
-    "x": 106.4
+    "d": 55.9,
+    "x": 106.0
    }
   ],
-  "y": 61.1,
+  "y": 60.9,
   "parts": [
    "j6_gear_servo",
    "gripper_pinion"
@@ -128,19 +128,19 @@
   "prof": "SOLID",
   "shelves": [
    {
-    "d": 52.2,
-    "x": 250.1
+    "d": 52.3,
+    "x": 250.5
    },
    {
-    "d": 48.9,
-    "x": 247.0
+    "d": 49.0,
+    "x": 247.4
    },
    {
     "d": 22.0,
     "x": 249.90000000000003
    }
   ],
-  "y": 138.1,
+  "y": 138.3,
   "parts": [
    "cycL_disc",
    "cycL_disc",
@@ -167,23 +167,45 @@
   "prof": "STD",
   "shelves": [
    {
-    "d": 60.0,
-    "x": 241.8
+    "d": 205.2,
+    "x": 250.2
    },
    {
-    "d": 30.0,
-    "x": 95.5
+    "d": 32.0,
+    "x": 209.3
    }
   ],
-  "y": 100.0,
+  "y": 247.2,
+  "parts": [
+   "drum_band",
+   "fm_cap_20",
+   "shell_forearm",
+   "shell_forearm",
+   "j3_encoder_bracket",
+   "spring_idler_bracket_low",
+   "spring_idler_bracket"
+  ]
+ },
+ {
+  "mat": "PLA",
+  "prof": "STD",
+  "shelves": [
+   {
+    "d": 60.0,
+    "x": 174.0
+   },
+   {
+    "d": 38.0,
+    "x": 156.0
+   }
+  ],
+  "y": 108.0,
   "parts": [
    "fm_cap_30",
    "fm_cap_30",
    "turret_clamp_ring",
-   "fm_cap_20",
-   "j3_encoder_bracket",
-   "spring_idler_bracket_low",
-   "spring_idler_bracket"
+   "shell_upper_arm",
+   "shell_upper_arm"
   ]
  },
  {
@@ -276,7 +298,7 @@
    },
    {
     "d": 65.0,
-    "x": 212.8
+    "x": 212.70000000000002
    },
    {
     "d": 48.0,

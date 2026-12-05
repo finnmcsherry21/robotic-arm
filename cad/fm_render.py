@@ -8,13 +8,19 @@ import fm_arm as A
 from fm_build import fk, inst_world, tessellate
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUTD = os.path.join(os.path.dirname(HERE), "docs", "renders")
-COL = {"PLA": (0.93, 0.93, 0.95), "PETG": (0.20, 0.45, 0.85), "steel": (0.55, 0.57, 0.60), "purchased": (0.18, 0.18, 0.20),
-       "fm": (0.95, 0.45, 0.10), "belt": (0.08, 0.08, 0.08)}
+# CP4 restyle palette: matte black structure (PLA and PETG), orange accents (shells, drum band, end caps), FM lettering only.
+COL = {"PLA": (0.16, 0.16, 0.17), "PETG": (0.20, 0.20, 0.21), "steel": (0.62, 0.64, 0.67), "purchased": (0.30, 0.31, 0.33),
+       "fm": (0.96, 0.42, 0.08), "belt": (0.05, 0.05, 0.05)}
+ACCENT = ("fm_cap", "shell_", "drum_band")
+PALETTE = os.environ.get("FM_PALETTE", "cp4")
+if PALETTE == "cp3":   # the pre-restyle colours, for before/after renders
+    COL = {"PLA": (0.93, 0.93, 0.95), "PETG": (0.20, 0.45, 0.85), "steel": (0.55, 0.57, 0.60), "purchased": (0.18, 0.18, 0.20),
+           "fm": (0.95, 0.45, 0.10), "belt": (0.08, 0.08, 0.08)}
 _mesh = {}
 
 def colour(pname):
     info = A.PARTS[pname]
-    if pname.startswith("fm_cap"): return COL["fm"]
+    if pname.startswith(ACCENT): return COL["fm"]
     if pname.startswith("Belt"): return COL["belt"]
     if info["kind"] == "printed": return COL["PETG"] if info["material"] == "PETG" else COL["PLA"]
     if pname.startswith(("Pin", "Bearing", "Spring")): return COL["steel"]

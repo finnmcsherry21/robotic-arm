@@ -17,7 +17,7 @@ BUY = [
     ("E-stop 22 mm latching, 1NO+1NC", "22 mm mushroom", 1, 0, 1, 7.35, "Harfington", "https://www.harfington.com/products/p-1105166", ""),
     ("GX16-8 aviation connector pair", "GX16-8, solder cups", 1, 0, 1, 6.80, "Harfington", "https://www.harfington.com/products/p-1375237", "no crimper needed"),
     ("Extension springs 1.2 x 10 x 115 mm, 8-pack", "Harfington p-2034922", 4, 0, 8, 1.335, "Harfington", "https://www.harfington.com/products/p-2034922", "4 used, 4 spare (a 5th can raise J2 preload)"),
-    ("M3x8 socket head screws, 100 pcs", "Uxcell 12.9 alloy steel", 40, 20, 100, 0.0682, "Harfington", "https://www.harfington.com/products/p-1031341", "you own 20; the design needs 40 ($6.82 pack)"),
+    ("M3x8 socket head screws, 100 pcs", "Uxcell 12.9 alloy steel", 51, 20, 100, 0.0682, "Harfington", "https://www.harfington.com/products/p-1031341", "you own 20; the design needs 51 ($6.82 pack)"),
     ("AS5600 encoder, 2-pack", "AS5600 + magnet", 5, 4, 2, 2.53, "eBay", "https://www.ebay.com/itm/114471842333", "5 joints, you own 4"),
     ("TCA9548A I2C multiplexer", "TCA9548A breakout", 1, 0, 1, 1.65, "eBay", "https://www.ebay.com/itm/254313983276", "all AS5600s share one address"),
     ("TTL-RS485 module, auto direction", "MAX485-type auto-flow", 2, 0, 2, 1.90, "esp32s.com",
@@ -38,7 +38,7 @@ OWNED = [  # item, qty required, qty owned, note
     ("AS5600 magnets 5x2", cnt["Magnet_5x2_diametric"], 4, "come with the encoders (+2 with the new pack)"),
 ]
 FAST = [  # size, qty, owned, where
-    ("M3x8 SHCS", 40, 20, "motors 20, boss ring 3, clamp ring 3, Mega 5, top idler bracket 2 (CP3) + low 1, gripper pads 4 + J6 servo ears 2 (self-tap)"),
+    ("M3x8 SHCS", 51, 20, "motors 20, boss ring 3, clamp ring 3, Mega 5, top idler bracket 2 (CP3) + low 1, gripper pads 4 + J6 servo ears 2 (self-tap), CP4 shells 8 + drum band 3 (self-tap)"),
     ("M3x12 SHCS", 20, 20, "drum lugs 6, J4/J5 housing backs 8, control-box lid 4, J3 encoder bracket 2"),
     ("M3x16 SHCS", 19, 20, "J1 120T pulley 6, motor brackets 8, J2 cheeks to deck 5"),
     ("M3x18 SHCS", 2, 20, "spring anchor"),
