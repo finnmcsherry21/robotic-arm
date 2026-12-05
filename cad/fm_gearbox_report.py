@@ -36,6 +36,9 @@ w(f"| GT2 groove | CAD through the GT2 reference points, OD = PD - 0.508, belt t
 inv = R["involute"]
 w(f"| involute 38/46/54T | CAD flank vs exact involute | <= {max(v['cad_vs_involute_max'] for v in inv.values()) * 1000:.1f} um; no undercut (z >= 17.1) | {ok(all(not v['undercut'] for v in inv.values()))} |")
 w(f"| J6 54:46 mesh | backlash 0.15-0.30 mm (normal), contact ratio > 1.2, no interference over +/-60 deg | normal {f(J6['backlash_normal_sim_mean'])} mm (circular {f(J6['backlash_circ_sim_min'])}), CR {f(J6['contact_ratio_analytic'], 2)} (sim {f(J6['contact_ratio_sim'], 2)}), min gap {f(J6['min_gap_nominal'], 4)} | {ok(not J6['interference'] and J6['contact_ratio_analytic'] > 1.2)} (backlash: see 4.2) |")
+CP = J6.get("carrier_part")
+if CP:
+    w(f"| J6 carrier part | the 46T teeth on the real j6_carrier STEP (section at mid-face) vs the exact gear | {CP['teeth_complete']} of {CP['teeth_expected']} teeth complete, max deviation {max(CP['part_to_exact_max_mm'], CP['exact_to_part_max_mm']) * 1000:.1f} um | {ok(CP['ok'])} |")
 w(f"| gripper rack | same, over the full 5-45 mm jaw travel | normal {f(GR['backlash_circ_sim_min'] * math.cos(math.radians(20)))} mm (along the rack {f(GR['backlash_circ_sim_min'])}), CR {f(GR['contact_ratio_analytic'], 2)} (sim {f(GR['contact_ratio_sim'], 2)}), min gap {f(GR['min_gap_nominal'], 4)} | {ok(not GR['interference'] and GR['contact_ratio_analytic'] > 1.2)} (backlash: see 4.2) |")
 w("")
 # ---------------------------------------------------------------- cycloid

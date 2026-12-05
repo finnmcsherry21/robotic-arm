@@ -12,13 +12,13 @@ base_floor,1,PETG,STRONG,as-is,none,200.0,200.0,17.0,yes,flat; insert holes open
 calibration_coupon,2,PLA/PETG,STRONG,as-is,none,206.0,137.0,16.0,yes,print one in PLA AND one in PETG before anything else; snap off the peg and the gauge
 calibration_coupon_6807,2,PLA/PETG,STRONG,as-is,none,224.5,107.6,10.0,yes,"print with the main coupon, PLA and PETG"
 calibration_coupon_gearbox,1,PLA,STRONG,as-is,none,112.0,92.0,8.0,yes,"print with the main coupon; check disc seat, pin holes, cam pegs, keyed hex and the 0.2 mm lobe gap (GEARBOX_VERIFICATION.md section 6)"
-calibration_coupon_lobe_disc,1,PLA,STRONG,as-is,none,24.1,13.9,10.0,yes,print with the gearbox coupon (100 % infill like the disc); fit into the ring sector
+calibration_coupon_lobe_disc,1,PLA,STRONG,as-is,none,24.5,14.1,10.0,yes,print with the gearbox coupon (100 % infill like the disc); fit into the ring sector
 control_box_base,1,PETG,STRONG,as-is,none,160.0,110.0,55.0,yes,open side up; jack holes are flat-top teardrops
 control_box_lid,1,PETG,STD,as-is,none,160.0,110.0,4.0,yes,FM up
-cycL_disc,4,PLA,SOLID,as-is,none,52.3,52.4,6.0,yes,"flat, 100 %: the bearing seat is a grip fit on a thin ring"
+cycL_disc,4,PLA,SOLID,as-is,none,52.6,52.7,6.0,yes,"flat, 100 %: the bearing seat is a grip fit on a thin ring"
 cycL_flange,2,PLA,STRONG,flip,none,70.0,70.0,8.0,yes,outer face (z = 8) down so the bore never hangs over the seat
-cycL_input_front,2,PLA,SOLID,as-is,none,15.9,15.0,11.6,yes,
-cycL_input_journal,2,PLA,SOLID,as-is,none,15.9,15.1,32.8,yes,stands on the rear hex
+cycL_input_front,2,PLA,SOLID,as-is,none,15.8,15.0,11.6,yes,
+cycL_input_journal,2,PLA,SOLID,as-is,none,15.8,15.1,32.8,yes,stands on the rear hex
 cycL_ring,2,PLA,STRONG,as-is,none,84.0,84.0,27.0,yes,back face down; lobes print upright
 cycS_disc,2,PLA,SOLID,as-is,none,49.0,49.1,6.0,yes,"flat, 100 %: grip seat on thin ligaments"
 cycS_flange,2,PLA,STRONG,flip,none,48.0,48.0,8.0,yes,outer face (z = 8) down

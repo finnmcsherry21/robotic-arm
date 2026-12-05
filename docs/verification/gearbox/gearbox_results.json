@@ -238,6 +238,15 @@
     "roundness": 4.75175454539567e-14
    }
   ],
+  "lobe_load": {
+   "T_out_Nm": 2.5,
+   "T_per_disc_Nm": 2.5,
+   "F_max_N": 19.723865877712033,
+   "hertz_max_MPa": 55.2236778168675,
+   "at_phi_deg": 81.44999999999946,
+   "tip_hertz_at_10pct_Fmax_MPa": 17.62108850306765,
+   "E_star_MPa": 2010.5698529411764
+  },
   "sim": {
    "disc1": {
     "min_lobe_gap_nominal": 0.15996841933493267,
@@ -318,15 +327,6 @@
    "pins-ring": 1.3695,
    "pins-journal": 6.35,
    "pins-front": 7.1
-  },
-  "lobe_load": {
-   "T_out_Nm": 2.5,
-   "T_per_disc_Nm": 2.5,
-   "F_max_N": 19.723865877712033,
-   "hertz_max_MPa": 55.2236778168675,
-   "at_phi_deg": 81.44999999999946,
-   "tip_hertz_at_10pct_Fmax_MPa": 17.62108850306765,
-   "E_star_MPa": 2010.5698529411764
   }
  },
  "belts": [
@@ -628,7 +628,16 @@
    "contacts_min": 1,
    "contacts_max": 2,
    "contact_ratio_sim": 1.4564315352697095,
-   "interference": false
+   "interference": false,
+   "carrier_part": {
+    "step": "step/parts/FM_j6_carrier.step",
+    "section_z": 4.0,
+    "teeth_expected": 46,
+    "teeth_complete": 46,
+    "part_to_exact_max_mm": 6.519341560168442e-08,
+    "exact_to_part_max_mm": 6.519341560168442e-08,
+    "ok": true
+   }
   },
   "gripper": {
    "pair": "38T pinion / rack m1",
@@ -813,5 +822,5 @@
    "class_": "0.16 equidistant"
   }
  ],
- "runtime_s": 1395.6548435688019
+ "runtime_s": 3192.7394649982452
 }

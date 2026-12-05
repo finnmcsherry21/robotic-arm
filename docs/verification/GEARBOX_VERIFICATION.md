@@ -1,6 +1,6 @@
 # FM-6 gearbox verification (CP4)
 
-Every number below comes from `cad/fm_gearbox_check.py`, which reads the same B-rep the STEP files are written from, samples its edges (2-4 um spacing), compares them with the analytic curves, and runs rigid 2-D kinematic simulations. Raw results: `docs/verification/gearbox/gearbox_results.json`. Plots are in `docs/verification/gearbox/`. Re-run: `venv/bin/python cad/fm_gearbox_check.py && venv/bin/python cad/fm_gearbox_report.py` (full run 23 min on the build box).
+Every number below comes from `cad/fm_gearbox_check.py`, which reads the same B-rep the STEP files are written from, samples its edges (2-4 um spacing), compares them with the analytic curves, and runs rigid 2-D kinematic simulations. Raw results: `docs/verification/gearbox/gearbox_results.json`. Plots are in `docs/verification/gearbox/`. Re-run: `venv/bin/python cad/fm_gearbox_check.py && venv/bin/python cad/fm_gearbox_report.py` (full run 53 min on the build box).
 
 Rigid means no part deflects and every printed surface is exactly at its CAD size. Section 5 adds print tolerance.
 
@@ -25,6 +25,7 @@ Rigid means no part deflects and every printed surface is exactly at its CAD siz
 | GT2 groove | CAD through the GT2 reference points, OD = PD - 0.508, belt tooth fits | points 1.0 um, OD error 0.09 um, tooth fits all sizes | PASS |
 | involute 38/46/54T | CAD flank vs exact involute | <= 2.1 um; no undercut (z >= 17.1) | PASS |
 | J6 54:46 mesh | backlash 0.15-0.30 mm (normal), contact ratio > 1.2, no interference over +/-60 deg | normal 0.315 mm (circular 0.338), CR 1.32 (sim 1.46), min gap 0.1590 | PASS (backlash: see 4.2) |
+| J6 carrier part | the 46T teeth on the real j6_carrier STEP (section at mid-face) vs the exact gear | 46 of 46 teeth complete, max deviation 0.0 um | PASS |
 | gripper rack | same, over the full 5-45 mm jaw travel | normal 0.308 mm (along the rack 0.328), CR 1.40 (sim 1.57), min gap 0.1539 | PASS (backlash: see 4.2) |
 
 ## 2. Cycloidal reducers (J2, J3: size L, two discs; J4, J5: size S, one disc)

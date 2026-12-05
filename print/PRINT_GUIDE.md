@@ -31,13 +31,13 @@ The presets only change walls, infill, top/bottom layers and seam. They also set
 | FM_calibration_coupon | 2 | PLA/PETG | STRONG | as-is | none | 206.0 x 137.0 x 16.0 | print one in PLA AND one in PETG before anything else; snap off the peg and the gauge |
 | FM_calibration_coupon_6807 | 2 | PLA/PETG | STRONG | as-is | none | 224.5 x 107.6 x 10.0 | print with the main coupon, PLA and PETG |
 | FM_calibration_coupon_gearbox | 1 | PLA | STRONG | as-is | none | 112.0 x 92.0 x 8.0 | print with the main coupon; check disc seat, pin holes, cam pegs, keyed hex and the 0.2 mm lobe gap (GEARBOX_VERIFICATION.md section 6) |
-| FM_calibration_coupon_lobe_disc | 1 | PLA | STRONG | as-is | none | 24.1 x 13.9 x 10.0 | print with the gearbox coupon (100 % infill like the disc); fit into the ring sector |
+| FM_calibration_coupon_lobe_disc | 1 | PLA | STRONG | as-is | none | 24.5 x 14.1 x 10.0 | print with the gearbox coupon (100 % infill like the disc); fit into the ring sector |
 | FM_control_box_base | 1 | PETG | STRONG | as-is | none | 160.0 x 110.0 x 55.0 | open side up; jack holes are flat-top teardrops |
 | FM_control_box_lid | 1 | PETG | STD | as-is | none | 160.0 x 110.0 x 4.0 | FM up |
-| FM_cycL_disc | 4 | PLA | SOLID | as-is | none | 52.3 x 52.4 x 6.0 | flat, 100 %: the bearing seat is a grip fit on a thin ring |
+| FM_cycL_disc | 4 | PLA | SOLID | as-is | none | 52.6 x 52.7 x 6.0 | flat, 100 %: the bearing seat is a grip fit on a thin ring |
 | FM_cycL_flange | 2 | PLA | STRONG | flip | none | 70.0 x 70.0 x 8.0 | outer face (z = 8) down so the bore never hangs over the seat |
-| FM_cycL_input_front | 2 | PLA | SOLID | as-is | none | 15.9 x 15.0 x 11.6 |  |
-| FM_cycL_input_journal | 2 | PLA | SOLID | as-is | none | 15.9 x 15.1 x 32.8 | stands on the rear hex |
+| FM_cycL_input_front | 2 | PLA | SOLID | as-is | none | 15.8 x 15.0 x 11.6 |  |
+| FM_cycL_input_journal | 2 | PLA | SOLID | as-is | none | 15.8 x 15.1 x 32.8 | stands on the rear hex |
 | FM_cycL_ring | 2 | PLA | STRONG | as-is | none | 84.0 x 84.0 x 27.0 | back face down; lobes print upright |
 | FM_cycS_disc | 2 | PLA | SOLID | as-is | none | 49.0 x 49.1 x 6.0 | flat, 100 %: grip seat on thin ligaments |
 | FM_cycS_flange | 2 | PLA | STRONG | flip | none | 48.0 x 48.0 x 8.0 | outer face (z = 8) down |
