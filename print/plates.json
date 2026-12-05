@@ -1,15 +1,31 @@
 [
  {
   "mat": "PETG",
+  "prof": "GEAR",
+  "shelves": [
+   {
+    "d": 39.9,
+    "x": 45.0
+   }
+  ],
+  "y": 44.9,
+  "parts": [
+   "gripper_pinion"
+  ]
+ },
+ {
+  "mat": "PETG",
   "prof": "SOLID",
   "shelves": [
    {
-    "d": 20.0,
-    "x": 100.0
+    "d": 35.4,
+    "x": 239.2
    }
   ],
-  "y": 25.0,
+  "y": 40.4,
   "parts": [
+   "gripper_jaw",
+   "gripper_jaw",
    "gripper_pad",
    "gripper_pad",
    "spring_idler",
@@ -97,13 +113,12 @@
   "shelves": [
    {
     "d": 55.9,
-    "x": 106.0
+    "x": 61.0
    }
   ],
   "y": 60.9,
   "parts": [
-   "j6_gear_servo",
-   "gripper_pinion"
+   "j6_gear_servo"
   ]
  },
  {
@@ -133,14 +148,14 @@
    },
    {
     "d": 49.0,
-    "x": 247.4
+    "x": 239.60000000000002
    },
    {
-    "d": 22.0,
-    "x": 250.40000000000003
+    "d": 15.1,
+    "x": 171.0
    }
   ],
-  "y": 138.6,
+  "y": 131.7,
   "parts": [
    "cycL_disc",
    "cycL_disc",
@@ -148,8 +163,6 @@
    "cycL_disc",
    "cycS_disc",
    "cycS_disc",
-   "gripper_jaw",
-   "gripper_jaw",
    "j2_spring_crank",
    "spring_yoke",
    "cycL_input_journal",
@@ -159,7 +172,8 @@
    "cycL_input_front",
    "cycL_input_front",
    "cycS_input_front",
-   "cycS_input_front"
+   "cycS_input_front",
+   "spring_idler_bracket"
   ]
  },
  {
@@ -172,7 +186,7 @@
    },
    {
     "d": 32.0,
-    "x": 209.3
+    "x": 162.3
    }
   ],
   "y": 247.2,
@@ -182,8 +196,7 @@
    "shell_forearm",
    "shell_forearm",
    "j3_encoder_bracket",
-   "spring_idler_bracket_low",
-   "spring_idler_bracket"
+   "spring_idler_bracket_low"
   ]
  },
  {
@@ -217,15 +230,15 @@
     "x": 254.0
    },
    {
-    "d": 95.2,
+    "d": 97.4,
     "x": 243.7
    },
    {
     "d": 12.0,
-    "x": 37.0
+    "x": 33.0
    }
   ],
-  "y": 245.7,
+  "y": 247.9,
   "parts": [
    "turret_base",
    "wrist_frame",
@@ -266,23 +279,23 @@
   "shelves": [
    {
     "d": 70.0,
-    "x": 248.9
+    "x": 225.0
    },
    {
-    "d": 70.0,
-    "x": 221.0
+    "d": 68.5,
+    "x": 244.9
    },
    {
     "d": 68.0,
     "x": 244.0
    }
   ],
-  "y": 223.0,
+  "y": 221.5,
   "parts": [
-   "J5_cheek_drive",
    "cycL_flange",
    "cycL_flange",
    "turret_post",
+   "J5_cheek_drive",
    "upper_arm",
    "cycS_ring",
    "cycS_ring"

@@ -305,7 +305,7 @@
    "J1": {
     "tau_max": 0.4484,
     "demand_max": 0.0803,
-    "ratio_max": 0.4204,
+    "ratio_max": 0.4205,
     "w_motor_max": 30.0,
     "step_rate_max": 1600.0,
     "margin": 2.3784
@@ -347,7 +347,7 @@
    "J1": {
     "tau_max": 0.4484,
     "demand_max": 0.0803,
-    "ratio_max": 0.4204,
+    "ratio_max": 0.4205,
     "w_motor_max": 30.0,
     "step_rate_max": 1600.0,
     "margin": 2.3784

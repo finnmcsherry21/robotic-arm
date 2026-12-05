@@ -158,8 +158,8 @@
   "grip": 5.0,
   "min_nonadjacent_mm": 1.0,
   "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.09,
+  "adj_pair": "wrist_frame | wrist_yaw_body"
  },
  {
   "case": "cable-critical: all at +limit",
@@ -188,10 +188,10 @@
    "J6": -60
   },
   "grip": 5.0,
-  "min_nonadjacent_mm": -48.38,
-  "nonadj_pair": "Spring_ext_J2_1 | forearm",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": -42.34,
+  "nonadj_pair": "forearm | turret_base",
+  "min_adjacent_mm": 0.09,
+  "adj_pair": "wrist_frame | wrist_yaw_body"
  },
  {
   "case": "cable-critical: J1+ J2- J3+",
@@ -220,8 +220,8 @@
   "grip": 5.0,
   "min_nonadjacent_mm": 1.1,
   "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.09,
+  "adj_pair": "wrist_frame | wrist_yaw_body"
  },
  {
   "case": "random 000",
@@ -236,8 +236,8 @@
   "grip": 23.8101702825778,
   "min_nonadjacent_mm": 1.13,
   "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.12,
+  "adj_pair": "wrist_frame | wrist_yaw_body"
  },
  {
   "case": "random 001",
@@ -2300,8 +2300,8 @@
   "grip": 16.703682585937514,
   "min_nonadjacent_mm": 1.1,
   "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.11,
+  "adj_pair": "wrist_frame | wrist_yaw_body"
  },
  {
   "case": "random 130",
@@ -2362,8 +2362,8 @@
    "J6": -21.921978525754625
   },
   "grip": 22.599920616785415,
-  "min_nonadjacent_mm": -3.1,
-  "nonadj_pair": "J5_ring | spring_anchor",
+  "min_nonadjacent_mm": 1.1,
+  "nonadj_pair": "J5_ring | j6_carrier",
   "min_adjacent_mm": 0.15,
   "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
  },

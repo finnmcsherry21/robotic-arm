@@ -16,9 +16,9 @@
    "last_clear": 115.0,
    "first_contact": {
     "angle": 117.5,
-    "clearance": -1.72,
+    "clearance": -5.0,
     "pair": [
-     "turret_boss_ring",
+     "turret_base",
      "upper_arm"
     ],
     "links": [
@@ -131,10 +131,10 @@
    "software_limit": 70
   },
   "-": {
-   "last_clear": -100.0,
+   "last_clear": -92.5,
    "first_contact": {
-    "angle": -102.5,
-    "clearance": -17.25,
+    "angle": -95.0,
+    "clearance": 0.09,
     "pair": [
      "wrist_frame",
      "wrist_yaw_body"
@@ -144,7 +144,7 @@
      "link5"
     ]
    },
-   "software_limit": -95
+   "software_limit": -85
   }
  },
  "J6": {

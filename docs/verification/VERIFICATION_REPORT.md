@@ -1,15 +1,15 @@
-# FM-6 mechanical verification report (CP4)
+# FM-6 mechanical verification report (CP5)
 
 Three kinds of evidence, kept separate:
-- **Software checks**: run on the final CAD on 2026-12-05 (CP4). Pass/fail is automatic.
+- **Software checks**: run on the final CAD on 2026-12-05 (CP5: after the stress/motion fixes). Pass/fail is automatic.
 - **Calculations**: hand-model numbers. Only as good as their inputs, so every ASSUMED input is listed.
 - **Physical tests still pending**: nothing has been printed or powered yet.
 
 ## 1. Software checks (final geometry)
 | Check | Tool | Result |
 |---|---|---|
-| STEP export and re-open | cad/fm_build.py + cad/fm_verify_step.py -> step_reopen.csv | **78/78 pass.** 77 parts + assembly; AP242 header, mm units, valid B-rep, one solid per part, volume/box match the source. The assembly has 144 named components, placement error 7e-12 mm. |
-| Static fits at the assembly pose, exact B-rep | cad/fm_static.py -> static_fits.csv | **539 touching or near pairs, 0 failures.** No overlap except bearings/pins/magnets, and every other gap is at least 0.15 mm (the repo rule). |
+| STEP export and re-open | cad/fm_build.py + cad/fm_verify_step.py -> step_reopen.csv | **CP5: 78/78 pass.** 77 parts + assembly; AP242 header, mm units, valid B-rep, one solid per part, volume/box match the source. The assembly has 144 named components, placement error 7e-12 mm. |
+| Static fits at the assembly pose, exact B-rep | cad/fm_static.py -> static_fits.csv | **CP5: 541 touching or near pairs, 0 failures.** No overlap except bearings/pins/magnets, and every other gap is at least 0.15 mm (the repo rule). |
 | Repo checker (Finn's checks/check_steps.py) on the FM STEPs | `python checks/check_steps.py --dir step` | **CP4, final STEPs. Patched checker (checks/check_steps.py in this PR): exit 0, 78/78 files "No problems found"** (repocheck7_patched.log). **Unpatched: exit 1, 72/78 clean, 14 flags, all in the exemption set:** 5 magnet press-fit contacts, the 4 J2 springs plus the spring part (1.20 mm wire at the 1.2 floor), and 4 calibration coupons (0.15–0.89 mm test features) (repocheck7_orig.log). CP3 had 28 unpatched flags. Exemptions: `magnet` added to the press-fit names; new WALL_EXEMPT_RE (`spring_ext`, `_owned`, `pulley`, `calibration_coupon`) skips only the thin-wall test; collisions and gaps are still checked for those parts. |
 | Travel limits, one joint at a time | cad/fm_limits.py -> joint_travel.json | J1 ±150 (clear to ±175), J2 -80/+110, J3 ±110, J4 -70/+85, J5 -95/+70, J6 ±60 (docs/travel_limits.md). Re-run on the CP4 geometry with a fresh mesh cache (the CP3 run had partly used stale cached meshes). |
 | Combined-pose scan | cad/fm_interference.py -> interference_poses.csv | CP4 re-run: 167 poses (14 named, 150 random inside the limits, 3 gripper). **142 clear; 25 collide**, and every one is a multi-joint pose: the wrist folding into the upper arm or base, or reaching below the plank top (stow, folded back, all joints at +limit / -limit, 5 random). Joint limits can't stop these, so the Python software/firmware must check a pose before moving (URDF + collision, or at least keep the gripper above the plank). |
@@ -20,7 +20,7 @@ Three kinds of evidence, kept separate:
 
 ## 2. Calculations
 - **Motor torque**: docs/verification/stepper_current_recheck.md. The A4988 current convention was corrected: the earlier CP1/CP2 margins were 1.41x too optimistic. With the real CAD masses (mass_torque.md), at 1.2 A: J2 1.13 (CP4 shells +0.01 N m), J3 1.05, J4 1.11, J5 1.63 (target 1.5). **As built, the arm is rated about 0.8 lb at 454 mm, not 2 lb.** Option B gets 2 lb (Finn chooses).
-- **Repeatability** (docs/calc/repeatability.csv, summary.json): with the AS5600 encoders closing the loop, about ±1.6 mm RSS and ±4.8 mm worst case at full reach (target ±5). Without encoders the worst case would be about 11.4 mm (CP4: cycloid lost motion from GEARBOX_VERIFICATION.md, +/-32 arcmin per stage as printed; was 7.9 mm at an assumed +/-20).
+- **Repeatability** (docs/calc/repeatability.csv, summary.json): with the AS5600 encoders closing the loop, about ±1.6 mm RSS and ±4.8 mm worst case at full reach (target ±5). Without encoders the worst case would be about 9.6 mm (CP5: output-pin clearance 0.10 mm, cycloid lost motion about +/-26 arcmin per stage as printed; CP4 was 11.4 mm at +/-32).
 - **Power**: about 39 W typical, 63 W peak, on the 120 W brick.
 - **Mass**: moving mass 3.44 kg; whole arm about 4.3 kg plus plank.
 
@@ -35,6 +35,16 @@ Three kinds of evidence, kept separate:
 - Gearboxes: see GEARBOX_VERIFICATION.md. Every cycloid, belt, GT2 pulley and gear was checked against its exact curve and simulated. Fixes: exact GT2 grooves and belt centres; exact involutes; J6/rack backlash 0.41/0.39 -> 0.31; standard rack; cycloid clearances 0.20 -> 0.16; cycL Rr 2.25 / E 0.80 (lobe-tip radius 0.19 -> 1.06 mm); keyed input hex (one way only, 1.35 / 1.50 mm walls); the J6 carrier gear is now a full 46T ring (the servo pocket had removed 6 teeth).
 - Restyle: dark grey parts with orange side shells (upper arm, forearm) and an orange band on the base, held by M3x8 self-tapping screws. The joint limits are kept: the J1 chip window is now round, the J2 crank slot is +/-50 deg, and the shells were trimmed so they clear the turret at J2 +115 and the upper arm at J3 +115.
 - turret_base: the bed chamfer made an invalid solid after rotating back. It is now applied in the part frame.
+
+## 3b. CP5 (stress, sag and motion check): see FEA_AND_DYNAMICS.md
+- **FEA** (gmsh + scikit-fem, print-direction strength) on every load-carrying printed part: all pass static SF >= 2 at 2 lb x 1.2, motor-stall SF >= 1.5, and PLA/PETG creep. Fixed on the way: J2 spring crank (SF 0.52, 8 mm thick + 4 mm hex now: 2.58), turret_base (SF 0.15 neck; now LC1 3.13 / stall 1.77), wrist_frame (J5 stall 0.36, gusset: 1.72), spring idler bracket (creep), gripper pinion/jaw to PETG, cheek screws at J3/J4/J5.
+- **Sag** at full reach (454 mm): about 4.6 mm at 2 lb, 3.5 mm at 0.8 lb, 2.7 mm empty (a fixed offset in that pose, not a repeatability error).
+- **Dynamics** (MuJoCo, reflected inertia, friction, motor speed-torque at 1.2 A / 24 V): at the firmware speeds every joint has >= 2.4x torque margin at 0.8 lb dry (>= 1.76x at 2 lb). Firmware limits unchanged.
+- **Gearboxes**: output-pin clearance 0.16 -> 0.10 mm (lost motion -34 %, about +/-25 arcmin). At the rated 0.8 lb x 1.2 the cycL lobe contact SF is 1.23; at full motor stall it is 0.75 (local surface dent in a crash, not a fracture; see GEARBOX_VERIFICATION.md sec 8).
+- **Static check regressions found and fixed**: crank swing vs the turret collar, idler bracket vs the FM cap, 6807 seat cut by the thicker deck.
+- **Repo checker (CI, push 0af3a13)**: one thin wall, turret_base 0.57 mm: the CP5 collar ran under the J2 idle-cheek feet, turning their M3 holes into blind holes with 0.6-0.8 mm skins (and the screws could not be fitted from below). Fixed in 847f0e2 (no collar in the 35-145 deg sector); thinnest turret_base wall now 1.30 mm.
+- **Rerun on the final CP5 geometry (847f0e2)**: repo checker in CI passes on every STEP file (run 47571636082, 14.6 min, under the 30 min limit); travel limits unchanged (J1 +/-175 clear, J2 -87.5/+115, J3 +/-115, J4 -77.5/+92.5 clear vs the software limits); combined-pose scan 167 poses, 24 collide, all multi-joint folds, all refused by the keepout.
+- **Keepout** (software/fmarm/keepout.py, host side): refuses every colliding pose in the 500-pose fit scan, the combo scan and a 500-pose hold-out; about 8-12 % of clear poses are refused too (conservative).
 
 ## 4. Not done (DFP items deferred) and open items
 - C21 journal chamfer, I52 servo-horn interface, E34 0.5 mm mating chamfers, extra wrist/forearm supports.

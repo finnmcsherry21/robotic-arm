@@ -19,7 +19,7 @@ Checked against hand numbers: a 100 x 10 x 10 mm PLA test beam (`cad/tools/cp5_v
 
 | part | material | LC1 payload SF (>= 2) | LC2 stall SF (>= 1.5) | creep: peak stress MPa (limit) | max deflection (mm) | result |
 |---|---|---|---|---|---|---|
-| turret_base | PLA STRONG | 2.86 | 1.62 | - | 1.26 | PASS |
+| turret_base | PLA STRONG | 3.13 | 1.77 | - | 1.24 | PASS |
 | turret_cheek_idle_J2 | PLA STRONG | 104.15 | 72.86 | - | 0.01 | PASS |
 | J2_cheek_drive | PLA STRONG | 11.33 | 5.41 | - | 0.11 | PASS |
 | J3_cheek_drive | PLA STRONG | 6.79 | 3.33 | - | 0.22 | PASS |
@@ -47,7 +47,7 @@ Motor brackets only carry the belt pull and the motor's reaction torque, so they
 
 ### 2.1 What failed the first time and what changed
 
-- **turret_base: SF 0.15** (would have broken). The deck strip that carries the J2 drive cheek and motor joined the round deck through a 25 mm neck. Filled the gap (x -50 to 38, y -40 to -20), made the drive side 11 mm thick (was 6) with counterbored screws, added a 45 deg collar under the deck round the hub and a corner web at the last inside corner. Pass 2: 0.98, pass 3: 1.37 (an inside corner where the top fill stopped short), then LC1 3.21 / LC2 1.81; after re-cutting the 6807 bearing seat (the thicker deck had grown into it) the final part is LC1 2.86 / LC2 1.62, both passing. Nothing else lives in that space; the base drum is clear out to r 92.
+- **turret_base: SF 0.15** (would have broken). The deck strip that carries the J2 drive cheek and motor joined the round deck through a 25 mm neck. Filled the gap (x -50 to 38, y -40 to -20), made the drive side 11 mm thick (was 6) with counterbored screws, added a 45 deg collar under the deck round the hub and a corner web at the last inside corner. Pass 2: 0.98, pass 3: 1.37 (an inside corner where the top fill stopped short), then LC1 3.21 / LC2 1.81; after re-cutting the 6807 bearing seat (the thicker deck had grown into it) LC1 2.86 / LC2 1.62, and after the repo-checker fix (no collar under the J2 idle-cheek feet) the final part is LC1 3.13 / LC2 1.77. Nothing else lives in that space; the base drum is clear out to r 92.
 - **j2_spring_crank: SF 0.52, creep 49 MPa** (the balance springs pull on it all the time; it would have crept and snapped). The crank was 4 mm thick on a 2 mm hex. Now 8 mm thick with a tapered web (28 mm wide at the hub, no inside corner) and a 4 mm hex. The cable plane moved out 4 mm to make room (springs, idlers, anchor and deck slot moved with it). Now LC1 2.58; bulk creep stress 5.1 MPa. The 9.8 MPa peak sits on the sharp corner of the hex socket (a point the mesh can't resolve; the printed corner is rounded by the nozzle).
 - **spring_idler_bracket: creep 9.3 MPa** (limit 8.75). 2 mm more plastic above the M4 hole: 7.6 MPa, LC1 3.33.
 - **wrist_frame: SF 0.36 under J4 stall** at a sharp inside corner of the J5 idle cheek. A gusset in the cheek's own slab (44 deg, prints without support): LC1 3.60, J4 stall 1.90, J5 stall 1.72.
@@ -60,13 +60,13 @@ Gripper movement from each part bending, arm straight out, 2 lb in the gripper (
 
 | part | gripper moves (mm) |
 |---|---|
-| turret_base | 2.06 |
+| turret_base | 2.12 |
 | upper_arm | 1.33 |
 | forearm | 0.42 |
 | wrist_frame | 0.72 |
-| **total (straight sum)** | **4.5** |
+| **total (straight sum)** | **4.6** |
 
-Most of the load is the arm's own weight (5.78 N m at the shoulder vs 4.04 N m from a 2 lb payload), so at the rated 0.8 lb the bending sag is about 3.4 mm, and about 2.7 mm empty. The same amount is there every time the arm is in that pose, so it is mostly a calibration offset, not a repeatability error.
+Most of the load is the arm's own weight (5.78 N m at the shoulder vs 4.04 N m from a 2 lb payload), so at the rated 0.8 lb the bending sag is about 3.5 mm, and about 2.7 mm empty. The same amount is there every time the arm is in that pose, so it is mostly a calibration offset, not a repeatability error.
 
 On top of that the J2 gearbox twists about 11 arcmin under the 2 lb load (1.4 mm at the gripper). The AS5600 encoders read the joint outputs and the firmware re-syncs at rest, so gearbox twist and lost motion are corrected; link bending is not (the encoders sit before the links bend).
 

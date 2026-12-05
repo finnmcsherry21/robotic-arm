@@ -85,7 +85,7 @@
   "orientation": "as-is",
   "support": "none",
   "x_mm": 97.9,
-  "y_mm": 70.0,
+  "y_mm": 68.5,
   "z_mm": 8.0,
   "fits_P2S_A1": "yes",
   "note": "flat plate"
@@ -400,7 +400,7 @@
   "y_mm": 64.6,
   "z_mm": 37.8,
   "fits_P2S_A1": "yes",
-  "note": "print 2; rack down, teeth in XY"
+  "note": "print 2; rack down, teeth in XY. CP5: PETG for rack tooth strength (Lewis SF 1.8 in PLA)"
  },
  {
   "part": "gripper_pad",
@@ -426,7 +426,7 @@
   "y_mm": 39.9,
   "z_mm": 9.8,
   "fits_P2S_A1": "yes",
-  "note": "gear face down"
+  "note": "gear face down. CP5: PETG (Lewis SF 1.5 in PLA, 2.1 in PETG)"
  },
  {
   "part": "j1_pulley_120T",
@@ -448,9 +448,9 @@
   "profile": "SOLID",
   "orientation": "x-90",
   "support": "none",
-  "x_mm": 22.0,
-  "y_mm": 71.6,
-  "z_mm": 4.0,
+  "x_mm": 28.0,
+  "y_mm": 76.6,
+  "z_mm": 8.0,
   "fits_P2S_A1": "yes",
   "note": "hex face down"
  },
@@ -592,7 +592,7 @@
   "orientation": "as-is",
   "support": "none",
   "x_mm": 12.0,
-  "y_mm": 32.0,
+  "y_mm": 28.0,
   "z_mm": 23.3,
   "fits_P2S_A1": "yes",
   "note": ""
@@ -618,10 +618,10 @@
   "orientation": "x+90",
   "support": "none",
   "x_mm": 42.0,
-  "y_mm": 11.8,
+  "y_mm": 13.8,
   "z_mm": 8.0,
   "fits_P2S_A1": "yes",
-  "note": ""
+  "note": "CP5 FEA: solid (100% infill) for the steady cable load on the M4 hole"
  },
  {
   "part": "spring_idler_bracket_low",
@@ -710,7 +710,7 @@
   "support": "build plate only",
   "x_mm": 60.0,
   "y_mm": 73.8,
-  "z_mm": 19.8,
+  "z_mm": 23.8,
   "fits_P2S_A1": "yes",
   "note": "plate down; support under the encoder plate"
  },
@@ -760,7 +760,7 @@
   "profile": "STRONG",
   "orientation": "x-90",
   "support": "build plate only",
-  "x_mm": 95.2,
+  "x_mm": 97.4,
   "y_mm": 105.1,
   "z_mm": 99.8,
   "fits_P2S_A1": "yes",
