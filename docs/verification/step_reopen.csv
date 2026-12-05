@@ -67,7 +67,7 @@ step/parts/FM_spring_idler_bracket.step,True,True,True,True,1,1910.27,4.55e-14,0
 step/parts/FM_spring_idler_bracket_low.step,True,True,True,True,1,2078.64,4.07e-14,0.0,True
 step/parts/FM_spring_yoke.step,True,True,True,True,1,3077.15,1.63e-15,0.0,True
 step/parts/FM_test_caddy_2lb.step,True,True,True,True,1,116883.16,3.69e-14,0.0,True
-step/parts/FM_turret_base.step,True,True,True,True,1,155789.36,7.04e-12,0.0,True
+step/parts/FM_turret_base.step,True,True,True,True,1,152583.69,2.40e-13,0.0,True
 step/parts/FM_turret_bearing_spacer.step,True,True,True,True,1,3281.99,2.38e-14,0.0,True
 step/parts/FM_turret_boss_ring.step,True,True,True,True,1,9306.17,6.80e-14,0.0,True
 step/parts/FM_turret_cheek_idle_J2.step,True,True,True,True,1,34279.78,1.11e-13,0.0,True

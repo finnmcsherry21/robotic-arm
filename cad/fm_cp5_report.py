@@ -59,7 +59,7 @@ w("### 2.1 What failed the first time and what changed\n")
 for t in [
     "**turret_base: SF 0.15** (would have broken). The deck strip that carries the J2 drive cheek and motor joined the round deck through a 25 mm neck. "
     "Filled the gap (x -50 to 38, y -40 to -20), made the drive side 11 mm thick (was 6) with counterbored screws, added a 45 deg collar under the deck round the hub and a corner web at the last inside corner. "
-    "Pass 2: 0.98, pass 3: 1.37 (an inside corner where the top fill stopped short), now LC1 3.21 / LC2 1.81. Nothing else lives in that space; the base drum is clear out to r 92.",
+    "Pass 2: 0.98, pass 3: 1.37 (an inside corner where the top fill stopped short), then LC1 3.21 / LC2 1.81; after re-cutting the 6807 bearing seat (the thicker deck had grown into it) the final part is LC1 2.86 / LC2 1.62, both passing. Nothing else lives in that space; the base drum is clear out to r 92.",
     "**j2_spring_crank: SF 0.52, creep 49 MPa** (the balance springs pull on it all the time; it would have crept and snapped). The crank was 4 mm thick on a 2 mm hex. "
     "Now 8 mm thick with a tapered web (28 mm wide at the hub, no inside corner) and a 4 mm hex. The cable plane moved out 4 mm to make room (springs, idlers, anchor and deck slot moved with it). Now LC1 2.58; "
     "bulk creep stress 5.1 MPa. The 9.8 MPa peak sits on the sharp corner of the hex socket (a point the mesh can't resolve; the printed corner is rounded by the nozzle).",

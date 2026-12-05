@@ -5,7 +5,7 @@ Printed masses use the print profile (walls + infill) and ASSUMED densities PLA 
 | Link | Mass (g) | COM in link frame (mm) |
 |---|---|---|
 | base | 907 | 20.5, -0.5, 49.9 |
-| link1 | 1034 | -51.2, -35.2, 66.7 |
+| link1 | 1033 | -51.3, -35.4, 66.8 |
 | link2 | 911 | -0.0, 44.0, 109.3 |
 | link3 | 666 | 0.0, -54.7, 63.1 |
 | link4 | 557 | -48.5, -5.1, 61.8 |
@@ -14,7 +14,7 @@ Printed masses use the print profile (walls + infill) and ASSUMED densities PLA 
 | jaw_l | 12 | 6.6, -0.5, 74.8 |
 | jaw_r | 12 | -6.6, 0.5, 74.8 |
 
-Moving mass (everything above the base): **3510 g**.
+Moving mass (everything above the base): **3509 g**.
 
 Worst-pose gravity torque with the 2 lb payload at the pad centre (J2-J4: arm straight out horizontally; J5: wrist turned 90 deg so the tool sticks out sideways):
 

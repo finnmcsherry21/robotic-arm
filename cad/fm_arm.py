@@ -316,8 +316,14 @@ def turret_base():
     deck = deck.union(poly_prism([(38.0, -38.01), (44.0, -38.01), (38.0, -32.0)], 35, 46))
     # ... and a 45 deg collar under the deck round the hub (r 32 at z 27 -> r 40 at z 35): the deck-to-hub corner was the
     # next peak (layer tension, SF 2.0). Prints flipped, so the collar narrows upward: no overhang.
-    deck = deck.union(cq.Workplane("XZ").polyline([(31.5, 27.0), (32.0, 27.0), (40.0, 35.0), (40.0, 40.0), (31.5, 40.0)]).close()
-                      .revolve(360, (0, 0, 0), (0, 1, 0)))
+    collar = (cq.Workplane("XZ").polyline([(31.5, 27.0), (32.0, 27.0), (40.0, 35.0), (40.0, 40.0), (31.5, 40.0)]).close()
+              .revolve(360, (0, 0, 0), (0, 1, 0)))
+    # CP5 repo check (CI, 0.57 mm wall): on the +y side the collar sat under the J2 idle-cheek feet (M3x16 from below: blind
+    # holes with 0.6-0.8 mm skins) and next to the crank slot. No collar in the 35-145 deg sector (flat radial ends, so no slivers);
+    # the stress peaks it was added for are on the -y (drive) side.
+    _c, _s = math.cos(math.radians(35)), math.sin(math.radians(35))
+    collar = collar.cut(poly_prism([(0.0, 0.0), (60 * _c, 60 * _s), (0.0, 80.0), (-60 * _c, 60 * _s)], 20.0, 40.5))
+    deck = deck.union(collar)
     boss = cylz(32, 40, 46)                                  # the raised boss is now the separate turret_boss_ring
     t = h.union(deck).union(boss)
     t = t.cut(cylz(SEAT_6807 / 2, 16.0, 40.01))                               # CP5 static check: the 11 mm deck boxes (z 35-46, y to -20) reached into the 6807 seat; re-cut it
