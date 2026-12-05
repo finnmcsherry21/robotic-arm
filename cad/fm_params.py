@@ -57,8 +57,10 @@ CYC_T = 6.0          # disc thickness
 CYC_CLR = 0.16       # CP4: disc-to-lobe equidistant clearance (was 0.20). Lost motion scales with it (GEARBOX_VERIFICATION.md); >= 0.15 repo gap
 CYC_PIN_CLR = 0.16   # CP4: radial clearance of the 6 mm output pins in the disc holes beyond 2e (was 0.20): hole = 6 + 2e + 2 x 0.16
 CYC = {
-    # R lobe pitch radius, rp lobe radius, e eccentricity (R/(e*N) = 1.20 / 1.33, profiles checked loop-free)
-    "L": dict(R=28.0, rp=2.5, e=0.90, OD=84.0, bolt_r=45.0, lug_d=12.0, pin_r=18.2, fl_d=70.0, ins_r=28.0, ndisc=2, bolts="front"),   # DFP: bolts on 4 external lugs (counterbore wall was 0.4 mm)
+    # R lobe pitch radius, rp lobe radius, e eccentricity (lambda = e*N/R = 0.743 / 0.750, profiles checked loop-free)
+    # CP4: L was rp 2.5, e 0.90 (lambda 0.836): the disc lobe tip had a 0.19 mm convex radius, a near-cusp a 0.4 mm nozzle can't
+    # print. rp 2.25, e 0.80 gives 1.06 mm (S: 1.02). Same housing, bearings, pins, pin circle and 0.16 clearances.
+    "L": dict(R=28.0, rp=2.25, e=0.80, OD=84.0, bolt_r=45.0, lug_d=12.0, pin_r=18.2, fl_d=70.0, ins_r=28.0, ndisc=2, bolts="front"),   # DFP: bolts on 4 external lugs (counterbore wall was 0.4 mm)
     "S": dict(R=26.0, rp=2.0, e=0.75, OD=66.0, bolt_r=29.0, pin_r=17.6, fl_d=48.0, ins_r=20.0, ndisc=1, bolts="back"),   # DFP: insert walls >= 2 mm
 }
 CYC_FLANGE_T = 8.0
@@ -112,6 +114,7 @@ J6_GEAR_T = 46                   # carrier gear, module 1
 J6_SERVO_GEAR_T = 54             # CP3: servo gear 54T (was 46T) so the J6 servo sits further out and the gripper-servo ears clear it at J6 +/-60.
                                  # J6 = servo angle x 54/46 (servo +/-51 deg -> J6 +/-60 deg); firmware must apply this ratio
 J6_CD = (46 + 54) / 2 + 0.45     # CP4: +0.45 (was 0.6): normal backlash 0.31 mm = 0.156 mm per flank (repo 0.15 gap), contact ratio 1.32; DFP T23 0.3 mm start
+J6_GEAR_PHASE = 0.0              # deg: carrier teeth turned CCW by this; the servo gear turns back by phase x 46/54 so the mesh is unchanged (kept at 0: teeth symmetric about the servo pocket)
 PINION_T = 38                    # gripper pinion, module 1 (PD 38: 40 mm jaw travel per ~120 deg)
 RACK_X = 19.45                   # CP4: rack pitch line 19 + 0.45 mm (was 0.6): normal backlash 2 x 0.45 sin20 = 0.31 mm, contact ratio 1.40
 AS5600_PCB = (23.0, 23.0, 1.6)   # ASSUMED board size (WWZMDiB) - measure

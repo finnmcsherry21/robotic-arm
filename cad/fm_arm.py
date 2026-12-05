@@ -541,7 +541,7 @@ def j6_gear_servo():
 @part("j6_carrier", "printed", "PLA", "J6 rotating carrier: 46T gear, journal, gripper-servo cage, jaw rails")
 def j6_carrier():
     c = cylz(7.5, -5.5, 1.01)                                                  # journal into the 6802 (link6 frame: z=0 at plate top)
-    c = c.union(spur(J6_GEAR_T, 6.0, 0.1).translate((0, 0, 1.0)))             # gear z [1, 7] (link5 z 25..31)
+    c = c.union(spur(J6_GEAR_T, 6.0, 0.1).rotate(V(0, 0, 0), V(0, 0, 1), J6_GEAR_PHASE).translate((0, 0, 1.0)))             # gear z [1, 7] (link5 z 25..31)
     Lb, Wb, Hb = MG996R
     z0 = GRIP_SERVO_Z0                                                         # servo bottom
     cage = box(-Wb / 2 - 2.7, Wb / 2 + 2.7, -(Lb - MG996R_SHAFT_OFF) - 2.7, MG996R_SHAFT_OFF + 2.7, z0 - 0.4, z0 + Hb).cut(
@@ -558,7 +558,10 @@ def j6_carrier():
     # (SERVO_GRIP_RZ = 0: +x was tried and fails - the servo ears then hit the J6 servo. See GRIP_SERVO_Z0 instead.)
     R90 = lambda s: s.rotate(V(0, 0, 0), V(0, 0, 1), SERVO_GRIP_RZ)
     c = c.union(R90(cage))
-    c = c.cut(R90(box(-Wb / 2 - CLR, Wb / 2 + CLR, -(Lb - MG996R_SHAFT_OFF) - CLR, MG996R_SHAFT_OFF + CLR, 3.0, 30)))
+    # CP4: the servo pocket used to start at z 3.0 (left over from before the CP3 servo raise to z0 10.4). It cut 4 mm into the 46T gear
+    # (z 1-7) and removed the teeth from 246 to 295 deg, slicing the tooth at 297 deg down to a 1.15 mm wall, and that tooth carries the
+    # mesh at J6 +60. The pocket now starts above the gear, so the gear is a full 46T ring.
+    c = c.cut(R90(box(-Wb / 2 - CLR, Wb / 2 + CLR, -(Lb - MG996R_SHAFT_OFF) - CLR, MG996R_SHAFT_OFF + CLR, 7.5, 30)))
     # frame plate + rails on top, z [54.5, 58]
     zf0, zf1 = 54.5, 58.0
     fr = box(-28, 28, -60, 60, zf0, zf1).cut(cylz(9.0, zf0 - 1, zf1 + 1))
@@ -752,9 +755,9 @@ def coupon_gearbox():
         x = 18 + 32 * k
         c = c.union(ring(d / 2 + 3.0, d / 2, T - 0.01, T + H).translate((x, 20, 0))).cut(cylz(d / 2 - 1.5, -1, T + 1, x, 20))
         c = _label(c, x, 2.5, T, f"{d:.2f}", 2.2)
-    # row 2: disc output-pin holes for the 6 mm pins (nominal 6 + 2e + 2 x CYC_PIN_CLR: S 7.82, L 8.12; each +0.10) in a 6 mm pad
+    # row 2: disc output-pin holes for the 6 mm pins (nominal 6 + 2e + 2 x CYC_PIN_CLR: S 7.82, L 7.92; plus -0.10 and +0.10 around them) in a 6 mm pad
     c = c.union(box(4, 58, 44, 58, T - 0.01, T + H))
-    for k, d in enumerate([7.82, 7.92, 8.12, 8.22]):
+    for k, d in enumerate([7.72, 7.82, 7.92, 8.02]):
         x = 10.5 + 13.5 * k
         c = c.cut(cylz(d / 2, -1, T + H + 1, x, 51))
         c = _label(c, x, 40.5, T, f"{d:.2f}", 2.2)
@@ -922,7 +925,7 @@ place("wrist_yaw_body", "wrist_yaw_body", "link5", I)
 place("Magnet_J5", "Magnet_5x2_diametric", "link5", Tm(L_h["J5"] + 8.6 - MAGNET[1], 0, 0) @ Ry(90))
 place("Bearing_6802_J6", "Bearing_6802", "link5", Tm(0, 0, 18.5))
 place("Servo_MG996R_J6", "Servo_MG996R", "link5", Tm(J6_CD, 0, 31.0 + 4.0 + CLR) @ Rx(180) @ Rz(-90))
-place("j6_gear_servo", "j6_gear_servo", "link5", Tm(J6_CD, 0, 25.0) @ Rz(180.0 / J6_SERVO_GEAR_T))
+place("j6_gear_servo", "j6_gear_servo", "link5", Tm(J6_CD, 0, 25.0) @ Rz(180.0 / J6_SERVO_GEAR_T - J6_GEAR_PHASE * J6_GEAR_T / J6_SERVO_GEAR_T))
 # link6 carrier and gripper
 place("j6_carrier", "j6_carrier", "link6", I)
 place("Servo_MG996R_grip", "Servo_MG996R", "link6", Tm(0, 0, GRIP_SERVO_Z0 + MG996R[2]) @ Rz(90 + SERVO_GRIP_RZ))

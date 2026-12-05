@@ -91,7 +91,7 @@ K_SPEED = 0.50  # ASSUMED: torque available at <=375 rpm on 24 V, as fraction of
 ETA = dict(belt=0.95,      # ASSUMED, GT2 single stage
            cycloid=0.75,   # ASSUMED, printed cycloid (the reference arm claims 92.5 % for its roller cycloid)
            cycloid_back=0.55)  # ASSUMED backdrive efficiency (power-off check)
-BACKLASH_CYC_ARCMIN = 30.0  # CP4: +/- per printed cycloid stage, typical as printed (0.08 mm effective clearance; GEARBOX_VERIFICATION.md section 5). CAD-rigid: +/-58 (L) / +/-64 (S). Was 20 ASSUMED.
+BACKLASH_CYC_ARCMIN = 32.0  # CP4: +/- per printed cycloid stage, typical as printed (0.08 mm effective clearance; GEARBOX_VERIFICATION.md section 5: L +/-30.5, S +/-32). CAD-rigid: +/-61 (L) / +/-64 (S). Was 20 ASSUMED.
 
 # ---------------- Motion profile (chosen) ----------------
 MOTION = {  # joint: (max speed deg/s, max accel deg/s^2)

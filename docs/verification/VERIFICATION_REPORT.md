@@ -20,7 +20,7 @@ Three kinds of evidence, kept separate:
 
 ## 2. Calculations
 - **Motor torque**: docs/verification/stepper_current_recheck.md. The A4988 current convention was corrected: the earlier CP1/CP2 margins were 1.41x too optimistic. With the real CAD masses (mass_torque.md), at 1.2 A: J2 1.14, J3 1.05, J4 1.11, J5 1.63 (target 1.5). **As built, the arm is rated about 0.8 lb at 454 mm, not 2 lb.** Option B gets 2 lb (Finn chooses).
-- **Repeatability** (docs/calc/repeatability.csv, summary.json): with the AS5600 encoders closing the loop, about ±1.6 mm RSS and ±4.8 mm worst case at full reach (target ±5). Without encoders the worst case would be about 10.8 mm (CP4: cycloid lost motion from GEARBOX_VERIFICATION.md, +/-30 arcmin per stage as printed; was 7.9 mm at an assumed +/-20).
+- **Repeatability** (docs/calc/repeatability.csv, summary.json): with the AS5600 encoders closing the loop, about ±1.6 mm RSS and ±4.8 mm worst case at full reach (target ±5). Without encoders the worst case would be about 11.4 mm (CP4: cycloid lost motion from GEARBOX_VERIFICATION.md, +/-32 arcmin per stage as printed; was 7.9 mm at an assumed +/-20).
 - **Power**: about 39 W typical, 63 W peak, on the 120 W brick.
 - **Mass**: moving mass 3.44 kg; whole arm about 4.3 kg plus plank.
 

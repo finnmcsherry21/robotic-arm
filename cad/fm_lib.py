@@ -298,8 +298,8 @@ def keyed_hex(af, key_r):
     # order: (-y chord point), (+y chord point), 60, 120 .. 300 deg
     return pts
 
-HEX_IN_F = keyed_hex(8.6, 4.10)     # journal front hex: 8.6 A/F, +x vertex cut at r 4.10 (corners r 4.97)
-HEX_OUT_F = keyed_hex(9.0, 4.30)    # front-piece socket: 0.2 mm per flat; corners r 5.20 -> 7.5 - 0.9 - 5.20 = 1.40 mm wall to the -e eccentric
+HEX_IN_F = keyed_hex(8.6, 4.30)     # journal front hex: 8.6 A/F, +x vertex cut at r 4.30 (corners r 4.97); key flat to the 5.9 axle bore = 1.35 mm (CP4: 4.10 gave 1.15)
+HEX_OUT_F = keyed_hex(9.0, 4.50)    # front-piece socket: 0.2 mm per flat and at the key (4.50 vs 4.30); an uncut male corner (4.97) cannot pass the key; corners r 5.20 -> 7.5 - 0.80 - 5.20 = 1.50 mm wall to the -e eccentric (cycL e 0.80; cycS 0.75 -> 1.55)
 
 def cyc_input_journal(size):
     """Input journal: rear hex (drives from the pulley), journal through the input 6802, eccentric 1, front hex.

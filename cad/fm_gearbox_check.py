@@ -253,6 +253,31 @@ def cycloid_3d(sz, steps=24):
             worst[nm] = min(worst.get(nm, 9e9), v)
     return {k: round(v, 4) for k, v in worst.items()}
 
+
+# =============================================================================== 1b. lobe load and contact stress (estimate)
+E_STAR_PLA = 3500.0 / (2 * (1 - 0.36 ** 2))   # MPa, PLA on PLA (E 3.5 GPa, nu 0.36), effective modulus for two equal materials
+def lobe_load(sz, T_out):
+    """Blanche & Yang load share for a cycloid with no clearance: F(phi) = 4 T / (e N^2) * sin(phi) on the loaded half
+    (phi = angle between the pin and the line of eccentricity; on the disc profile it is (N-1) t, so phi 0 / pi
+    are the lobe tip and valley and the most loaded pins touch the flanks), split over the discs. Hertz line contact over the disc thickness
+    between the lobe (radius rp) and the disc profile at that pin (signed curvature from the analytic curve).
+    Rigid, perfect-share ESTIMATE; with clearance fewer lobes carry load (see the contact count in the simulation)."""
+    c = CYC[sz]; R, rp, e, N = c["R"], c["rp"], c["e"], CYC_N
+    Td = T_out / c["ndisc"] * (1.2 if c["ndisc"] == 2 else 1.0)      # two discs: 60/40 share allowance
+    prof, t = cyc_analytic(R, rp + CYC_CLR, e, N, 200000)
+    area = 0.5 * np.sum(prof[:, 0] * np.roll(prof[:, 1], -1) - np.roll(prof[:, 0], -1) * prof[:, 1])
+    kp = curvature(prof) * np.sign(area)                            # + convex, - concave
+    Fmax = 4 * Td * 1000 / (e * N * N)                              # N (T in N m, e in mm)
+    phi = np.mod((N - 1) * t, 2 * np.pi); m = phi < np.pi          # angle from the eccentricity line: (N-1) t (psi uses (1-N) t); tips/valleys at 0 / pi
+    F = Fmax * np.sin(phi[m]); inv_R = 1 / rp + kp[m]               # convex lobe on the disc profile
+    ok = inv_R > 0
+    p = np.zeros_like(F); p[ok] = np.sqrt(F[ok] * E_STAR_PLA * inv_R[ok] / (math.pi * CYC_T))
+    i = int(np.argmax(p))
+    # the lobe tip (smallest convex radius) sits at phi = 0 / pi where F -> 0; report its stress for a 10 % Fmax load anyway
+    tip = float(np.sqrt(0.1 * Fmax * E_STAR_PLA * (1 / rp + kp[m].max()) / (math.pi * CYC_T)))
+    return dict(T_out_Nm=T_out, T_per_disc_Nm=Td, F_max_N=Fmax, hertz_max_MPa=float(p[i]), at_phi_deg=float(np.degrees(phi[m][i])),
+                tip_hertz_at_10pct_Fmax_MPa=tip, E_star_MPa=E_STAR_PLA)
+
 # =============================================================================== 2. belts
 def belts():
     rows = []
@@ -473,11 +498,11 @@ def fits():
         dict(fit="6802 ID on eccentric cam", cad=15.00, part="journal / front", ring_turns="no (load turns with the cam)", coupon=[14.95, 15.00, 15.05], dfp="T17 snug", class_="line-to-line"),
         dict(fit="6802 ID on front journal (flange bearing)", cad=15.00, part="front", ring_turns="yes, light", coupon=[15.00, 15.05, 15.10, 15.15], dfp="T17", class_="line-to-line"),
         dict(fit="6 mm pin pressed in flange", cad=PIN_PRESS, part="flange", ring_turns="-", coupon=[5.8, 5.9, 6.0, 6.1, 6.2, 6.3], dfp="T18/T19", class_="press -0.10"),
-        dict(fit="6 mm pin in disc hole", cad=PIN[0] + 2 * c["L"]["e"] + 0.4, part="disc L", ring_turns="-", coupon=[7.70, 7.80, 7.90, 8.00], dfp="T16 moving >= 0.3 dia", class_="0.2 radial over 2e"),
-        dict(fit="6 mm pin in disc hole", cad=PIN[0] + 2 * c["S"]["e"] + 0.4, part="disc S", ring_turns="-", coupon=[7.70, 7.80, 7.90, 8.00], dfp="T16", class_="0.2 radial over 2e"),
+        dict(fit="6 mm pin in disc hole", cad=PIN[0] + 2 * c["L"]["e"] + 2 * CYC_PIN_CLR, part="disc L", ring_turns="-", coupon=[7.72, 7.82, 7.92, 8.02], dfp="T16 moving >= 0.3 dia", class_="0.16 radial over 2e"),
+        dict(fit="6 mm pin in disc hole", cad=PIN[0] + 2 * c["S"]["e"] + 2 * CYC_PIN_CLR, part="disc S", ring_turns="-", coupon=[7.72, 7.82, 7.92, 8.02], dfp="T16", class_="0.16 radial over 2e"),
         dict(fit="6 mm steel axle in journal core", cad=PIN_PRESS, part="journal, front", ring_turns="-", coupon=[5.8, 5.9, 6.0], dfp="T18", class_="press -0.10"),
         dict(fit="keyed front hex (journal into front)", cad="8.6 A/F in 9.0 A/F", part="journal / front", ring_turns="-", coupon=["KEY socket + male on lobe disc"], dfp="T16", class_="0.2 per flat"),
-        dict(fit="disc lobes to ring lobes", cad=0.2, part="disc / ring", ring_turns="-", coupon=["5-lobe ring sector + 4-lobe disc sector"], dfp="no source (skill: bench test)", class_="0.2 equidistant"),
+        dict(fit="disc lobes to ring lobes", cad=CYC_CLR, part="disc / ring", ring_turns="-", coupon=["5-lobe ring sector + 4-lobe disc sector"], dfp="no source (skill: bench test)", class_="0.16 equidistant"),
     ]
 
 def j(x):
@@ -490,16 +515,27 @@ def j(x):
 
 if __name__ == "__main__":
     t0 = time.time()
-    for sz in ("L", "S"):
-        r, cad, pinh = cycloid_check(sz); print(sz, "profile", {k: r[k] for k in ("cad_vs_analytic_max", "no_undercut", "trochoid_rho_min_convex")}, flush=True)
+    # --cyc L : re-check only that cycloid size and merge into the existing results (belts and gears unchanged)
+    only = sys.argv[sys.argv.index("--cyc") + 1] if "--cyc" in sys.argv else None
+    P_JSON = os.path.join(OUT, "gearbox_results.json")
+    if only:
+        RES.update(json.load(open(P_JSON)))
+    T_RATED = {"L": 8.50, "S": 2.50}    # N m at the output: the stall-limited motor torque through the reducer (fm_mass table, J2 / J4)
+    for sz in ((only,) if only else ("L", "S")):
+        r, cad, pinh = cycloid_check(sz); print(sz, "profile", {k: r[k] for k in ("cad_vs_analytic_max", "no_undercut", "trochoid_rho_min_convex", "profile_rho_min_convex")}, flush=True)
+        r["lobe_load"] = lobe_load(sz, T_RATED[sz]); print(sz, "load", r["lobe_load"], flush=True)
         r["sim"] = cycloid_sim(sz, r, cad, pinh); print(sz, "sim", r["sim"], flush=True)
         r["clash_3d_min_distance"] = cycloid_3d(sz, 12 if QUICK else 36); print(sz, "3d", r["clash_3d_min_distance"], flush=True)
         RES[f"cyc{sz}"] = r
-    RES["belts"] = belts(); print("belts done", flush=True)
-    RES["gt2_profile"] = gt2_profile(); print("gt2", RES["gt2_profile"], flush=True)
-    RES["involute"] = involute_checks(); print("inv", RES["involute"], flush=True)
-    RES["gears"] = gears(); print("gears", RES["gears"], flush=True)
+    if only:
+        for sz in ("L", "S"):
+            if sz != only: RES[f"cyc{sz}"]["lobe_load"] = lobe_load(sz, T_RATED[sz])
+    else:
+        RES["belts"] = belts(); print("belts done", flush=True)
+        RES["gt2_profile"] = gt2_profile(); print("gt2", RES["gt2_profile"], flush=True)
+        RES["involute"] = involute_checks(); print("inv", RES["involute"], flush=True)
+        RES["gears"] = gears(); print("gears", RES["gears"], flush=True)
     RES["fits"] = fits()
     RES["runtime_s"] = time.time() - t0
-    json.dump(j(RES), open(os.path.join(OUT, "gearbox_results.json"), "w"), indent=1)
+    json.dump(j(RES), open(P_JSON, "w"), indent=1)
     print("done", RES["runtime_s"])

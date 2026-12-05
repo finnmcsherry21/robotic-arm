@@ -23,6 +23,7 @@ for k, c in (("L", cl), ("S", cs)):
     s = c["sim"]["disc1"]
     w(f"| cyc{k} ({'/'.join(c['joints'])}) profile | CAD disc vs analytic curve <= 0.010 mm | {c['cad_vs_analytic_max'] * 1000:.1f} um | {ok(c['profile_within_0.01'])} |")
     w(f"| cyc{k} undercut | offset Rr + clearance < smallest convex radius of the pin-centre trochoid | {f(c['disc_offset'])} < {f(c['trochoid_rho_min_convex'])} mm (margin {f(c['undercut_margin'])}) | {ok(c['no_undercut'])} |")
+    w(f"| cyc{k} printable lobe tip | smallest convex radius of the final disc profile >= 1.0 mm (0.4 mm nozzle; no near-cusp) | {f(c['profile_rho_min_convex'])} mm (lambda {f(c['lambda_'])}) | {ok(c['profile_rho_min_convex'] >= 1.0)} |")
     w(f"| cyc{k} interference | min gap over one output turn, every disc, lobes and output pins | lobes {f(min(c['sim'][d]['min_lobe_gap_nominal'] for d in c['sim'] if d.startswith('disc')), 4)} mm, pins {f(min(c['sim'][d]['min_pin_hole_gap'] for d in c['sim'] if d.startswith('disc')), 4)} mm | {ok(not any(c['sim'][d]['interference'] for d in c['sim'] if d.startswith('disc')))} |")
     w(f"| cyc{k} ratio | simulated vs nominal {c['ratio_nominal']}:1 | {s['ratio_sim']:.6f}:1 | {ok(abs(s['ratio_sim'] - c['ratio_nominal']) < 1e-4)} |")
     w(f"| cyc{k} 3-D clash | all moving pairs over one input turn ({'36' if True else ''} steps), min distance | {min(c['clash_3d_min_distance'].values()):.3f} mm | {ok(min(c['clash_3d_min_distance'].values()) > 0.15 - 1e-3)} |")
@@ -61,6 +62,26 @@ for lab, k in rows:
 w("")
 w("No undercut: the profile is the trochoid offset inward by Rr'; it would cusp where the trochoid's convex radius of curvature drops below Rr'. "
   "Both sizes keep a margin (table), lambda < 1 (curtate), and the offset curve is a simple closed loop.\n")
+w("Printable lobe tip: the margin is also the smallest convex radius left on the disc lobe tip. CP4 first had cycL at Rr 2.5, E 0.90 "
+  "(lambda 0.836): a 0.19 mm tip radius, a near-cusp that a 0.4 mm nozzle can't print. The tip would round off by an uncontrolled amount "
+  "and carry a high contact stress. cycL is now Rr 2.25, E 0.80 (lambda 0.743, like cycS at 0.750), with a 1.06 mm tip radius. Housing, "
+  "R 28, N 26 / 25:1, bearings, output pins, pin circle and the 0.16 mm clearances are unchanged, and the disc pin holes shrink "
+  "8.12 -> 7.92 mm (thicker walls).\n")
+w("### 2.1a Lobe load and contact stress (estimate)\n")
+w("Blanche & Yang load share with no clearance: F(phi) = 4 T / (E N^2) sin(phi), split over the discs (cycL: 60 % on one disc). "
+  "Hertz line contact over the 6 mm disc between the lobe (Rr) and the disc profile at the same point, PLA on PLA (E* = 2.0 GPa). "
+  "The torque used is the motor's stall-limited output (fm_mass: J2 8.5 N m, J4 2.5 N m), so this is the worst case. With clearance "
+  "fewer lobes share the load, so treat the absolute numbers as an estimate and the old/new comparison as the result.\n")
+w("| | cycL old (Rr 2.5, E 0.90) | cycL now (Rr 2.25, E 0.80) | cycS |\n|---|---|---|---|")
+LLo = dict(F_max_N=33.53, hertz_max_MPa=132.96, tip_hertz_at_10pct_Fmax_MPa=45.28)   # same function on the old parameters
+LLn, LLs = cl["lobe_load"], cs["lobe_load"]
+w(f"| peak lobe force (N) | {LLo['F_max_N']:.1f} | {LLn['F_max_N']:.1f} | {LLs['F_max_N']:.1f} |")
+w(f"| peak contact stress (MPa) | {LLo['hertz_max_MPa']:.0f} | {LLn['hertz_max_MPa']:.0f} | {LLs['hertz_max_MPa']:.0f} |")
+w(f"| lobe tip stress at 10 % of peak force (MPa) | {LLo['tip_hertz_at_10pct_Fmax_MPa']:.0f} | {LLn['tip_hertz_at_10pct_Fmax_MPa']:.0f} | {LLs['tip_hertz_at_10pct_Fmax_MPa']:.0f} |")
+w("\nA smaller E raises the lobe force by 12.5 % (F is proportional to 1/E), but the flanks are much less sharply curved, so the peak "
+  "contact stress drops 44 %. Motor sizing is unchanged: the ratio, efficiency assumption and output torque are the same. Even the new "
+  "peak is near PLA's compressive strength at stall, and it falls with the square root of the torque (J2 at its 7.5 N m working load: "
+  f"about {LLn['hertz_max_MPa'] * (7.49 / 8.5) ** 0.5:.0f} MPa). Print the discs and the ring at 100 % infill, as the print plan says.\n")
 w("### 2.2 CAD disc vs the analytic curve\n")
 w("| size | CAD to curve, max | curve to CAD, max | limit |\n|---|---|---|---|")
 for k, c in (("L", cl), ("S", cs)):
@@ -149,8 +170,10 @@ w("\nContact ratio: the analytic value (length of the path of contact over the b
   "is an upper bound: after the backlash is closed it counts every tooth pair within 1 um, and a tooth tip that has just left the line "
   "of action separates only quadratically, so it stays within 1 um a little longer. Both meshes alternate between 1 and 2 pairs "
   "(with CR 1.32 two pairs share the load about a third of the time), which is normal for spur gears with CR below 2.\n")
-w("\nBacklash: the brief asks for 0.15-0.30 mm; the repo checker separately needs >= 0.15 mm between parts in the assembly, i.e. per flank. "
-  "With the teeth centred that forces >= 0.30 mm normal backlash in CAD. Both meshes now sit at 0.31 mm normal (0.156 per flank), the "
+w("\nWhy 0.31 and not <= 0.30: the repo's STEP checker requires a gap of at least 0.15 mm between any two parts in the assembly. "
+  "Meshing teeth have two flanks, so 2 x 0.15 = 0.30 mm normal backlash is the floor the checker allows in CAD. 0.31 is that floor plus a "
+  "small allowance for spline and centre-distance rounding (0.156 per flank).\n")
+w("Backlash detail: the brief asks for 0.15-0.30 mm. With the teeth centred, the per-flank gap rule forces >= 0.30 mm normal backlash in CAD. Both meshes now sit at 0.31 mm normal (0.156 per flank), the "
   "smallest value that passes the checker, inside DFP T23's 0.3 mm starting point. Printed teeth come out slightly fat (outer surfaces "
   "grow, DFP T5), so the as-printed backlash will be lower than the CAD value, typically 0.15-0.25 mm normal. The J6 servo's own gear "
   "train and deadband (about 0.45 deg) dominate J6 lost motion anyway.\n")
@@ -166,19 +189,22 @@ for k in cl["sim"]["clearance_sweep_lobe_lost_motion_arcmin"]:
 w("\nBearing play (6802, normal internal clearance 3-18 um at 15 mm bore) adds under 2 arcmin. These are rigid-body numbers: under load "
   "PLA deflection spreads the load over 6-7 lobes (table 2.3) and also adds wind-up. The AS5600 encoders read the joint outputs, so this "
   "lost motion sits inside the position loop: it costs stiffness and settling, not the closed-loop repeatability figure. "
-  "The CP1-CP3 sizing assumed +/-20 arcmin per stage for the open-loop estimate; the CAD-rigid values above are larger (see section 6).\n")
+  "The CP1-CP3 sizing assumed +/-20 arcmin per stage for the open-loop estimate. CP4 uses +/-32 (the typical as-printed row of this table, worst of L and S), "
+  "which raises the open-loop worst case to 11.4 mm. The closed-loop figures are unchanged.\n")
 # ---------------------------------------------------------------- coupon
 w("## 6. Gearbox fit coupon and what to check before the reducers\n")
 w("Two new parts, printed with the main coupons in PLA (STRONG profile; the disc sector at 100 % infill like the discs):\n")
 w("- `calibration_coupon_gearbox`: disc grip seats 23.85 / 23.95 / 24.05 in 6 mm rings (press a 6802 in by the outer ring: 23.95 should need a vise and spin smoothly), "
-  "disc output-pin holes 7.82 / 7.92 (cycS) and 8.12 / 8.22 (cycL) for the 6 mm pins, eccentric cam pegs 14.95 / 15.00 / 15.05 for the 6802 bore, the keyed front-hex socket on a -E cam, "
+  "disc output-pin holes 7.72 / 7.82 / 7.92 / 8.02 for the 6 mm pins (nominal cycS 7.82, cycL 7.92), eccentric cam pegs 14.95 / 15.00 / 15.05 for the 6802 bore, the keyed front-hex socket on a -E cam, "
   "and a 5-lobe sector of the cycL ring with the exact CAD lobes.")
 w("- `calibration_coupon_lobe_disc`: a 4-lobe sector of the cycL disc (exact CAD profile) carrying the male keyed hex. Set it in the ring sector at the lobe phase: a 0.15 mm feeler should pass at the closest lobe and 0.20 should not.\n")
 w("If the coupon says the printer closes more than about 0.12 mm of clearance, raise `CYC_CLR` / `CYC_PIN_CLR` in `cad/fm_params.py` by the difference and rebuild; "
   "if less, the reducer will have more lost motion than the 0.08 mm row of section 5 and the parameters can come down to 0.15 (the checker floor).\n")
 w("## 7. Fixes made in CP4\n")
 for t in [
-    "Front hex of the input journal: 10 mm A/F left a 0.6 mm wall (1.0 at the next corner) in the -E eccentric of the cycL front piece and fitted 6 ways (5 wrong). Now 8.6 A/F keyed (one corner cut): 1.40 mm wall, one way only.",
+    "Front hex of the input journal: 10 mm A/F left a 0.6 mm wall (1.0 at the next corner) in the -E eccentric of the cycL front piece and fitted 6 ways (5 wrong). Now 8.6 A/F keyed (one corner cut): 1.50 mm wall to the -E eccentric at cycL E 0.80, one way only. The key flat sits at r 4.30, leaving 1.35 mm to the 5.9 mm axle bore (r 4.10 gave 1.15, which the repo checker flagged); the socket key is at r 4.50.",
+    "J6 carrier gear: the gripper-servo pocket started at z 3.0, left over from before the CP3 servo raise, and cut 4 mm into the 46T gear. Teeth from 246 to 295 deg were missing and the tooth at 297 deg was sliced to a 1.15 mm wall, and that tooth carries the mesh at J6 +60. The pocket now starts above the gear (z 7.5): a full 46T ring with a 1.65 mm minimum wall.",
+    "cycL lobe tip: Rr 2.5 / E 0.90 (lambda 0.836) left a 0.19 mm convex radius, a near-cusp. Now Rr 2.25 / E 0.80 (lambda 0.743): 1.06 mm tip radius, peak contact stress -44 %, disc pin holes 8.12 -> 7.92.",
     "Cycloid disc outline: 10 -> 25 exact points per quarter-lobe spline (CAD error 7.7 -> 2.7 um).",
     "Cycloid clearances 0.20 -> 0.16 mm (lobes and output pins): lost motion -20 %, still above the 0.15 mm repo gap.",
     "GT2 printed pulleys: groove was a 1.11 mm semicircle sampled at 8 points per tooth; now the GT2 reference groove (1.494 wide, 0.764 deep) with exact OD arcs.",

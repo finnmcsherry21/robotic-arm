@@ -1,6 +1,6 @@
 # FM-6 gearbox verification (CP4)
 
-Every number below comes from `cad/fm_gearbox_check.py`, which reads the same B-rep the STEP files are written from, samples its edges (2-4 um spacing), compares them with the analytic curves, and runs rigid 2-D kinematic simulations. Raw results: `docs/verification/gearbox/gearbox_results.json`. Plots are in `docs/verification/gearbox/`. Re-run: `venv/bin/python cad/fm_gearbox_check.py && venv/bin/python cad/fm_gearbox_report.py` (full run 34 min on the build box).
+Every number below comes from `cad/fm_gearbox_check.py`, which reads the same B-rep the STEP files are written from, samples its edges (2-4 um spacing), compares them with the analytic curves, and runs rigid 2-D kinematic simulations. Raw results: `docs/verification/gearbox/gearbox_results.json`. Plots are in `docs/verification/gearbox/`. Re-run: `venv/bin/python cad/fm_gearbox_check.py && venv/bin/python cad/fm_gearbox_report.py` (full run 23 min on the build box).
 
 Rigid means no part deflects and every printed surface is exactly at its CAD size. Section 5 adds print tolerance.
 
@@ -8,17 +8,19 @@ Rigid means no part deflects and every printed surface is exactly at its CAD siz
 
 | item | check | result | status |
 |---|---|---|---|
-| cycL (J2/J3) profile | CAD disc vs analytic curve <= 0.010 mm | 2.7 um | PASS |
-| cycL undercut | offset Rr + clearance < smallest convex radius of the pin-centre trochoid | 2.660 < 2.848 mm (margin 0.188) | PASS |
-| cycL interference | min gap over one output turn, every disc, lobes and output pins | lobes 0.1598 mm, pins 0.1600 mm | PASS |
+| cycL (J2/J3) profile | CAD disc vs analytic curve <= 0.010 mm | 1.5 um | PASS |
+| cycL undercut | offset Rr + clearance < smallest convex radius of the pin-centre trochoid | 2.410 < 3.471 mm (margin 1.061) | PASS |
+| cycL printable lobe tip | smallest convex radius of the final disc profile >= 1.0 mm (0.4 mm nozzle; no near-cusp) | 1.061 mm (lambda 0.743) | PASS |
+| cycL interference | min gap over one output turn, every disc, lobes and output pins | lobes 0.1600 mm, pins 0.1600 mm | PASS |
 | cycL ratio | simulated vs nominal 25:1 | 25.000000:1 | PASS |
 | cycL 3-D clash | all moving pairs over one input turn (36 steps), min distance | 0.160 mm | PASS |
 | cycS (J4/J5) profile | CAD disc vs analytic curve <= 0.010 mm | 1.5 um | PASS |
 | cycS undercut | offset Rr + clearance < smallest convex radius of the pin-centre trochoid | 2.160 < 3.185 mm (margin 1.025) | PASS |
+| cycS printable lobe tip | smallest convex radius of the final disc profile >= 1.0 mm (0.4 mm nozzle; no near-cusp) | 1.025 mm (lambda 0.750) | PASS |
 | cycS interference | min gap over one output turn, every disc, lobes and output pins | lobes 0.1600 mm, pins 0.1600 mm | PASS |
 | cycS ratio | simulated vs nominal 25:1 | 25.000000:1 | PASS |
 | cycS 3-D clash | all moving pairs over one input turn (36 steps), min distance | 0.160 mm | PASS |
-| cycL two-disc phasing | disc 2 = disc 1 half an input turn later (gap traces) | max difference 4.0e-14 mm | PASS |
+| cycL two-disc phasing | disc 2 = disc 1 half an input turn later (gap traces) | max difference 2.6e-14 mm | PASS |
 | belts J1-J5 | owned loop, integer teeth, exact centre, >= 6 teeth in mesh | all owned, all integer, length error <= 5.7e-14 mm, min 6.54 teeth | PASS |
 | GT2 groove | CAD through the GT2 reference points, OD = PD - 0.508, belt tooth fits | points 1.0 um, OD error 0.09 um, tooth fits all sizes | PASS |
 | involute 38/46/54T | CAD flank vs exact involute | <= 2.1 um; no undercut (z >= 17.1) | PASS |
@@ -38,33 +40,47 @@ Profile: the standard equidistant (offset) cycloid, in the disc frame (t = 0..2 
 | parameter | cycL (J2, J3) | cycS (J4, J5) |
 |---|---|---|
 | ring pin circle R (mm) | 28.0000 | 26.0000 |
-| ring lobe radius Rr (mm) | 2.5000 | 2.0000 |
-| eccentricity E (mm) | 0.9000 | 0.7500 |
+| ring lobe radius Rr (mm) | 2.2500 | 2.0000 |
+| eccentricity E (mm) | 0.8000 | 0.7500 |
 | ring lobes N | 26 | 26 |
 | disc lobes N - 1 | 25 | 25 |
 | ratio (fixed ring) | 25 | 25 |
 | equidistant clearance (mm) | 0.1600 | 0.1600 |
-| disc offset Rr' (mm) | 2.6600 | 2.1600 |
-| shortening coefficient lambda = E N / R | 0.8357 | 0.7500 |
+| disc offset Rr' (mm) | 2.4100 | 2.1600 |
+| shortening coefficient lambda = E N / R | 0.7429 | 0.7500 |
 | discs | 2 | 1 |
 | disc thickness (mm) | 6.0000 | 6.0000 |
 | output pins | 4 | 4 |
 | output pin diameter (mm, steel) | 6.0000 | 6.0000 |
 | output pin circle radius (mm) | 18.2000 | 17.6000 |
-| disc hole diameter (mm) = 6 + 2E + 2 x pin clearance | 8.1200 | 7.8200 |
-| min convex radius of the pin-centre trochoid (mm) | 2.8475 | 3.1847 |
-| undercut margin (mm) | 0.1875 | 1.0247 |
-| min convex / concave radius of the final profile (mm) | 0.188 / 2.696 | 1.025 / 2.248 |
+| disc hole diameter (mm) = 6 + 2E + 2 x pin clearance | 7.9200 | 7.8200 |
+| min convex radius of the pin-centre trochoid (mm) | 3.4712 | 3.1847 |
+| undercut margin (mm) | 1.0612 | 1.0247 |
+| min convex / concave radius of the final profile (mm) | 1.061 / 2.511 | 1.025 / 2.248 |
 | profile is a simple closed curve | True | True |
 | disc 6802 seat (mm, measured on the B-rep) | 23.9500 | 23.9500 |
 
 No undercut: the profile is the trochoid offset inward by Rr'; it would cusp where the trochoid's convex radius of curvature drops below Rr'. Both sizes keep a margin (table), lambda < 1 (curtate), and the offset curve is a simple closed loop.
 
+Printable lobe tip: the margin is also the smallest convex radius left on the disc lobe tip. CP4 first had cycL at Rr 2.5, E 0.90 (lambda 0.836): a 0.19 mm tip radius, a near-cusp that a 0.4 mm nozzle can't print. The tip would round off by an uncontrolled amount and carry a high contact stress. cycL is now Rr 2.25, E 0.80 (lambda 0.743, like cycS at 0.750), with a 1.06 mm tip radius. Housing, R 28, N 26 / 25:1, bearings, output pins, pin circle and the 0.16 mm clearances are unchanged, and the disc pin holes shrink 8.12 -> 7.92 mm (thicker walls).
+
+### 2.1a Lobe load and contact stress (estimate)
+
+Blanche & Yang load share with no clearance: F(phi) = 4 T / (E N^2) sin(phi), split over the discs (cycL: 60 % on one disc). Hertz line contact over the 6 mm disc between the lobe (Rr) and the disc profile at the same point, PLA on PLA (E* = 2.0 GPa). The torque used is the motor's stall-limited output (fm_mass: J2 8.5 N m, J4 2.5 N m), so this is the worst case. With clearance fewer lobes share the load, so treat the absolute numbers as an estimate and the old/new comparison as the result.
+
+| | cycL old (Rr 2.5, E 0.90) | cycL now (Rr 2.25, E 0.80) | cycS |
+|---|---|---|---|
+| peak lobe force (N) | 33.5 | 37.7 | 19.7 |
+| peak contact stress (MPa) | 133 | 74 | 55 |
+| lobe tip stress at 10 % of peak force (MPa) | 45 | 24 | 18 |
+
+A smaller E raises the lobe force by 12.5 % (F is proportional to 1/E), but the flanks are much less sharply curved, so the peak contact stress drops 44 %. Motor sizing is unchanged: the ratio, efficiency assumption and output torque are the same. Even the new peak is near PLA's compressive strength at stall, and it falls with the square root of the torque (J2 at its 7.5 N m working load: about 70 MPa). Print the discs and the ring at 100 % infill, as the print plan says.
+
 ### 2.2 CAD disc vs the analytic curve
 
 | size | CAD to curve, max | curve to CAD, max | limit |
 |---|---|---|---|
-| cycL | 2.69 um | 1.60 um | 10 um |
+| cycL | 1.39 um | 1.50 um | 10 um |
 | cycS | 1.28 um | 1.50 um | 10 um |
 
 The disc outline is 100 B-spline segments (one per quarter lobe), each through 25 exact points of the equation. Deviation plots: `gearbox/cycL_profile.png`, `gearbox/cycS_profile.png`.
@@ -77,19 +93,19 @@ Ring lobes are exact circles at the CAD positions; the disc is the sampled CAD o
 
 | result | cycL disc 1 | cycL disc 2 | cycS disc |
 |---|---|---|---|
-| min disc-to-lobe gap (mm) | 0.1598 | 0.1598 | 0.1600 |
+| min disc-to-lobe gap (mm) | 0.1600 | 0.1600 | 0.1600 |
 | max of the min gap over the cycle (mm) | 0.1600 | 0.1600 | 0.1600 |
 | min pin-to-hole gap (mm) | 0.1600 | 0.1600 | 0.1600 |
 | interference | False | False | False |
 | simulated ratio | 25.000000 | 25.000000 | 25.000000 |
-| transmission error, peak-peak (arcsec) | 4.8 | 4.8 | 6.2 |
-| lost motion from the lobes (arcmin, mean / max) | 49.1 / 49.2 | 49.1 / 49.2 | 58.9 / 59.0 |
-| lost motion from the output pins (arcmin, mean / max) | 66.4 / 79.5 | 66.4 / 79.5 | 68.4 / 81.4 |
+| transmission error, peak-peak (arcsec) | 8.6 | 8.6 | 6.2 |
+| lost motion from the lobes (arcmin, mean / max) | 55.2 / 55.3 | 55.2 / 55.3 | 58.9 / 59.0 |
+| lost motion from the output pins (arcmin, mean / max) | 66.3 / 79.0 | 66.3 / 79.0 | 68.4 / 81.4 |
 | loaded lobes within 0.01 mm after take-up (min / mean) | 3 / 3.3 | 3 / 3.3 | 3 / 3.3 |
-| loaded lobes within 0.05 mm (min / mean) | 7 / 7.6 | 7 / 7.6 | 7 / 7.5 |
-| pressure angle of loaded lobes (deg, min / mean) | 29.4 / 37.2 | 29.4 / 37.2 | 38.7 / 44.9 |
+| loaded lobes within 0.05 mm (min / mean) | 7 / 7.4 | 7 / 7.4 | 7 / 7.5 |
+| pressure angle of loaded lobes (deg, min / mean) | 39.2 / 45.4 | 39.2 / 45.4 | 38.7 / 44.9 |
 
-Two-disc phasing (cycL): disc 2 sits at -E turned 180 deg (12.5 lobes). Its gap trace equals disc 1's half an input turn later to 4.0e-14 mm, so the discs are exactly opposed and the cam forces cancel. Output lost motion with both discs and the shared pins: 115.5 arcmin mean.
+Two-disc phasing (cycL): disc 2 sits at -E turned 180 deg (12.5 lobes). Its gap trace equals disc 1's half an input turn later to 2.6e-14 mm, so the discs are exactly opposed and the cam forces cancel. Output lost motion with both discs and the shared pins: 121.5 arcmin mean.
 
 ![cycL simulation](gearbox/cycL_sim.png)
 
@@ -103,20 +119,20 @@ Journal and front piece turn with the input, discs translate and turn, flange an
 |---|---|---|
 | disc1-disc2 | 0.5 | - |
 | disc1-flange | 6.8 | 0.3 |
-| disc1-front | 2.6825 | 3.7304 |
-| disc1-journal | 3.5364 | 3.6864 |
+| disc1-front | 2.8819 | 3.7304 |
+| disc1-journal | 3.6364 | 3.6864 |
 | disc1-pins | 0.16 | 0.16 |
-| disc1-ring | 0.1598 | 0.16 |
+| disc1-ring | 0.16 | 0.16 |
 | disc2-flange | 0.3 | - |
-| disc2-front | 3.575 | - |
-| disc2-journal | 2.7213 | - |
+| disc2-front | 3.675 | - |
+| disc2-journal | 2.9182 | - |
 | disc2-pins | 0.16 | - |
-| disc2-ring | 0.1598 | - |
-| front-ring | 7.6178 | 8.0849 |
+| disc2-ring | 0.16 | - |
+| front-ring | 7.6659 | 8.0849 |
 | journal-flange | 7.5948 | 3.7869 |
-| journal-ring | 3.6593 | 3.808 |
-| pins-front | 6.8 | 7.1 |
-| pins-journal | 6.8 | 6.35 |
+| journal-ring | 3.7584 | 3.808 |
+| pins-front | 6.9 | 7.1 |
+| pins-journal | 6.9 | 6.35 |
 | pins-ring | 1.5 | 1.3695 |
 
 ### 2.5 Bearing and pin fits vs the coupons and the DFP rules
@@ -129,11 +145,11 @@ Journal and front piece turn with the input, discs translate and turn, flange an
 | 6802 ID on eccentric cam | 15.0 | journal / front | no (load turns with the cam) | 14.95, 15.0, 15.05 | T17 snug | line-to-line |
 | 6802 ID on front journal (flange bearing) | 15.0 | front | yes, light | 15.0, 15.05, 15.1, 15.15 | T17 | line-to-line |
 | 6 mm pin pressed in flange | 5.9 | flange | - | 5.8, 5.9, 6.0, 6.1, 6.2, 6.3 | T18/T19 | press -0.10 |
-| 6 mm pin in disc hole | 8.2 | disc L | - | 7.7, 7.8, 7.9, 8.0 | T16 moving >= 0.3 dia | 0.2 radial over 2e |
-| 6 mm pin in disc hole | 7.9 | disc S | - | 7.7, 7.8, 7.9, 8.0 | T16 | 0.2 radial over 2e |
+| 6 mm pin in disc hole | 7.92 | disc L | - | 7.72, 7.82, 7.92, 8.02 | T16 moving >= 0.3 dia | 0.16 radial over 2e |
+| 6 mm pin in disc hole | 7.82 | disc S | - | 7.72, 7.82, 7.92, 8.02 | T16 | 0.16 radial over 2e |
 | 6 mm steel axle in journal core | 5.9 | journal, front | - | 5.8, 5.9, 6.0 | T18 | press -0.10 |
 | keyed front hex (journal into front) | 8.6 A/F in 9.0 A/F | journal / front | - | KEY socket + male on lobe disc | T16 | 0.2 per flat |
-| disc lobes to ring lobes | 0.2 | disc / ring | - | 5-lobe ring sector + 4-lobe disc sector | no source (skill: bench test) | 0.2 equidistant |
+| disc lobes to ring lobes | 0.16 | disc / ring | - | 5-lobe ring sector + 4-lobe disc sector | no source (skill: bench test) | 0.16 equidistant |
 
 Eccentric bearings: the cam load turns with the inner ring (stationary relative to it), so the cam is snug (15.00) and the disc grips the outer ring (23.95, DFP T17). The keyed front hex (8.6 A/F, one corner cut) fits one way only, which fixes eccentric 2 at 180 deg; its socket keeps a 1.40 mm wall to the -E eccentric surface.
 
@@ -192,7 +208,9 @@ Rack: flank angle 20.00 deg, tooth thickness on the pitch line 1.5708 mm (pi/2 =
 Contact ratio: the analytic value (length of the path of contact over the base pitch) is the design figure. The simulated count is an upper bound: after the backlash is closed it counts every tooth pair within 1 um, and a tooth tip that has just left the line of action separates only quadratically, so it stays within 1 um a little longer. Both meshes alternate between 1 and 2 pairs (with CR 1.32 two pairs share the load about a third of the time), which is normal for spur gears with CR below 2.
 
 
-Backlash: the brief asks for 0.15-0.30 mm; the repo checker separately needs >= 0.15 mm between parts in the assembly, i.e. per flank. With the teeth centred that forces >= 0.30 mm normal backlash in CAD. Both meshes now sit at 0.31 mm normal (0.156 per flank), the smallest value that passes the checker, inside DFP T23's 0.3 mm starting point. Printed teeth come out slightly fat (outer surfaces grow, DFP T5), so the as-printed backlash will be lower than the CAD value, typically 0.15-0.25 mm normal. The J6 servo's own gear train and deadband (about 0.45 deg) dominate J6 lost motion anyway.
+Why 0.31 and not <= 0.30: the repo's STEP checker requires a gap of at least 0.15 mm between any two parts in the assembly. Meshing teeth have two flanks, so 2 x 0.15 = 0.30 mm normal backlash is the floor the checker allows in CAD. 0.31 is that floor plus a small allowance for spline and centre-distance rounding (0.156 per flank).
+
+Backlash detail: the brief asks for 0.15-0.30 mm. With the teeth centred, the per-flank gap rule forces >= 0.30 mm normal backlash in CAD. Both meshes now sit at 0.31 mm normal (0.156 per flank), the smallest value that passes the checker, inside DFP T23's 0.3 mm starting point. Printed teeth come out slightly fat (outer surfaces grow, DFP T5), so the as-printed backlash will be lower than the CAD value, typically 0.15-0.25 mm normal. The J6 servo's own gear train and deadband (about 0.45 deg) dominate J6 lost motion anyway.
 
 ![gear meshes](gearbox/gears_sim.png)
 
@@ -202,26 +220,28 @@ Lost motion is linear in the clearances (simulation sweep below; lobes and pins 
 
 | effective clearance (mm) | cycL lobes (arcmin, mean) | cycL pins | cycS lobes | cycS pins |
 |---|---|---|---|---|
-| 0.04 | 12.3 | 16.9 | 14.7 | 17.4 |
-| 0.08 | 24.5 | 33.5 | 29.4 | 34.6 |
-| 0.12 | 36.8 | 50.1 | 44.1 | 51.6 |
-| 0.16 | 49.1 | 66.4 | 58.9 | 68.5 |
-| 0.20 | 61.4 | 82.7 | 73.7 | 85.2 |
+| 0.04 | 13.8 | 16.9 | 14.7 | 17.4 |
+| 0.08 | 27.6 | 33.5 | 29.4 | 34.6 |
+| 0.12 | 41.4 | 50.0 | 44.1 | 51.6 |
+| 0.16 | 55.2 | 66.3 | 58.9 | 68.5 |
+| 0.20 | 69.1 | 82.5 | 73.7 | 85.2 |
 
-Bearing play (6802, normal internal clearance 3-18 um at 15 mm bore) adds under 2 arcmin. These are rigid-body numbers: under load PLA deflection spreads the load over 6-7 lobes (table 2.3) and also adds wind-up. The AS5600 encoders read the joint outputs, so this lost motion sits inside the position loop: it costs stiffness and settling, not the closed-loop repeatability figure. The CP1-CP3 sizing assumed +/-20 arcmin per stage for the open-loop estimate; the CAD-rigid values above are larger (see section 6).
+Bearing play (6802, normal internal clearance 3-18 um at 15 mm bore) adds under 2 arcmin. These are rigid-body numbers: under load PLA deflection spreads the load over 6-7 lobes (table 2.3) and also adds wind-up. The AS5600 encoders read the joint outputs, so this lost motion sits inside the position loop: it costs stiffness and settling, not the closed-loop repeatability figure. The CP1-CP3 sizing assumed +/-20 arcmin per stage for the open-loop estimate. CP4 uses +/-32 (the typical as-printed row of this table, worst of L and S), which raises the open-loop worst case to 11.4 mm. The closed-loop figures are unchanged.
 
 ## 6. Gearbox fit coupon and what to check before the reducers
 
 Two new parts, printed with the main coupons in PLA (STRONG profile; the disc sector at 100 % infill like the discs):
 
-- `calibration_coupon_gearbox`: disc grip seats 23.85 / 23.95 / 24.05 in 6 mm rings (press a 6802 in by the outer ring: 23.95 should need a vise and spin smoothly), disc output-pin holes 7.82 / 7.92 (cycS) and 8.12 / 8.22 (cycL) for the 6 mm pins, eccentric cam pegs 14.95 / 15.00 / 15.05 for the 6802 bore, the keyed front-hex socket on a -E cam, and a 5-lobe sector of the cycL ring with the exact CAD lobes.
+- `calibration_coupon_gearbox`: disc grip seats 23.85 / 23.95 / 24.05 in 6 mm rings (press a 6802 in by the outer ring: 23.95 should need a vise and spin smoothly), disc output-pin holes 7.72 / 7.82 / 7.92 / 8.02 for the 6 mm pins (nominal cycS 7.82, cycL 7.92), eccentric cam pegs 14.95 / 15.00 / 15.05 for the 6802 bore, the keyed front-hex socket on a -E cam, and a 5-lobe sector of the cycL ring with the exact CAD lobes.
 - `calibration_coupon_lobe_disc`: a 4-lobe sector of the cycL disc (exact CAD profile) carrying the male keyed hex. Set it in the ring sector at the lobe phase: a 0.15 mm feeler should pass at the closest lobe and 0.20 should not.
 
 If the coupon says the printer closes more than about 0.12 mm of clearance, raise `CYC_CLR` / `CYC_PIN_CLR` in `cad/fm_params.py` by the difference and rebuild; if less, the reducer will have more lost motion than the 0.08 mm row of section 5 and the parameters can come down to 0.15 (the checker floor).
 
 ## 7. Fixes made in CP4
 
-- Front hex of the input journal: 10 mm A/F left a 0.6 mm wall (1.0 at the next corner) in the -E eccentric of the cycL front piece and fitted 6 ways (5 wrong). Now 8.6 A/F keyed (one corner cut): 1.40 mm wall, one way only.
+- Front hex of the input journal: 10 mm A/F left a 0.6 mm wall (1.0 at the next corner) in the -E eccentric of the cycL front piece and fitted 6 ways (5 wrong). Now 8.6 A/F keyed (one corner cut): 1.50 mm wall to the -E eccentric at cycL E 0.80, one way only. The key flat sits at r 4.30, leaving 1.35 mm to the 5.9 mm axle bore (r 4.10 gave 1.15, which the repo checker flagged); the socket key is at r 4.50.
+- J6 carrier gear: the gripper-servo pocket started at z 3.0, left over from before the CP3 servo raise, and cut 4 mm into the 46T gear. Teeth from 246 to 295 deg were missing and the tooth at 297 deg was sliced to a 1.15 mm wall, and that tooth carries the mesh at J6 +60. The pocket now starts above the gear (z 7.5): a full 46T ring with a 1.65 mm minimum wall.
+- cycL lobe tip: Rr 2.5 / E 0.90 (lambda 0.836) left a 0.19 mm convex radius, a near-cusp. Now Rr 2.25 / E 0.80 (lambda 0.743): 1.06 mm tip radius, peak contact stress -44 %, disc pin holes 8.12 -> 7.92.
 - Cycloid disc outline: 10 -> 25 exact points per quarter-lobe spline (CAD error 7.7 -> 2.7 um).
 - Cycloid clearances 0.20 -> 0.16 mm (lobes and output pins): lost motion -20 %, still above the 0.15 mm repo gap.
 - GT2 printed pulleys: groove was a 1.11 mm semicircle sampled at 8 points per tooth; now the GT2 reference groove (1.494 wide, 0.764 deep) with exact OD arcs.
