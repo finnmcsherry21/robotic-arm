@@ -25,4 +25,4 @@ Static check, 0.5 lb at the pad centre (J2-J4: arm straight out horizontally; J5
 | J4 | 17HS08-1004S, 1.0 A | 0.85 | 0.85 | 1.43 | **1.67** | 1.36 |
 | J5 | 17HS08-1004S, 1.0 A | 0.38 | 0.38 | 1.14 | **3.00** | 2.54 |
 
-J2 counterbalance: the empty arm needs **4.62 N·m** at horizontal; the 4 springs on the 53 mm crank hole give 4.13 N·m (90 % of nominal).
+J2 counterbalance: the empty arm needs **4.62 N·m** at horizontal; the 6 springs on the 53 mm crank hole give 4.13 N·m (90 % of nominal).

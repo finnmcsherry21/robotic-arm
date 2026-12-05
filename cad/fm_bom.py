@@ -84,10 +84,18 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     tot = sum(r["cost_usd"] for r in rows if r["status"] == "BUY" and isinstance(r["cost_usd"], (int, float)))
     md = ["# FM-6 bill of materials\n", f"**Purchases: ${tot:.2f} before shipping and tax** (budget $100, not counting the 24 V power brick and the control-box enclosure). "
-          "The Harfington items come to $41.09, over the $20 free-shipping line. Shipping on the other sellers (StepperOnline, eBay, Amazon, Menards, Bridge Wholesale, Digi-Key) wasn't checked.\n",
+          f"The Harfington items come to ${sum(r['cost_usd'] for r in rows if r['status']=='BUY' and r['supplier']=='Harfington'):.2f}, over the $20 free-shipping line, so the bearings stay there (Amazon has the same 10-pack for $7.57 but needs a $35 order for free shipping, https://www.amazon.com/dp/B019CPVD7M). Shipping on the other sellers (StepperOnline, eBay, Amazon, Menards, Bridge Wholesale, Digi-Key) wasn't checked.\n",
           "| To buy | Spec | Need | Own | Buy | Cost | Where |", "|---|---|---|---|---|---|---|"]
-    for r in rows:
+    merged = {}
+    for r in rows:  # one line per product (Cat6 is bought for the arm and for the electrical extensions)
         if r["status"] == "BUY" and r["cost_usd"]:
+            k = r["url"] or r["item"]
+            if k in merged:
+                m = merged[k]; m["qty_required"] += r["qty_required"]; m["qty_to_buy"] += r["qty_to_buy"]; m["cost_usd"] = round(m["cost_usd"] + r["cost_usd"], 2)
+            else:
+                merged[k] = dict(r)
+    for r in merged.values():
+        if True:
             md.append(f"| {r['item']} | {r['spec']} | {r['qty_required']} | {r['qty_owned']} | {r['qty_to_buy']} | ${r['cost_usd']:.2f} | {r['supplier']} ({r['url']}) |")
     CP5_TOTAL = 107.91
     md += ["", f"**Total ${tot:.2f} before shipping: ${tot-CP5_TOTAL:+.2f} vs the CP5 list (${CP5_TOTAL:.2f}).** CP6 changes: "
@@ -97,7 +105,7 @@ def main():
            "Freed by CP6 and already owned: GT2 belts 300/200/158/122, 7 GT2 pulleys, the 6x30 pins, M3x30 screws.",
            "If you need to cut more: borrow solder instead of buying it (-$8.99)."]
     md += ["", "Outside the $100: Mean Well GST120A24-P1M 24 V 5 A brick (https://www.ebay.com/itm/820112446886) and the printed control box.", "",
-           "A4988 heatsinks: yours have them; J2/J3 run at 1.5 A, so keep the base fan on the drivers.", "",
+           "A4988 heatsinks: yours have them; J3 runs at 1.5 A (J1/J2 1.2 A, J4/J5 1.0 A), so keep the base fan on the drivers.", "",
            "## Owned parts used", "| Item | Need | Own |", "|---|---|---|"]
     md += [f"| {r['item']} | {r['qty_required']} | {r['qty_owned']} |" for r in rows if r["status"] == "OWNED"]
     md += ["", "## Printed parts", "| Part | Material / profile | Qty | Notes |", "|---|---|---|---|"]

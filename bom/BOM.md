@@ -1,6 +1,6 @@
 # FM-6 bill of materials
 
-**Purchases: $121.81 before shipping and tax** (budget $100, not counting the 24 V power brick and the control-box enclosure). The Harfington items come to $41.09, over the $20 free-shipping line. Shipping on the other sellers (StepperOnline, eBay, Amazon, Menards, Bridge Wholesale, Digi-Key) wasn't checked.
+**Purchases: $121.81 before shipping and tax** (budget $100, not counting the 24 V power brick and the control-box enclosure). The Harfington items come to $48.29, over the $20 free-shipping line, so the bearings stay there (Amazon has the same 10-pack for $7.57 but needs a $35 order for free shipping, https://www.amazon.com/dp/B019CPVD7M). Shipping on the other sellers (StepperOnline, eBay, Amazon, Menards, Bridge Wholesale, Digi-Key) wasn't checked.
 
 | To buy | Spec | Need | Own | Buy | Cost | Where |
 |---|---|---|---|---|---|---|
@@ -14,14 +14,13 @@
 | AS5600 encoder, 2-pack | AS5600 + magnet | 5 | 4 | 2 | $5.06 | eBay (https://www.ebay.com/itm/114471842333) |
 | TCA9548A I2C multiplexer | TCA9548A breakout | 1 | 0 | 1 | $1.65 | eBay (https://www.ebay.com/itm/254313983276) |
 | TTL-RS485 module, auto direction | MAX485-type auto-flow | 2 | 0 | 2 | $3.80 | esp32s.com (https://esp32s.com/product/ttl-turn-to-rs485-module-485-to-serial-uart-level-mutual-conversion-hardware-automatic-flow-control-3-3v-5v-power-supply-module/) |
-| Cat6 patch cable 5 ft | 24 AWG stranded copper | 3 | 0 | 3 | $7.02 | Bridge Wholesale (https://bridgewholesale.com/products/5ft-cat-6-patch-cable) |
+| Cat6 patch cable 5 ft | 24 AWG stranded copper | 5 | 0 | 5 | $11.70 | Bridge Wholesale (https://bridgewholesale.com/products/5ft-cat-6-patch-cable) |
 | Solder 63/37 rosin core 0.8 mm |  | 1 | 0 | 1 | $8.99 | Amazon (https://www.amazon.com/dp/B075WB98FJ) |
 | Pine board 1x12 x 3 ft | cut to 450 mm | 1 | 0 | 1 | $6.39 | Menards (https://www.menards.com/main/building-materials/lumber-boards/boards/1-x-12-standard-pine-board/1031394/p-1444422482108-c-13115.htm) |
 | DC panel jack 5.5 x 2.5 mm, 5-pack | E-outstanding DC-099, 30 V 10 A, 11 mm hole | 1 | 0 | 5 | $7.99 | Amazon (https://www.amazon.com/outstanding-5-Pack-Threaded-Connector-Adapter/dp/B07C4F7BP5) |
 | Blade fuse ATOF 3 A, 32 V | Littelfuse 0287003.PXCN | 2 | 0 | 2 | $0.88 | Digi-Key (https://www.digikey.com/en/products/result?keywords=0287003.PXCN) |
 | Blade fuse ATOF 1 A, 32 V | Littelfuse 0287001.PXCN | 4 | 0 | 4 | $1.76 | Digi-Key (https://www.digikey.com/en/products/result?keywords=0287001.PXCN) |
 | Female header 1x8, 2.54 mm, through-hole | Sullins PPTC081LFBN-RC | 2 | 0 | 2 | $1.16 | Digi-Key (https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC081LFBN-RC/810147) |
-| Cat6 patch cable 5 ft, 24 AWG stranded copper | (generic) | 2 | 0 | 2 | $4.68 | Bridge Wholesale (https://bridgewholesale.com/products/5ft-cat-6-patch-cable) |
 
 **Total $121.81 before shipping: $+13.90 vs the CP5 list ($107.91).** CP6 changes: +2 packs of 6700ZZ ($16.64) and 50 dowels 3x25 ($8.16) for the four inline gearboxes; J4/J5 motors 17HS13 -> 17HS08 (-$1.46); 6802 pack dropped (the gearboxes no longer use them; you own 8 and 3 are needed) (-$9.44). The output runs in a greased printed bore instead of a 6706 bearing; a 6706 drop-in (ic_housing_6706, 4 for $16.14, https://www.harfington.com/products/p-1912451) is an optional upgrade.
 Freed by CP6 and already owned: GT2 belts 300/200/158/122, 7 GT2 pulleys, the 6x30 pins, M3x30 screws.
@@ -29,7 +28,7 @@ If you need to cut more: borrow solder instead of buying it (-$8.99).
 
 Outside the $100: Mean Well GST120A24-P1M 24 V 5 A brick (https://www.ebay.com/itm/820112446886) and the printed control box.
 
-A4988 heatsinks: yours have them; J2/J3 run at 1.5 A, so keep the base fan on the drivers.
+A4988 heatsinks: yours have them; J3 runs at 1.5 A (J1/J2 1.2 A, J4/J5 1.0 A), so keep the base fan on the drivers.
 
 ## Owned parts used
 | Item | Need | Own |

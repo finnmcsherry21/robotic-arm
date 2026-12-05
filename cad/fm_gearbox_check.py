@@ -1,4 +1,4 @@
-"""FM-6 gearbox verification (CP4): cycloid reducers J2-J5, GT2 belts J1-J5, J6 spur pair, gripper rack and pinion.
+"""FM-6 gear checks. CP6: run with --cp6 (J1 belt, J6 spur pair, gripper rack); the cycloid parts below are the CP4 reducers, kept as a library for fm_inline_check.\nOld text: cycloid reducers J2-J5, GT2 belts J1-J5, J6 spur pair, gripper rack and pinion.
 
 Every check reads the same B-rep the STEP files are written from (fm_lib / fm_build), samples its edges densely and
 compares with the analytic curve, then runs a 2-D rigid kinematic simulation. Writes
@@ -520,6 +520,12 @@ if __name__ == "__main__":
     P_JSON = os.path.join(OUT, "gearbox_results.json")
     if only:
         RES.update(json.load(open(P_JSON)))
+    if "--cp6" in sys.argv:   # CP6: J2-J5 use the inline cycloid (fm_inline_check.py); only the J1 belt and the J6/gripper gears remain here
+        RES["belts"] = [b for b in belts() if b["joint"] == "J1"]; print("belts", RES["belts"], flush=True)
+        RES["involute"] = involute_checks(); print("inv", RES["involute"], flush=True)
+        RES["gears"] = gears(); print("gears", RES["gears"], flush=True)
+        RES["runtime_s"] = time.time() - t0
+        json.dump(j(RES), open(P_JSON, "w"), indent=1); print("done", RES["runtime_s"]); sys.exit(0)
     T_RATED = {"L": 8.50, "S": 2.50}    # N m at the output: the stall-limited motor torque through the reducer (fm_mass table, J2 / J4)
     for sz in ((only,) if only else ("L", "S")):
         r, cad, pinh = cycloid_check(sz); print(sz, "profile", {k: r[k] for k in ("cad_vs_analytic_max", "no_undercut", "trochoid_rho_min_convex", "profile_rho_min_convex")}, flush=True)

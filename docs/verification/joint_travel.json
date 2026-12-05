@@ -6,9 +6,20 @@
    "software_limit": 175
   },
   "-": {
-   "last_clear": -175.0,
-   "first_contact": null,
-   "software_limit": -175
+   "last_clear": -140.0,
+   "first_contact": {
+    "angle": -142.5,
+    "clearance": -2.22,
+    "pair": [
+     "Pulley_GT2_20T_owned_J1",
+     "spring_yoke"
+    ],
+    "links": [
+     "base",
+     "link1"
+    ]
+   },
+   "software_limit": -135
   }
  },
  "J2": {
@@ -29,12 +40,12 @@
    "software_limit": 110
   },
   "-": {
-   "last_clear": -87.5,
+   "last_clear": -95.0,
    "first_contact": {
-    "angle": -90.0,
-    "clearance": 0.0,
+    "angle": -97.5,
+    "clearance": -11.25,
     "pair": [
-     "J3_cheek_drive",
+     "J3_act_cover",
      "turret_base"
     ],
     "links": [
@@ -42,7 +53,7 @@
      "link2"
     ]
    },
-   "software_limit": -80
+   "software_limit": -90
   }
  },
  "J3": {
@@ -100,7 +111,7 @@
    "last_clear": -77.5,
    "first_contact": {
     "angle": -80.0,
-    "clearance": -25.0,
+    "clearance": -24.87,
     "pair": [
      "forearm",
      "wrist_frame"
@@ -115,26 +126,26 @@
  },
  "J5": {
   "+": {
-   "last_clear": 77.5,
+   "last_clear": 72.5,
    "first_contact": {
-    "angle": 80.0,
-    "clearance": -0.99,
+    "angle": 75.0,
+    "clearance": -29.18,
     "pair": [
-     "J4_cheek_drive",
-     "Servo_MG996R_grip"
+     "J4_act_cover",
+     "j6_carrier"
     ],
     "links": [
      "link3",
      "link6"
     ]
    },
-   "software_limit": 70
+   "software_limit": 65
   },
   "-": {
-   "last_clear": -92.5,
+   "last_clear": -95.0,
    "first_contact": {
-    "angle": -95.0,
-    "clearance": 0.09,
+    "angle": -97.5,
+    "clearance": -26.32,
     "pair": [
      "wrist_frame",
      "wrist_yaw_body"
@@ -144,7 +155,7 @@
      "link5"
     ]
    },
-   "software_limit": -85
+   "software_limit": -90
   }
  },
  "J6": {

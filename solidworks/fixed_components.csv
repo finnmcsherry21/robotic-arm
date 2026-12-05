@@ -1,6 +1,10 @@
 instance
 base_floor
 base_drum
+base_fan_bracket
+base_lm2596_tray
+Fan_base
+LM2596_U7
 drum_band
 turret_post
 turret_clamp_ring

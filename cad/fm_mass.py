@@ -97,7 +97,7 @@ def main():
            "|---|---|---|---|---|---|---|"]
     for c in comp:
         md.append(f"| {c['joint']} | {c['motor']}, {c['i_set']} A | {c['cad_T_gravity']:.2f} | {c['cad_T_static_after_spring']:.2f} | {c['T_avail_grease']:.2f} | **{c['margin_grease']:.2f}** | {c['margin_dry']:.2f} |")
-    md += ["", f"J2 counterbalance: the empty arm needs **{T_self_J2:.2f} N·m** at horizontal; the 4 springs on the {SPRING_A:.0f} mm crank hole give {Tcb:.2f} N·m (90 % of nominal)."]
+    md += ["", f"J2 counterbalance: the empty arm needs **{T_self_J2:.2f} N·m** at horizontal; the {SPRING_N} springs on the {SPRING_A:.0f} mm crank hole give {Tcb:.2f} N·m (90 % of nominal)."]
     os.makedirs(os.path.join(REL, "docs", "verification"), exist_ok=True)
     open(os.path.join(REL, "docs", "verification", "mass_torque.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))

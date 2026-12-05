@@ -17,7 +17,7 @@ LINK = {inst: inst_link(link) for inst, p, link, M in A.INST}
 # which instance carries each link, and which parent instance carries each joint axis (local axis given)
 ANCHOR = {"base": "base_drum", "link1": "turret_base", "link2": "upper_arm", "link3": "forearm", "link4": "wrist_frame",
           "link5": "wrist_yaw_body", "link6": "j6_carrier", "jaw_l": "gripper_jaw_l", "jaw_r": "gripper_jaw_r"}
-AXIS_PARENT = {"J1": "base_drum", "J2": "J2_ring", "J3": "J3_ring", "J4": "J4_ring", "J5": "J5_ring", "J6": "wrist_yaw_body"}
+AXIS_PARENT = {"J1": "base_drum", "J2": "J2_ic_housing", "J3": "J3_ic_housing", "J4": "J4_ic_housing", "J5": "J5_ic_housing", "J6": "wrist_yaw_body"}
 # SolidWorks default planes: Front = XY (normal Z), Top = XZ (normal Y), Right = YZ (normal X)
 NORMAL_PLANE = {0: "Right Plane", 1: "Top Plane", 2: "Front Plane"}
 AXIS_PLANES = {0: ("Front Plane", "Top Plane"), 1: ("Front Plane", "Right Plane"), 2: ("Top Plane", "Right Plane")}

@@ -3,28 +3,28 @@
   "case": "single grip 5",
   "q": {},
   "grip": 5.0,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
   "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "single grip 25",
   "q": {},
   "grip": 25.0,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
+  "min_nonadjacent_mm": 8.49,
+  "nonadj_pair": "gripper_pad_l | gripper_jaw_r",
   "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "single grip 45",
   "q": {},
   "grip": 45.0,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
   "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "folded (stow)",
@@ -36,8 +36,8 @@
   "grip": 5.0,
   "min_nonadjacent_mm": -29.03,
   "nonadj_pair": "upper_arm | wrist_yaw_body",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "folded forward",
@@ -47,10 +47,10 @@
    "J4": 0
   },
   "grip": 5.0,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "folded back",
@@ -62,8 +62,8 @@
   "grip": 5.0,
   "min_nonadjacent_mm": -34.68,
   "nonadj_pair": "base_drum | wrist_yaw_body",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "fully extended horizontal",
@@ -73,10 +73,10 @@
    "J4": 0
   },
   "grip": 5.0,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "extended, gripper open",
@@ -87,10 +87,10 @@
    "J6": 60
   },
   "grip": 45.0,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.81,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "extended, max reach down",
@@ -100,10 +100,10 @@
    "J4": 0
   },
   "grip": 5.0,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "extended back",
@@ -113,10 +113,10 @@
    "J4": 0
   },
   "grip": 5.0,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
   "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "reach to the plank",
@@ -128,8 +128,8 @@
   "grip": 5.0,
   "min_nonadjacent_mm": -28.06,
   "nonadj_pair": "PLANK | wrist_yaw_body",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "wrist pitch+yaw max",
@@ -141,10 +141,10 @@
    "J6": 60
   },
   "grip": 5.0,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "wrist pitch-yaw min",
@@ -156,8 +156,8 @@
    "J6": -60
   },
   "grip": 5.0,
-  "min_nonadjacent_mm": 1.0,
-  "nonadj_pair": "J5_ring | j6_carrier",
+  "min_nonadjacent_mm": 7.11,
+  "nonadj_pair": "wrist_frame | j6_carrier",
   "min_adjacent_mm": 0.09,
   "adj_pair": "wrist_frame | wrist_yaw_body"
  },
@@ -172,10 +172,10 @@
    "J6": 60
   },
   "grip": 5.0,
-  "min_nonadjacent_mm": -197.36,
-  "nonadj_pair": "Motor_J5 | PLANK",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": -217.96,
+  "nonadj_pair": "J5_act_cover | PLANK",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "cable-critical: all at -limit",
@@ -190,8 +190,8 @@
   "grip": 5.0,
   "min_nonadjacent_mm": -42.34,
   "nonadj_pair": "forearm | turret_base",
-  "min_adjacent_mm": 0.09,
-  "adj_pair": "wrist_frame | wrist_yaw_body"
+  "min_adjacent_mm": -0.56,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "cable-critical: J1+ J2- J3+",
@@ -203,10 +203,10 @@
    "J5": 70
   },
   "grip": 5.0,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 2.2,
+  "nonadj_pair": "J4_act_cover | j6_carrier",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "cable-critical: J1- J2+ J3-",
@@ -218,10 +218,10 @@
    "J5": -95
   },
   "grip": 5.0,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.09,
-  "adj_pair": "wrist_frame | wrist_yaw_body"
+  "min_nonadjacent_mm": 7.19,
+  "nonadj_pair": "wrist_frame | j6_carrier",
+  "min_adjacent_mm": -0.56,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 000",
@@ -234,8 +234,8 @@
    "J6": 19.538227546052113
   },
   "grip": 23.8101702825778,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
+  "min_nonadjacent_mm": 7.13,
+  "nonadj_pair": "wrist_frame | j6_carrier",
   "min_adjacent_mm": 0.12,
   "adj_pair": "wrist_frame | wrist_yaw_body"
  },
@@ -250,10 +250,10 @@
    "J6": 27.57897991464192
   },
   "grip": 21.560257646612136,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 5.29,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 002",
@@ -266,10 +266,10 @@
    "J6": -28.137473467379756
   },
   "grip": 37.13461238445253,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 6.93,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 003",
@@ -282,10 +282,10 @@
    "J6": 36.573781595069164
   },
   "grip": 22.808496564513728,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.55,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 004",
@@ -298,10 +298,10 @@
    "J6": 10.628375622120899
   },
   "grip": 13.034972795219474,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 005",
@@ -314,10 +314,10 @@
    "J6": 17.34861728849937
   },
   "grip": 32.916414109590164,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 006",
@@ -330,10 +330,10 @@
    "J6": -23.481071271854987
   },
   "grip": 28.566269612188538,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.79,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 007",
@@ -346,10 +346,10 @@
    "J6": -22.526320768293736
   },
   "grip": 12.848965340795129,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 008",
@@ -362,10 +362,10 @@
    "J6": -58.49727613739968
   },
   "grip": 36.12230037723267,
-  "min_nonadjacent_mm": 1.03,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 009",
@@ -378,10 +378,10 @@
    "J6": -14.711424236857454
   },
   "grip": 20.566623297080156,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": -2.69,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 010",
@@ -394,10 +394,10 @@
    "J6": -12.268284473435685
   },
   "grip": 44.23894120492141,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.82,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 011",
@@ -412,8 +412,8 @@
   "grip": 38.25038056970195,
   "min_nonadjacent_mm": -102.46,
   "nonadj_pair": "PLANK | Servo_MG996R_J6",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 012",
@@ -426,10 +426,10 @@
    "J6": -49.688294656146724
   },
   "grip": 34.860635602527765,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 013",
@@ -442,10 +442,10 @@
    "J6": -45.18056251006942
   },
   "grip": 28.57662254624905,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 014",
@@ -458,10 +458,10 @@
    "J6": -10.73140746927568
   },
   "grip": 40.17175448588815,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.81,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 015",
@@ -474,10 +474,10 @@
    "J6": -14.702626618757556
   },
   "grip": 17.226941178580706,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 016",
@@ -490,10 +490,10 @@
    "J6": -14.874864493800118
   },
   "grip": 29.121256847919234,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 017",
@@ -506,10 +506,10 @@
    "J6": -25.10522822154212
   },
   "grip": 5.247692353661053,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 018",
@@ -522,10 +522,10 @@
    "J6": 26.22086260101507
   },
   "grip": 19.480453128398715,
-  "min_nonadjacent_mm": -54.83,
-  "nonadj_pair": "Motor_J5 | PLANK",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": -46.5,
+  "nonadj_pair": "forearm | turret_base",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 019",
@@ -538,10 +538,10 @@
    "J6": 13.61189247503009
   },
   "grip": 21.88446426576813,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 020",
@@ -554,10 +554,10 @@
    "J6": -16.563359532985842
   },
   "grip": 10.79834511307216,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 021",
@@ -570,10 +570,10 @@
    "J6": -47.348223884166615
   },
   "grip": 30.822806500755455,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 022",
@@ -586,10 +586,10 @@
    "J6": 39.9196001209468
   },
   "grip": 8.341743100004964,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 023",
@@ -604,8 +604,8 @@
   "grip": 36.65329922361649,
   "min_nonadjacent_mm": -240.37,
   "nonadj_pair": "PLANK | gripper_jaw_r",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 024",
@@ -620,8 +620,8 @@
   "grip": 16.05628266257996,
   "min_nonadjacent_mm": -44.24,
   "nonadj_pair": "PLANK | wrist_frame",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 025",
@@ -634,10 +634,10 @@
    "J6": 52.76056411910193
   },
   "grip": 8.347270340444265,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 026",
@@ -650,10 +650,10 @@
    "J6": -56.170425372913144
   },
   "grip": 8.425737097732963,
-  "min_nonadjacent_mm": 1.04,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 027",
@@ -666,10 +666,10 @@
    "J6": -15.541360945734212
   },
   "grip": 7.082634851901211,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 028",
@@ -684,8 +684,8 @@
   "grip": 34.260795019811354,
   "min_nonadjacent_mm": -100.72,
   "nonadj_pair": "PLANK | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 029",
@@ -698,10 +698,10 @@
    "J6": -51.123472138880125
   },
   "grip": 25.810672932415244,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 030",
@@ -714,10 +714,10 @@
    "J6": 8.212417826118383
   },
   "grip": 20.532368957006035,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": -1.76,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 031",
@@ -730,10 +730,10 @@
    "J6": -40.417932488956126
   },
   "grip": 17.659951148457896,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.83,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 032",
@@ -746,10 +746,10 @@
    "J6": -20.968423019402664
   },
   "grip": 20.243241347759373,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 033",
@@ -762,10 +762,10 @@
    "J6": 25.964690059745124
   },
   "grip": 30.805736048199456,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.81,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 034",
@@ -778,10 +778,10 @@
    "J6": 15.055737317501254
   },
   "grip": 20.38794996567816,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 035",
@@ -794,10 +794,10 @@
    "J6": -47.982446843030395
   },
   "grip": 19.704615651255743,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.15,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 036",
@@ -810,10 +810,10 @@
    "J6": 50.67346121467726
   },
   "grip": 16.7399260678032,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.1,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 037",
@@ -826,10 +826,10 @@
    "J6": -45.592992641276844
   },
   "grip": 9.488945216522549,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 038",
@@ -842,10 +842,10 @@
    "J6": 27.5328106510606
   },
   "grip": 31.038587006426567,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.76,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 039",
@@ -858,10 +858,10 @@
    "J6": 34.50517652456716
   },
   "grip": 13.558331810777474,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 040",
@@ -874,10 +874,10 @@
    "J6": 24.983331148063414
   },
   "grip": 32.35554079144511,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": -19.96,
+  "nonadj_pair": "J4_act_cover | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 041",
@@ -890,10 +890,10 @@
    "J6": -45.945676064862184
   },
   "grip": 42.93887995566354,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 042",
@@ -908,8 +908,8 @@
   "grip": 10.575973698615243,
   "min_nonadjacent_mm": -153.01,
   "nonadj_pair": "PLANK | wrist_frame",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": -2.61,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 043",
@@ -922,10 +922,10 @@
    "J6": 10.888174131103455
   },
   "grip": 15.929169425433782,
-  "min_nonadjacent_mm": -83.43,
-  "nonadj_pair": "Motor_J5 | PLANK",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": -36.9,
+  "nonadj_pair": "Spring_ext_J2_3 | forearm",
+  "min_adjacent_mm": -2.24,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 044",
@@ -938,10 +938,10 @@
    "J6": 11.258303608679483
   },
   "grip": 27.541756486168257,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.83,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 045",
@@ -954,10 +954,10 @@
    "J6": -36.89622692042754
   },
   "grip": 22.93679359696111,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.21,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 046",
@@ -970,10 +970,10 @@
    "J6": -45.610584182749456
   },
   "grip": 28.707861719468156,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 047",
@@ -986,10 +986,10 @@
    "J6": -3.5465274315575996
   },
   "grip": 38.675806416338425,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.82,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 048",
@@ -1002,10 +1002,10 @@
    "J6": -19.468350633150727
   },
   "grip": 15.072904324341327,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 049",
@@ -1018,10 +1018,10 @@
    "J6": -23.40919538440025
   },
   "grip": 8.301218571558259,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 7.5,
+  "nonadj_pair": "wrist_frame | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 050",
@@ -1034,10 +1034,10 @@
    "J6": -44.89677808902104
   },
   "grip": 41.41667333635951,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 051",
@@ -1050,10 +1050,10 @@
    "J6": -1.4333761443699942
   },
   "grip": 19.57048949091794,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 052",
@@ -1066,10 +1066,10 @@
    "J6": 35.73332545186767
   },
   "grip": 7.668931860199404,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 053",
@@ -1082,10 +1082,10 @@
    "J6": 0.6164668558583841
   },
   "grip": 9.543851251084053,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 054",
@@ -1098,10 +1098,10 @@
    "J6": -45.0145695661427
   },
   "grip": 19.041589897379172,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.29,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 055",
@@ -1114,10 +1114,10 @@
    "J6": 15.465840809495006
   },
   "grip": 39.38009574385734,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.79,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 056",
@@ -1130,10 +1130,10 @@
    "J6": 36.45313578514525
   },
   "grip": 27.87614714238114,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 6.47,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 057",
@@ -1146,10 +1146,10 @@
    "J6": -59.81598699589427
   },
   "grip": 40.296139614081596,
-  "min_nonadjacent_mm": 1.01,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 2.17,
+  "nonadj_pair": "PLANK | wrist_yaw_body",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 058",
@@ -1162,10 +1162,10 @@
    "J6": 26.556973547983233
   },
   "grip": 20.362847725637955,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 5.14,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": -1.96,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 059",
@@ -1178,10 +1178,10 @@
    "J6": -42.323183682219856
   },
   "grip": 31.691962111571165,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 060",
@@ -1194,10 +1194,10 @@
    "J6": -47.53496558744817
   },
   "grip": 22.83058356449329,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 061",
@@ -1212,8 +1212,8 @@
   "grip": 9.842709123852366,
   "min_nonadjacent_mm": -239.11,
   "nonadj_pair": "PLANK | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": -2.53,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 062",
@@ -1228,8 +1228,8 @@
   "grip": 26.673604779039245,
   "min_nonadjacent_mm": -94.54,
   "nonadj_pair": "PLANK | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 063",
@@ -1242,10 +1242,10 @@
    "J6": 26.202822419556455
   },
   "grip": 6.82961300030366,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 064",
@@ -1258,10 +1258,10 @@
    "J6": -0.5639455703570633
   },
   "grip": 26.47136725627774,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.52,
+  "nonadj_pair": "gripper_pad_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 065",
@@ -1276,8 +1276,8 @@
   "grip": 7.32851334591162,
   "min_nonadjacent_mm": -166.84,
   "nonadj_pair": "PLANK | gripper_jaw_r",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 066",
@@ -1290,10 +1290,10 @@
    "J6": 11.337328257622517
   },
   "grip": 8.60417688344393,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 067",
@@ -1306,10 +1306,10 @@
    "J6": -33.50779252438788
   },
   "grip": 20.37267979678161,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.98,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 068",
@@ -1322,10 +1322,10 @@
    "J6": 10.14550556908182
   },
   "grip": 29.758649231134576,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.81,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 069",
@@ -1338,10 +1338,10 @@
    "J6": 17.279282662621668
   },
   "grip": 38.47869322513974,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 070",
@@ -1354,10 +1354,10 @@
    "J6": -15.48778555290869
   },
   "grip": 44.726382721968335,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.79,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 071",
@@ -1370,10 +1370,10 @@
    "J6": -21.808397039106133
   },
   "grip": 31.530391866470005,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 072",
@@ -1386,10 +1386,10 @@
    "J6": -38.81160674740008
   },
   "grip": 15.526888475312056,
-  "min_nonadjacent_mm": -57.95,
-  "nonadj_pair": "Motor_J5 | PLANK",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 0.24,
+  "nonadj_pair": "turret_base | forearm",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 073",
@@ -1402,10 +1402,10 @@
    "J6": 42.32433363749959
   },
   "grip": 33.69296284851042,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.83,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": -1.05,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 074",
@@ -1418,10 +1418,10 @@
    "J6": -31.14830306147516
   },
   "grip": 5.6021258000560925,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 075",
@@ -1434,10 +1434,10 @@
    "J6": 16.93168996413779
   },
   "grip": 39.55323867345435,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 076",
@@ -1450,10 +1450,10 @@
    "J6": -12.163169452024107
   },
   "grip": 24.551380936099406,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 077",
@@ -1466,10 +1466,10 @@
    "J6": -57.14835870876043
   },
   "grip": 13.701978503147334,
-  "min_nonadjacent_mm": 1.04,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 7.19,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 078",
@@ -1482,10 +1482,10 @@
    "J6": -21.253263684384713
   },
   "grip": 29.58585484446745,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 079",
@@ -1498,10 +1498,10 @@
    "J6": -33.258333574959806
   },
   "grip": 19.062784750962905,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 5.08,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 080",
@@ -1514,10 +1514,10 @@
    "J6": 49.51783260031462
   },
   "grip": 34.48395074221014,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.81,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 081",
@@ -1530,10 +1530,10 @@
    "J6": 48.348854465796634
   },
   "grip": 19.557881296785755,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 082",
@@ -1546,10 +1546,10 @@
    "J6": 25.52410893524396
   },
   "grip": 19.898844237217347,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 5.23,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 083",
@@ -1562,10 +1562,10 @@
    "J6": -3.334583723021126
   },
   "grip": 9.162020224599491,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 084",
@@ -1578,10 +1578,10 @@
    "J6": -20.682849820057363
   },
   "grip": 23.14611686255063,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 085",
@@ -1594,10 +1594,10 @@
    "J6": 16.538495473984142
   },
   "grip": 30.589317091086667,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 086",
@@ -1610,10 +1610,10 @@
    "J6": 49.27383826345633
   },
   "grip": 24.20143053873425,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.52,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 087",
@@ -1626,10 +1626,10 @@
    "J6": 13.502710224947435
   },
   "grip": 26.45948179123994,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.51,
+  "nonadj_pair": "gripper_jaw_l | gripper_pad_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 088",
@@ -1642,10 +1642,10 @@
    "J6": 33.78191952663752
   },
   "grip": 19.439267727890403,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.14,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 089",
@@ -1658,10 +1658,10 @@
    "J6": -17.678264345735407
   },
   "grip": 5.627742273317833,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 090",
@@ -1676,8 +1676,8 @@
   "grip": 24.339653350897123,
   "min_nonadjacent_mm": -73.45,
   "nonadj_pair": "PLANK | Servo_MG996R_J6",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 091",
@@ -1690,10 +1690,10 @@
    "J6": -54.043426274602176
   },
   "grip": 13.911250492142976,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 6.75,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 092",
@@ -1706,10 +1706,10 @@
    "J6": 30.68102171001364
   },
   "grip": 30.518230117799447,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.18,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 093",
@@ -1722,10 +1722,10 @@
    "J6": -35.90412819282165
   },
   "grip": 44.060430501442966,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.37,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 094",
@@ -1740,8 +1740,8 @@
   "grip": 39.183410000567285,
   "min_nonadjacent_mm": -19.99,
   "nonadj_pair": "PLANK | wrist_yaw_body",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 095",
@@ -1754,10 +1754,10 @@
    "J6": 58.914635858322114
   },
   "grip": 8.953831946353024,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 096",
@@ -1770,10 +1770,10 @@
    "J6": 32.06224130593425
   },
   "grip": 35.828656544726314,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 097",
@@ -1786,10 +1786,10 @@
    "J6": -56.503896749983554
   },
   "grip": 9.204297186434909,
-  "min_nonadjacent_mm": 1.07,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": -2.24,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 098",
@@ -1802,10 +1802,10 @@
    "J6": 18.49813051645883
   },
   "grip": 28.94247470022323,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.82,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 099",
@@ -1818,10 +1818,10 @@
    "J6": 53.17469996632059
   },
   "grip": 31.86971861320103,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.81,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 100",
@@ -1834,10 +1834,10 @@
    "J6": -56.072678295748204
   },
   "grip": 22.534781460463723,
-  "min_nonadjacent_mm": 1.05,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 101",
@@ -1850,10 +1850,10 @@
    "J6": -22.210372064151784
   },
   "grip": 33.921040701121086,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.79,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 102",
@@ -1866,10 +1866,10 @@
    "J6": 56.16933940625513
   },
   "grip": 28.839631753463774,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 7.31,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 103",
@@ -1882,10 +1882,10 @@
    "J6": -52.154347994607676
   },
   "grip": 26.38473458744548,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 104",
@@ -1898,10 +1898,10 @@
    "J6": 40.40049394547576
   },
   "grip": 6.600668576304742,
-  "min_nonadjacent_mm": -68.64,
-  "nonadj_pair": "Motor_J5 | PLANK",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 0.25,
+  "nonadj_pair": "PLANK | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 105",
@@ -1914,10 +1914,10 @@
    "J6": 50.068729146694466
   },
   "grip": 15.806530354714262,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 106",
@@ -1930,10 +1930,10 @@
    "J6": 11.77687110049446
   },
   "grip": 44.75624564884293,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.83,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 107",
@@ -1946,10 +1946,10 @@
    "J6": -51.71289286250341
   },
   "grip": 44.30834946016277,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 108",
@@ -1962,10 +1962,10 @@
    "J6": 30.486652321975754
   },
   "grip": 20.30723237711751,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.53,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": -1.85,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 109",
@@ -1978,10 +1978,10 @@
    "J6": 12.676753015856079
   },
   "grip": 25.95413802586963,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.49,
+  "nonadj_pair": "gripper_jaw_l | gripper_pad_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 110",
@@ -1994,10 +1994,10 @@
    "J6": 33.57440044693743
   },
   "grip": 11.403115114994172,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 111",
@@ -2010,10 +2010,10 @@
    "J6": -55.23082462727386
   },
   "grip": 19.921819700696936,
-  "min_nonadjacent_mm": 1.07,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.14,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 112",
@@ -2026,10 +2026,10 @@
    "J6": -20.75591960948968
   },
   "grip": 30.533427729116536,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.81,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 113",
@@ -2042,10 +2042,10 @@
    "J6": -48.79358691278112
   },
   "grip": 42.33534213516556,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 114",
@@ -2058,10 +2058,10 @@
    "J6": 13.486305106608071
   },
   "grip": 32.45221202763391,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.9,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 115",
@@ -2074,10 +2074,10 @@
    "J6": 27.650099017864918
   },
   "grip": 36.27001480491208,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.83,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 116",
@@ -2090,10 +2090,10 @@
    "J6": 46.1313355944247
   },
   "grip": 32.76252173521933,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 7.54,
+  "nonadj_pair": "wrist_frame | j6_carrier",
+  "min_adjacent_mm": -1.76,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 117",
@@ -2106,10 +2106,10 @@
    "J6": -58.204718404045636
   },
   "grip": 31.374607575603363,
-  "min_nonadjacent_mm": 1.04,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 118",
@@ -2122,10 +2122,10 @@
    "J6": 52.887391053565665
   },
   "grip": 14.476359882265228,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 119",
@@ -2138,10 +2138,10 @@
    "J6": -11.9810383342001
   },
   "grip": 34.66740539145107,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.85,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 120",
@@ -2154,10 +2154,10 @@
    "J6": -47.23432967002491
   },
   "grip": 15.277134545551835,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 5.67,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 121",
@@ -2170,10 +2170,10 @@
    "J6": -11.850778670165816
   },
   "grip": 30.514062617096826,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 9.05,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 122",
@@ -2186,10 +2186,10 @@
    "J6": -27.681038902383456
   },
   "grip": 14.323628648964405,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 7.5,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 123",
@@ -2204,8 +2204,8 @@
   "grip": 41.77760723650321,
   "min_nonadjacent_mm": -155.84,
   "nonadj_pair": "PLANK | gripper_jaw_l",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 124",
@@ -2218,10 +2218,10 @@
    "J6": -36.85179500668776
   },
   "grip": 44.315509532878295,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.21,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 125",
@@ -2236,8 +2236,8 @@
   "grip": 30.560050907976418,
   "min_nonadjacent_mm": -24.91,
   "nonadj_pair": "PLANK | wrist_yaw_body",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 126",
@@ -2250,10 +2250,10 @@
    "J6": -16.43884371169362
   },
   "grip": 31.36447821789755,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.48,
+  "nonadj_pair": "wrist_frame | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 127",
@@ -2268,8 +2268,8 @@
   "grip": 7.087034751211836,
   "min_nonadjacent_mm": -168.37,
   "nonadj_pair": "PLANK | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 128",
@@ -2284,8 +2284,8 @@
   "grip": 44.769263503561035,
   "min_nonadjacent_mm": -46.11,
   "nonadj_pair": "PLANK | wrist_frame",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 129",
@@ -2298,8 +2298,8 @@
    "J6": 55.71705695974735
   },
   "grip": 16.703682585937514,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
   "min_adjacent_mm": 0.11,
   "adj_pair": "wrist_frame | wrist_yaw_body"
  },
@@ -2314,10 +2314,10 @@
    "J6": -15.262955406525677
   },
   "grip": 9.533913646510953,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": -1.05,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 131",
@@ -2330,10 +2330,10 @@
    "J6": 28.09387306369611
   },
   "grip": 12.679613307723043,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 132",
@@ -2346,10 +2346,10 @@
    "J6": -30.9938746572244
   },
   "grip": 21.618375740967302,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 5.83,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 133",
@@ -2362,10 +2362,10 @@
    "J6": -21.921978525754625
   },
   "grip": 22.599920616785415,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 7.74,
+  "nonadj_pair": "turret_base | wrist_yaw_body",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 134",
@@ -2378,10 +2378,10 @@
    "J6": -30.095751884342064
   },
   "grip": 26.189536325707827,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 6.17,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 135",
@@ -2394,10 +2394,10 @@
    "J6": -31.034865558262684
   },
   "grip": 9.661761514246585,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 136",
@@ -2410,10 +2410,10 @@
    "J6": 41.60251385644389
   },
   "grip": 10.923045955623166,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 137",
@@ -2426,10 +2426,10 @@
    "J6": 15.729230346433269
   },
   "grip": 33.159890227511525,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 138",
@@ -2442,10 +2442,10 @@
    "J6": -42.962673432502534
   },
   "grip": 11.229856635146778,
-  "min_nonadjacent_mm": 1.13,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 7.88,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 139",
@@ -2458,10 +2458,10 @@
    "J6": 44.28476880783211
   },
   "grip": 34.82196645656086,
-  "min_nonadjacent_mm": 1.11,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 7.85,
+  "nonadj_pair": "wrist_frame | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 140",
@@ -2474,10 +2474,10 @@
    "J6": 53.14880877813293
   },
   "grip": 5.343894526011286,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 141",
@@ -2490,10 +2490,10 @@
    "J6": 46.65872400799647
   },
   "grip": 5.684480508816039,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 142",
@@ -2506,10 +2506,10 @@
    "J6": -49.03078788211195
   },
   "grip": 11.662497810987421,
-  "min_nonadjacent_mm": -19.27,
-  "nonadj_pair": "Motor_J5 | upper_arm",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 7.84,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 143",
@@ -2522,10 +2522,10 @@
    "J6": 11.261779197554034
   },
   "grip": 25.4465975634256,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 2.18,
+  "nonadj_pair": "J4_act_cover | j6_carrier",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  },
  {
   "case": "random 144",
@@ -2538,10 +2538,10 @@
    "J6": 45.048853852219466
   },
   "grip": 29.879351398446772,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 7.27,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 145",
@@ -2554,10 +2554,10 @@
    "J6": 32.72608419568451
   },
   "grip": 34.05834010742247,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.8,
+  "nonadj_pair": "J5_ic_housing | j6_carrier",
+  "min_adjacent_mm": -2.47,
+  "adj_pair": "Pulley_GT2_20T_owned_J1 | spring_yoke"
  },
  {
   "case": "random 146",
@@ -2570,10 +2570,10 @@
    "J6": -32.51533306030088
   },
   "grip": 29.09275676683368,
-  "min_nonadjacent_mm": 1.1,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 5.3,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J2_ic_housing | J2_ic_flange"
  },
  {
   "case": "random 147",
@@ -2586,10 +2586,10 @@
    "J6": -50.19246441502742
   },
   "grip": 25.90321604065487,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.14,
+  "adj_pair": "J5_ic_housing | J5_ic_flange"
  },
  {
   "case": "random 148",
@@ -2602,10 +2602,10 @@
    "J6": 4.321726379766403
   },
   "grip": 16.69697453125157,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 8.45,
+  "nonadj_pair": "gripper_jaw_l | gripper_jaw_r",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J3_ic_housing | J3_ic_flange"
  },
  {
   "case": "random 149",
@@ -2618,9 +2618,9 @@
    "J6": 50.1818535728559
   },
   "grip": 10.541537384990253,
-  "min_nonadjacent_mm": 1.12,
-  "nonadj_pair": "J5_ring | j6_carrier",
-  "min_adjacent_mm": 0.15,
-  "adj_pair": "Belt_GT2_280mm_J1 | j1_pulley_120T"
+  "min_nonadjacent_mm": 4.1,
+  "nonadj_pair": "Servo_MG996R_J6 | gripper_jaw_l",
+  "min_adjacent_mm": 0.13,
+  "adj_pair": "J4_ic_housing | J4_ic_flange"
  }
 ]
