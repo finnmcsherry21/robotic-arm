@@ -1,0 +1,241 @@
+wire_id,cable,conductor,signal,voltage,gauge,length_mm,from_area,from_ref,from_connector,from_pin,to_area,to_ref,to_connector,to_pin,cable_description,notes
+MATE-01,MATE,-,+24V_IN,24 V,connector,,BOX,PS1,P1M 5.5x2.5 plug centre,+V,BOX,J1,DC-099 centre-pin lug,1,connector mating (plug into socket),adapter plug centre pin
+MATE-02,MATE,-,GND,0 V,connector,,BOX,PS1,P1M plug sleeve,-V,BOX,J1,DC-099 sleeve lug,2,connector mating (plug into socket),adapter plug sleeve
+FH-01,FH,F1 lead A,+24V_IN,24 V,12 AWG,80,BOX,J1,DC-099 centre-pin lug (solder),1,BOX,F1,fuse holder,1,lead of an owned 12 AWG inline fuse holder,solder to the jack centre-pin lug
+FH-02,FH,F1 lead B,+24V_F,24 V,12 AWG,80,BOX,F1,fuse holder,2,BOX,WL1,lever port,1,lead of an owned 12 AWG inline fuse holder,
+FH-03,FH,spare holder lead 1,+24V_F,24 V,12 AWG,100,BOX,WL1,lever port,2,BOX,K1,relay pin (solder),COM,lead of an owned 12 AWG inline fuse holder,cut from the 4th (unused) fuse holder; solder to relay COM pin
+FH-04,FH,F3 lead A,+24V_F,24 V,12 AWG,80,BOX,WL1,lever port,3,BOX,F3,fuse holder,1,lead of an owned 12 AWG inline fuse holder,
+FH-05,FH,F3 lead B,+24V_LOG,24 V,12 AWG,80,BOX,F3,fuse holder,2,BOX,WL3,lever port,1,lead of an owned 12 AWG inline fuse holder,
+FH-06,FH,F2 lead A,VMOT_RLY,24 V (switched),12 AWG,80,BOX,K1,relay pin (solder),NO,BOX,F2,fuse holder,1,lead of an owned 12 AWG inline fuse holder,solder to relay NO pin
+FH-07,FH,F2 lead B,VMOT_SW,24 V (switched),12 AWG,80,BOX,F2,fuse holder,2,BOX,WL2,lever port,1,lead of an owned 12 AWG inline fuse holder,
+FH-08,FH,spare holder lead 2,GND,0 V,12 AWG,100,BOX,J1,DC-099 sleeve lug (solder),2,BOX,WL4,lever port,1,lead of an owned 12 AWG inline fuse holder,cut from the 4th fuse holder; solder to jack SLEEVE lug
+PWR-01,PWR,BR/W offcut,+24V_LOG,24 V,24 AWG,120,BOX,WL3,lever port,2,BOX,U1,buck IN+ pad (solder),IN+,Cat6 offcut conductors,
+PWR-02,PWR,BR offcut,GND,0 V,24 AWG,120,BOX,WL4,lever port,2,BOX,U1,buck IN- pad (solder),IN-,Cat6 offcut conductors,
+PCB-01,PCB,-,GND,0 V,PCB,,BOX,U1,,IN-,BOX,U1,,OUT-,connected on the module's own PCB (verify by continuity),LM2596 module: IN- and OUT- are the same copper
+PWR-03,PWR,O/W offcut,+5V_BOX,5.2 V,24 AWG,100,BOX,U1,buck OUT+ pad (solder),OUT+,BOX,K1,relay coil pin (solder),C1,Cat6 offcut conductors,set U1 to 5.20 V BEFORE connecting
+DUP-01,DUP,red,+5V_BOX,5.2 V,Dupont jumper (gauge not marked),150,BOX,U1,buck OUT+ pad (solder),OUT+,BOX,U2,ULN '+' header pin,+,pre-crimped Dupont jumper,"female end on ULN module '+' pin, other end soldered"
+DUP-02,DUP,black,GND,0 V,Dupont jumper (gauge not marked),150,BOX,U1,buck OUT- pad (solder),OUT-,BOX,U2,ULN '-' header pin,-,pre-crimped Dupont jumper,
+DUP-03,DUP,brown,RLY_COIL_N,0 / 5.2 V (coil low side),Dupont jumper (gauge not marked),120,BOX,U2,ULN 5-pin socket (OUT1 pin),OUT1,BOX,K1,relay coil pin (solder),C2,pre-crimped Dupont jumper,female end on the motor-socket pin that beeps to ULN2003 pin 16 (OUT1)
+BB-01,BB,-,RLY_REQ,5 V logic,breadboard,,BOX,U3,,D4,BOX,R2,,1,breadboard contact (same row) on the ada65 tiny breadboard,R2 lead in the D4 row
+SIG-01,SIG,G/W offcut,RLY_REQ_R,5 V logic,24 AWG,250,BOX,R2,R2 lead (solder),2,BOX,S1,E-stop NC terminal 11 (screw),11,Cat6 offcut conductor,"soldered to R2's other lead (tape it), screw at E-stop NC"
+SIG-02,SIG,G offcut,RLY_DRV,5 V logic,24 AWG,250,BOX,S1,E-stop NC terminal 12 (screw),12,BOX,U3,breadboard D5 row,D5,Cat6 offcut conductor,tinned end into the D5 row
+DUP-04,DUP,yellow,RLY_DRV,5 V logic,Dupont jumper (gauge not marked),120,BOX,U3,breadboard D5 row,D5,BOX,U2,ULN IN1 header pin,IN1,pre-crimped Dupont jumper,"male end in D5 row, female end on ULN IN1"
+BB-02,BB,-,RLY_DRV,5 V logic,breadboard,,BOX,U3,,D5,BOX,R3,,1,breadboard contact (same row) on the ada65 tiny breadboard,R3 (100k) lead in the D5 row
+BB-03,BB,-,GND,0 V,breadboard,,BOX,R3,,2,BOX,U3,,GND,breadboard contact (same row) on the ada65 tiny breadboard,R3 other lead in a Nano GND row
+SIG-03,SIG,B/W offcut,ESTOP_NO,5 V logic,24 AWG,250,BOX,S1,E-stop NO terminal 13 (screw),13,BOX,U3,breadboard D6 row,D6,Cat6 offcut conductor,
+SIG-04,SIG,B offcut,GND,0 V,24 AWG,250,BOX,S1,E-stop NO terminal 14 (screw),14,BOX,U3,breadboard GND row,GND,Cat6 offcut conductor,
+BB-04,BB,-,LED_PWR,5 V logic,breadboard,,BOX,U3,,D7,BOX,R8,,1,breadboard contact (same row) on the ada65 tiny breadboard,R8 (220) lead in the D7 row
+SIG-05,SIG,O/W offcut,LED_A,~2 V,24 AWG,250,BOX,R8,R8 lead (solder),2,BOX,D1,LED long leg (solder),A,Cat6 offcut conductor,LED on the box lid; solder + tape
+SIG-06,SIG,O offcut,GND,0 V,24 AWG,250,BOX,D1,LED short leg (solder),K,BOX,U3,breadboard GND row,GND,Cat6 offcut conductor,
+PWR-04,PWR,BR/W offcut,VMOT_SW,24 V (switched),24 AWG,100,BOX,WL2,lever port,2,BOX,R4,solder junction,1,Cat6 offcut conductors,"24 V tap kept OFF the breadboard: R4, R6, R7 soldered together on this wire end, taped"
+SOLDER-01,SOLDER,-,VMOT_SW,24 V (switched),solder joint,,BOX,R4,,1,BOX,R6,,1,"solder joint (component lead to lead), insulated with tape",bleeder
+SOLDER-02,SOLDER,-,VMOT_SW,24 V (switched),solder joint,,BOX,R4,,1,BOX,R7,,1,"solder joint (component lead to lead), insulated with tape",bleeder
+SOLDER-03,SOLDER,-,GND,0 V,solder joint,,BOX,R6,,2,BOX,R7,,2,"solder joint (component lead to lead), insulated with tape",
+PWR-05,PWR,BR offcut,GND,0 V,24 AWG,100,BOX,R6,solder junction,2,BOX,U1,buck OUT- pad (solder),OUT-,Cat6 offcut conductors,
+SIG-07,SIG,G/W offcut,VMOT_SENSE_BOX,0-2.4 V analog,24 AWG,150,BOX,R4,R4 lead (solder),2,BOX,U3,breadboard A0 row,A0,Cat6 offcut conductor,"R4 (100k) lead soldered to the wire, tinned end into A0 row"
+BB-05,BB,-,VMOT_SENSE_BOX,0-2.4 V analog,breadboard,,BOX,U3,,A0,BOX,R5,,1,breadboard contact (same row) on the ada65 tiny breadboard,R5 (10k) lead in the A0 row
+BB-06,BB,-,GND,0 V,breadboard,,BOX,R5,,2,BOX,U3,,GND,breadboard contact (same row) on the ada65 tiny breadboard,R5 other lead in a GND row
+SIG-08,SIG,G offcut,GND,0 V,24 AWG,150,BOX,U3,breadboard GND row,GND,BOX,U1,buck OUT- pad (solder),OUT-,Cat6 offcut conductor,Nano ground = box ground (needed for the ULN input and RS-485)
+DUP-05,DUP,red,+5V_NANO,5 V (USB),Dupont jumper (gauge not marked),150,BOX,U3,breadboard 5V row,5V,BOX,U4,RS-485 VCC pin,VCC,pre-crimped Dupont jumper,Nano 5V pin is fed by USB only; never connect the box buck to it
+DUP-06,DUP,black,GND,0 V,Dupont jumper (gauge not marked),150,BOX,U3,breadboard GND row,GND,BOX,U4,RS-485 GND pin,GND,pre-crimped Dupont jumper,
+DUP-07,DUP,green,BOX_485_RO,5 V logic,Dupont jumper (gauge not marked),150,BOX,U4,RS-485 RXD pin,RXD,BOX,U3,breadboard D8 row,D8,pre-crimped Dupont jumper,module output -> Nano D8 (AltSoftSerial RX)
+BB-07,BB,-,BOX_TX,5 V logic,breadboard,,BOX,U3,,D9,BOX,R1,,1,breadboard contact (same row) on the ada65 tiny breadboard,R1 (1k) lead in the D9 row
+DUP-08,DUP,white,BOX_485_DI,5 V logic,Dupont jumper (gauge not marked),150,BOX,R1,R1 lead (solder),2,BOX,U4,RS-485 TXD pin,TXD,pre-crimped Dupont jumper,"R1 lead soldered to the cut end, female end on module TXD"
+W1-01,W1,O/W,VMOT_SW,24 V (switched),24 AWG,1500,BOX,WL2,lever port,3,BOX,P1,GX16-8 plug solder cup 1,1,"Cat6 patch cable 1.5 m, 24 AWG stranded (main detachable cable)",
+W1-02,W1,O,GND,0 V,24 AWG,1500,BOX,WL4,lever port,3,BOX,P1,GX16-8 plug solder cup 2,2,"Cat6 patch cable 1.5 m, 24 AWG stranded (main detachable cable)",
+W1-03,W1,G/W,VMOT_SW,24 V (switched),24 AWG,1500,BOX,WL2,lever port,4,BOX,P1,GX16-8 plug solder cup 3,3,"Cat6 patch cable 1.5 m, 24 AWG stranded (main detachable cable)",
+W1-04,W1,G,GND,0 V,24 AWG,1500,BOX,WL4,lever port,4,BOX,P1,GX16-8 plug solder cup 4,4,"Cat6 patch cable 1.5 m, 24 AWG stranded (main detachable cable)",
+W1-05,W1,B/W,RS485_A,RS-485 0-5 V,24 AWG,1500,BOX,U4,RS-485 A+ screw terminal,A,BOX,P1,GX16-8 plug solder cup 5,5,"Cat6 patch cable 1.5 m, 24 AWG stranded (main detachable cable)",
+W1-06,W1,B,RS485_B,RS-485 0-5 V,24 AWG,1500,BOX,U4,RS-485 B- screw terminal,B,BOX,P1,GX16-8 plug solder cup 6,6,"Cat6 patch cable 1.5 m, 24 AWG stranded (main detachable cable)",
+W1-07,W1,BR/W,+24V_LOG,24 V,24 AWG,1500,BOX,WL3,lever port,3,BOX,P1,GX16-8 plug solder cup 7,7,"Cat6 patch cable 1.5 m, 24 AWG stranded (main detachable cable)",
+W1-08,W1,BR,GND,0 V,24 AWG,1500,BOX,WL4,lever port,5,BOX,P1,GX16-8 plug solder cup 8,8,"Cat6 patch cable 1.5 m, 24 AWG stranded (main detachable cable)",
+MATE-03,MATE,-,VMOT_SW,24 V (switched),connector,,BOX,P1,GX16 plug,1,BASE,J2,GX16 socket,1,connector mating (plug into socket),GX16-8 plug into base socket (keyed)
+MATE-04,MATE,-,GND,0 V,connector,,BOX,P1,GX16 plug,2,BASE,J2,GX16 socket,2,connector mating (plug into socket),GX16-8 plug into base socket (keyed)
+MATE-05,MATE,-,VMOT_SW,24 V (switched),connector,,BOX,P1,GX16 plug,3,BASE,J2,GX16 socket,3,connector mating (plug into socket),GX16-8 plug into base socket (keyed)
+MATE-06,MATE,-,GND,0 V,connector,,BOX,P1,GX16 plug,4,BASE,J2,GX16 socket,4,connector mating (plug into socket),GX16-8 plug into base socket (keyed)
+MATE-07,MATE,-,RS485_A,RS-485 0-5 V,connector,,BOX,P1,GX16 plug,5,BASE,J2,GX16 socket,5,connector mating (plug into socket),GX16-8 plug into base socket (keyed)
+MATE-08,MATE,-,RS485_B,RS-485 0-5 V,connector,,BOX,P1,GX16 plug,6,BASE,J2,GX16 socket,6,connector mating (plug into socket),GX16-8 plug into base socket (keyed)
+MATE-09,MATE,-,+24V_LOG,24 V,connector,,BOX,P1,GX16 plug,7,BASE,J2,GX16 socket,7,connector mating (plug into socket),GX16-8 plug into base socket (keyed)
+MATE-10,MATE,-,GND,0 V,connector,,BOX,P1,GX16 plug,8,BASE,J2,GX16 socket,8,connector mating (plug into socket),GX16-8 plug into base socket (keyed)
+PWR-06,PWR,O/W offcut,VMOT_SW,24 V (switched),24 AWG,120,BASE,J2,GX16 socket cup 1 (solder),1,BASE,WL5,lever port,1,Cat6 offcut conductors,
+PWR-07,PWR,G/W offcut,VMOT_SW,24 V (switched),24 AWG,120,BASE,J2,GX16 socket cup 3 (solder),3,BASE,WL5,lever port,2,Cat6 offcut conductors,
+PWR-08,PWR,O offcut,GND,0 V,24 AWG,120,BASE,J2,GX16 socket cup 2 (solder),2,BASE,WL6,lever port,1,Cat6 offcut conductors,
+PWR-09,PWR,G offcut,GND,0 V,24 AWG,120,BASE,J2,GX16 socket cup 4 (solder),4,BASE,WL6,lever port,2,Cat6 offcut conductors,
+PWR-10,PWR,BR/W offcut,+24V_LOG,24 V,24 AWG,120,BASE,J2,GX16 socket cup 7 (solder),7,BASE,WL7,lever port,1,Cat6 offcut conductors,
+PWR-11,PWR,BR offcut,GND,0 V,24 AWG,120,BASE,J2,GX16 socket cup 8 (solder),8,BASE,WL8,lever port,1,Cat6 offcut conductors,
+SIG-09,SIG,B/W offcut,RS485_A,RS-485 0-5 V,24 AWG,150,BASE,J2,GX16 socket cup 5 (solder),5,BASE,U8,RS-485 A+ screw terminal,A,Cat6 offcut conductor,keep A/B twisted
+SIG-10,SIG,B offcut,RS485_B,RS-485 0-5 V,24 AWG,150,BASE,J2,GX16 socket cup 6 (solder),6,BASE,U8,RS-485 B- screw terminal,B,Cat6 offcut conductor,
+PWR2-01,PWR2,pair,VMOT_SW,24 V (switched),2x24 AWG (~21 AWG),150,BASE,WL5,lever port,3,BASE,U5,shield VMOT + screw terminal,VM+,"two Cat6 conductors twisted together, ends tinned",check polarity twice: reversed VMOT destroys the drivers
+PWR2-02,PWR2,pair,GND,0 V,2x24 AWG (~21 AWG),150,BASE,WL6,lever port,3,BASE,U5,shield VMOT - screw terminal,VM-,"two Cat6 conductors twisted together, ends tinned",
+PWR-12,PWR,O/W offcut,VMOT_SW,24 V (switched),24 AWG,150,BASE,WL5,lever port,4,BASE,C1,proto pad (solder),+,Cat6 offcut conductors,proto module VMOT rail
+PWR-13,PWR,O offcut,GND,0 V,24 AWG,150,BASE,WL6,lever port,4,BASE,C2,proto pad (solder),-,Cat6 offcut conductors,proto module GND rail
+PWR-14,PWR,G/W offcut,+24V_LOG,24 V,24 AWG,100,BASE,WL7,lever port,2,BASE,U7,buck IN+ pad (solder),IN+,Cat6 offcut conductors,
+PWR-15,PWR,G offcut,GND,0 V,24 AWG,100,BASE,WL8,lever port,2,BASE,U7,buck IN- pad (solder),IN-,Cat6 offcut conductors,
+PCB-02,PCB,-,GND,0 V,PCB,,BASE,U7,,IN-,BASE,U7,,OUT-,connected on the module's own PCB (verify by continuity),LM2596 module common ground
+PWR-16,PWR,fan red lead,+24V_LOG,24 V,24 AWG,150,BASE,WL7,lever port,3,BASE,FAN1,fan lead,+,Cat6 offcut conductors,fan's own lead
+PWR-17,PWR,fan black lead,GND,0 V,24 AWG,150,BASE,WL8,lever port,3,BASE,FAN1,fan lead,-,Cat6 offcut conductors,fan's own lead
+PWR-18,PWR,B/W offcut,+7V5,7.5 V,24 AWG,150,BASE,U7,buck OUT+ pad (solder),OUT+,BASE,U5,"Mega VIN pin, underside (solder)",VIN,Cat6 offcut conductors,solder to the UNDERSIDE of the Mega VIN header pin (shield covers the top); set U7 to 7.5 V first
+PWR-19,PWR,B offcut,GND,0 V,24 AWG,150,BASE,U7,buck OUT- pad (solder),OUT-,BASE,U5,"Mega GND pin, underside (solder)",GND1,Cat6 offcut conductors,underside of a Mega GND pin
+PCB-03,PCB,-,GND,0 V,PCB,,BASE,U5,,GND1,BASE,U5,,GND2,connected on the module's own PCB (verify by continuity),Mega ground plane
+PCB-04,PCB,-,GND,0 V,PCB,,BASE,U5,,GND2,BASE,U5,,GND3,connected on the module's own PCB (verify by continuity),Mega ground plane
+PCB-05,PCB,-,GND,0 V,PCB,,BASE,U5,,GND1,BASE,U5,,VM-,connected on the module's own PCB (verify by continuity),CNC shield joins motor GND and Arduino GND - verify by continuity
+PCB-06,PCB,-,GND,0 V,PCB,,BASE,U5,,GND1,BASE,U5,,X-G,connected on the module's own PCB (verify by continuity),shield endstop GND row
+PCB-07,PCB,-,GND,0 V,PCB,,BASE,U5,,GND1,BASE,U5,,Y-G,connected on the module's own PCB (verify by continuity),shield endstop GND row
+PCB-08,PCB,-,GND,0 V,PCB,,BASE,U5,,GND1,BASE,U5,,Z-G,connected on the module's own PCB (verify by continuity),shield endstop GND row
+MLEAD-01,MLEAD,BLK,J1_2B,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,BASE,M1,motor lead BLK,1,BASE,U5,shield X motor header,X.2B,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-02,MLEAD,GRN,J1_2A,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,BASE,M1,motor lead GRN,2,BASE,U5,shield X motor header,X.2A,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-03,MLEAD,RED,J1_1A,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,BASE,M1,motor lead RED,3,BASE,U5,shield X motor header,X.1A,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-04,MLEAD,BLU,J1_1B,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,BASE,M1,motor lead BLU,4,BASE,U5,shield X motor header,X.1B,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-05,MLEAD,BLK,J2_2B,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,ARM,M2,motor lead BLK,1,BASE,U5,shield Y motor header,Y.2B,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-06,MLEAD,GRN,J2_2A,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,ARM,M2,motor lead GRN,2,BASE,U5,shield Y motor header,Y.2A,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-07,MLEAD,RED,J2_1A,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,ARM,M2,motor lead RED,3,BASE,U5,shield Y motor header,Y.1A,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-08,MLEAD,BLU,J2_1B,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,ARM,M2,motor lead BLU,4,BASE,U5,shield Y motor header,Y.1B,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-09,MLEAD,BLK,J3_2B,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,ARM,M3,motor lead BLK,1,BASE,U5,shield Z motor header,Z.2B,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-10,MLEAD,GRN,J3_2A,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,ARM,M3,motor lead GRN,2,BASE,U5,shield Z motor header,Z.2A,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-11,MLEAD,RED,J3_1A,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,ARM,M3,motor lead RED,3,BASE,U5,shield Z motor header,Z.1A,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+MLEAD-12,MLEAD,BLU,J3_1B,"motor coil, 24 V chopped, 1.2 A peak",factory lead,1000,ARM,M3,motor lead BLU,4,BASE,U5,shield Z motor header,Z.1B,motor's own factory lead,"Harwin 4-pin plug onto the shield header; coil A (BLK/GRN) on 2B/2A, coil B (RED/BLU) on 1A/1B"
+SIG-11,SIG,O/W offcut,LIM1_S,5 V logic,24 AWG,300,BASE,U5,shield X- endstop S pin,X-S,BASE,SW1,switch COM (solder),COM,Cat6 offcut conductor,female Dupont end on the X- S pin
+SIG-12,SIG,O offcut,LIM1_M,5 V logic,24 AWG,300,BASE,SW1,switch NC (solder),NC,BASE,SW2,switch COM (solder),COM,Cat6 offcut conductor,
+SIG-13,SIG,G/W offcut,GND,0 V,24 AWG,300,BASE,SW2,switch NC (solder),NC,BASE,U5,shield X- endstop GND pin,X-G,Cat6 offcut conductor,
+SIG-14,SIG,G offcut,ENC1_SDA,3.3 V I2C,24 AWG,250,BASE,U9,TCA SD0 pad (solder),SD0,BASE,U10,encoder SDA pin (solder),SDA,Cat6 offcut conductor,pair with GND
+SIG-15,SIG,B/W offcut,ENC1_SCL,3.3 V I2C,24 AWG,250,BASE,U9,TCA SC0 pad (solder),SC0,BASE,U10,encoder SCL pin (solder),SCL,Cat6 offcut conductor,pair with 3V3
+SIG-16,SIG,B offcut,+3V3,3.3 V,24 AWG,250,BASE,U9,TCA VIN pad (solder),VIN,BASE,U10,encoder VCC pin (solder),VCC,Cat6 offcut conductor,
+SIG-17,SIG,BR offcut,GND,0 V,24 AWG,250,BASE,U9,TCA GND pad (solder),GND,BASE,U10,encoder GND pin (solder),GND,Cat6 offcut conductor,
+SOLDER-04,SOLDER,-,GND,0 V,solder joint,,BASE,U10,,DIR,BASE,U10,,GND,"solder joint (component lead to lead), insulated with tape",DIR tied to GND at the module (floating DIR is erratic)
+DUP-09,DUP,orange,J5_STEP,5 V logic,Dupont jumper (gauge not marked),200,BASE,U5,Mega D22,D22,BASE,U6,proto pad at A4988 STEP,STEP,pre-crimped Dupont jumper,
+DUP-10,DUP,yellow,J5_DIR,5 V logic,Dupont jumper (gauge not marked),200,BASE,U5,Mega D23,D23,BASE,U6,proto pad at A4988 DIR,DIR,pre-crimped Dupont jumper,
+DUP-11,DUP,green,J5_EN,5 V logic,Dupont jumper (gauge not marked),200,BASE,U5,Mega D24,D24,BASE,U6,proto pad at A4988 EN,EN,pre-crimped Dupont jumper,
+DUP-12,DUP,red,+5V_MEGA,5 V,Dupont jumper (gauge not marked),200,BASE,U5,Mega ICSP pin 2 (5V),5V,BASE,U6,proto 5V rail,VDD,pre-crimped Dupont jumper,female end on ICSP (2560) pin 2
+DUP-13,DUP,black,GND,0 V,Dupont jumper (gauge not marked),200,BASE,U5,Mega ICSP pin 6 (GND),GND2,BASE,U6,proto GND rail,GND,pre-crimped Dupont jumper,female end on ICSP (2560) pin 6
+DUP-14,DUP,white,+3V3,3.3 V,Dupont jumper (gauge not marked),200,BASE,U5,"Mega 3V3 pin, underside (solder)",3V3,BASE,U9,proto 3V3 rail,VIN,pre-crimped Dupont jumper,soldered to the UNDERSIDE of the Mega 3V3 header pin
+DUP-15,DUP,blue,I2C_SDA,5 V I2C,Dupont jumper (gauge not marked),200,BASE,U5,Mega D20/SDA,D20,BASE,U9,TCA SDA pad,SDA,pre-crimped Dupont jumper,
+DUP-16,DUP,purple,I2C_SCL,5 V I2C,Dupont jumper (gauge not marked),200,BASE,U5,Mega D21/SCL,D21,BASE,U9,TCA SCL pad,SCL,pre-crimped Dupont jumper,
+DUP-17,DUP,grey,VMOT_SENSE_ARM,0-2.4 V analog,Dupont jumper (gauge not marked),200,BASE,U5,Mega A8,A8,BASE,R14,proto pad (divider mid-point),2,pre-crimped Dupont jumper,
+DUP-18,DUP,brown,MEGA_TX,5 V logic,Dupont jumper (gauge not marked),200,BASE,U5,Mega D18/TX1,D18,BASE,R10,proto pad (R10),1,pre-crimped Dupont jumper,
+DUP-19,DUP,green,MEGA_485_DI,5 V logic,Dupont jumper (gauge not marked),150,BASE,R10,proto pad (R10),2,BASE,U8,RS-485 TXD pin,TXD,pre-crimped Dupont jumper,
+DUP-20,DUP,blue,MEGA_485_RO,5 V logic,Dupont jumper (gauge not marked),200,BASE,U8,RS-485 RXD pin,RXD,BASE,U5,Mega D19/RX1,D19,pre-crimped Dupont jumper,module output -> Mega RX1
+DUP-21,DUP,red,+5V_MEGA,5 V,Dupont jumper (gauge not marked),150,BASE,R13,proto 5V rail,2,BASE,U8,RS-485 VCC pin,VCC,pre-crimped Dupont jumper,
+DUP-22,DUP,black,GND,0 V,Dupont jumper (gauge not marked),200,BASE,U5,Mega GND (digital header),GND3,BASE,U8,RS-485 GND pin,GND,pre-crimped Dupont jumper,
+PCB-09,PCB,-,GND,0 V,PCB,,BASE,U6,,GND,BASE,U6,,GNDM,connected on the module's own PCB (verify by continuity),A4988 carrier: both GND pins common
+PROTO-01,PROTO,-,+5V_MEGA,5 V,solder link,,BASE,U6,,VDD,BASE,U6,,MS1,wire link / component lead soldered on the Mega proto module,
+PROTO-02,PROTO,-,+5V_MEGA,5 V,solder link,,BASE,U6,,MS1,BASE,U6,,MS2,wire link / component lead soldered on the Mega proto module,
+PROTO-03,PROTO,-,+5V_MEGA,5 V,solder link,,BASE,U6,,VDD,BASE,R11,,2,wire link / component lead soldered on the Mega proto module,
+PROTO-04,PROTO,-,+5V_MEGA,5 V,solder link,,BASE,R11,,2,BASE,R12,,2,wire link / component lead soldered on the Mega proto module,
+PROTO-05,PROTO,-,+5V_MEGA,5 V,solder link,,BASE,R12,,2,BASE,R13,,2,wire link / component lead soldered on the Mega proto module,
+PROTO-06,PROTO,-,GND,0 V,solder link,,BASE,U6,,GND,BASE,U6,,MS3,wire link / component lead soldered on the Mega proto module,
+PROTO-07,PROTO,-,J5_SLP,5 V logic,solder link,,BASE,U6,,RST,BASE,U6,,SLP,wire link / component lead soldered on the Mega proto module,
+PROTO-08,PROTO,-,J5_EN,5 V logic,solder link,,BASE,U6,,EN,BASE,R11,,1,wire link / component lead soldered on the Mega proto module,
+PROTO-09,PROTO,-,VMOT_SW,24 V (switched),solder link,,BASE,C1,,+,BASE,U6,,VMOT,wire link / component lead soldered on the Mega proto module,
+PROTO-10,PROTO,-,VMOT_SW,24 V (switched),solder link,,BASE,C1,,+,BASE,R16,,1,wire link / component lead soldered on the Mega proto module,
+PROTO-11,PROTO,-,VMOT_SW,24 V (switched),solder link,,BASE,C1,,+,BASE,R14,,1,wire link / component lead soldered on the Mega proto module,
+PROTO-12,PROTO,-,CAP_MID,12 V,solder link,,BASE,C1,,-,BASE,C2,,+,wire link / component lead soldered on the Mega proto module,
+PROTO-13,PROTO,-,CAP_MID,12 V,solder link,,BASE,C2,,+,BASE,R16,,2,wire link / component lead soldered on the Mega proto module,
+PROTO-14,PROTO,-,CAP_MID,12 V,solder link,,BASE,R16,,2,BASE,R17,,1,wire link / component lead soldered on the Mega proto module,
+PROTO-15,PROTO,-,GND,0 V,solder link,,BASE,C2,,-,BASE,R17,,2,wire link / component lead soldered on the Mega proto module,
+PROTO-16,PROTO,-,GND,0 V,solder link,,BASE,C2,,-,BASE,U6,,GNDM,wire link / component lead soldered on the Mega proto module,
+PROTO-17,PROTO,-,GND,0 V,solder link,,BASE,C2,,-,BASE,R15,,2,wire link / component lead soldered on the Mega proto module,
+PROTO-18,PROTO,-,GND,0 V,solder link,,BASE,U6,,GND,BASE,C2,,-,wire link / component lead soldered on the Mega proto module,
+PROTO-19,PROTO,-,VMOT_SENSE_ARM,0-2.4 V analog,solder link,,BASE,R14,,2,BASE,R15,,1,wire link / component lead soldered on the Mega proto module,
+PROTO-20,PROTO,-,I2C_SDA,5 V I2C,solder link,,BASE,U9,,SDA,BASE,R12,,1,wire link / component lead soldered on the Mega proto module,
+PROTO-21,PROTO,-,I2C_SCL,5 V I2C,solder link,,BASE,U9,,SCL,BASE,R13,,1,wire link / component lead soldered on the Mega proto module,
+PROTO-22,PROTO,-,GND,0 V,solder link,,BASE,U9,,GND,BASE,U6,,GND,wire link / component lead soldered on the Mega proto module,
+PROTO-23,PROTO,-,GND,0 V,solder link,,BASE,U9,,A0,BASE,U9,,GND,wire link / component lead soldered on the Mega proto module,
+PROTO-24,PROTO,-,GND,0 V,solder link,,BASE,U9,,A1,BASE,U9,,GND,wire link / component lead soldered on the Mega proto module,
+PROTO-25,PROTO,-,GND,0 V,solder link,,BASE,U9,,A2,BASE,U9,,GND,wire link / component lead soldered on the Mega proto module,
+PROTO-26,PROTO,-,+3V3,3.3 V,solder link,,BASE,U9,,RST,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,
+PROTO-27,PROTO,-,ENC1_SDA,3.3 V I2C,solder link,,BASE,R20,,1,BASE,U9,,SD0,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-28,PROTO,-,ENC1_SCL,3.3 V I2C,solder link,,BASE,R21,,1,BASE,U9,,SC0,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-29,PROTO,-,+3V3,3.3 V,solder link,,BASE,R20,,2,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-30,PROTO,-,+3V3,3.3 V,solder link,,BASE,R21,,2,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-31,PROTO,-,ENC2_SDA,3.3 V I2C,solder link,,BASE,R22,,1,BASE,U9,,SD1,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-32,PROTO,-,ENC2_SCL,3.3 V I2C,solder link,,BASE,R23,,1,BASE,U9,,SC1,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-33,PROTO,-,+3V3,3.3 V,solder link,,BASE,R22,,2,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-34,PROTO,-,+3V3,3.3 V,solder link,,BASE,R23,,2,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-35,PROTO,-,ENC3_SDA,3.3 V I2C,solder link,,BASE,R24,,1,BASE,U9,,SD2,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-36,PROTO,-,ENC3_SCL,3.3 V I2C,solder link,,BASE,R25,,1,BASE,U9,,SC2,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-37,PROTO,-,+3V3,3.3 V,solder link,,BASE,R24,,2,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-38,PROTO,-,+3V3,3.3 V,solder link,,BASE,R25,,2,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-39,PROTO,-,ENC4_SDA,3.3 V I2C,solder link,,BASE,R26,,1,BASE,U9,,SD3,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-40,PROTO,-,ENC4_SCL,3.3 V I2C,solder link,,BASE,R27,,1,BASE,U9,,SC3,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-41,PROTO,-,+3V3,3.3 V,solder link,,BASE,R26,,2,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-42,PROTO,-,+3V3,3.3 V,solder link,,BASE,R27,,2,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-43,PROTO,-,ENC5_SDA,3.3 V I2C,solder link,,BASE,R28,,1,BASE,U9,,SD4,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-44,PROTO,-,ENC5_SCL,3.3 V I2C,solder link,,BASE,R29,,1,BASE,U9,,SC4,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-45,PROTO,-,+3V3,3.3 V,solder link,,BASE,R28,,2,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+PROTO-46,PROTO,-,+3V3,3.3 V,solder link,,BASE,R29,,2,BASE,U9,,VIN,wire link / component lead soldered on the Mega proto module,ONLY IF FITTED
+W3-01,W3,O/W,J4_2B,"motor coil, 24 V chopped, 1.2 A peak",24 AWG,1100,BASE,U5,shield A motor header (female Dupont),A.2B,ARM,SP1,"staggered solder splice, taped",1,"Cat6 offcut, J4/J5 motor extension (one twisted pair per coil)",pair 1 = one coil; staggered splice in the forearm
+MLEAD-13,MLEAD,BLK,J4_2B,"motor coil, 24 V chopped, 1.2 A peak",factory lead,400,ARM,SP1,"staggered solder splice, taped",1,ARM,M4,motor lead BLK,1,motor's own factory lead,17HS13-1334S factory lead (400 mm)
+W3-02,W3,O,J4_2A,"motor coil, 24 V chopped, 1.2 A peak",24 AWG,1100,BASE,U5,shield A motor header (female Dupont),A.2A,ARM,SP2,"staggered solder splice, taped",1,"Cat6 offcut, J4/J5 motor extension (one twisted pair per coil)",pair 1 = one coil; staggered splice in the forearm
+MLEAD-14,MLEAD,GRN,J4_2A,"motor coil, 24 V chopped, 1.2 A peak",factory lead,400,ARM,SP2,"staggered solder splice, taped",1,ARM,M4,motor lead GRN,2,motor's own factory lead,17HS13-1334S factory lead (400 mm)
+W3-03,W3,G/W,J4_1A,"motor coil, 24 V chopped, 1.2 A peak",24 AWG,1100,BASE,U5,shield A motor header (female Dupont),A.1A,ARM,SP3,"staggered solder splice, taped",1,"Cat6 offcut, J4/J5 motor extension (one twisted pair per coil)",pair 2 = one coil; staggered splice in the forearm
+MLEAD-15,MLEAD,RED,J4_1A,"motor coil, 24 V chopped, 1.2 A peak",factory lead,400,ARM,SP3,"staggered solder splice, taped",1,ARM,M4,motor lead RED,3,motor's own factory lead,17HS13-1334S factory lead (400 mm)
+W3-04,W3,G,J4_1B,"motor coil, 24 V chopped, 1.2 A peak",24 AWG,1100,BASE,U5,shield A motor header (female Dupont),A.1B,ARM,SP4,"staggered solder splice, taped",1,"Cat6 offcut, J4/J5 motor extension (one twisted pair per coil)",pair 2 = one coil; staggered splice in the forearm
+MLEAD-16,MLEAD,BLU,J4_1B,"motor coil, 24 V chopped, 1.2 A peak",factory lead,400,ARM,SP4,"staggered solder splice, taped",1,ARM,M4,motor lead BLU,4,motor's own factory lead,17HS13-1334S factory lead (400 mm)
+W3-05,W3,B/W,J5_2B,"motor coil, 24 V chopped, 1.2 A peak",24 AWG,1100,BASE,U6,proto pad at A4988 2B (solder),2B,ARM,SP5,"staggered solder splice, taped",1,"Cat6 offcut, J4/J5 motor extension (one twisted pair per coil)",pair 3 = one coil; staggered splice in the forearm
+MLEAD-17,MLEAD,BLK,J5_2B,"motor coil, 24 V chopped, 1.2 A peak",factory lead,400,ARM,SP5,"staggered solder splice, taped",1,ARM,M5,motor lead BLK,1,motor's own factory lead,17HS13-1334S factory lead (400 mm)
+W3-06,W3,B,J5_2A,"motor coil, 24 V chopped, 1.2 A peak",24 AWG,1100,BASE,U6,proto pad at A4988 2A (solder),2A,ARM,SP6,"staggered solder splice, taped",1,"Cat6 offcut, J4/J5 motor extension (one twisted pair per coil)",pair 3 = one coil; staggered splice in the forearm
+MLEAD-18,MLEAD,GRN,J5_2A,"motor coil, 24 V chopped, 1.2 A peak",factory lead,400,ARM,SP6,"staggered solder splice, taped",1,ARM,M5,motor lead GRN,2,motor's own factory lead,17HS13-1334S factory lead (400 mm)
+W3-07,W3,BR/W,J5_1A,"motor coil, 24 V chopped, 1.2 A peak",24 AWG,1100,BASE,U6,proto pad at A4988 1A (solder),1A,ARM,SP7,"staggered solder splice, taped",1,"Cat6 offcut, J4/J5 motor extension (one twisted pair per coil)",pair 4 = one coil; staggered splice in the forearm
+MLEAD-19,MLEAD,RED,J5_1A,"motor coil, 24 V chopped, 1.2 A peak",factory lead,400,ARM,SP7,"staggered solder splice, taped",1,ARM,M5,motor lead RED,3,motor's own factory lead,17HS13-1334S factory lead (400 mm)
+W3-08,W3,BR,J5_1B,"motor coil, 24 V chopped, 1.2 A peak",24 AWG,1100,BASE,U6,proto pad at A4988 1B (solder),1B,ARM,SP8,"staggered solder splice, taped",1,"Cat6 offcut, J4/J5 motor extension (one twisted pair per coil)",pair 4 = one coil; staggered splice in the forearm
+MLEAD-20,MLEAD,BLU,J5_1B,"motor coil, 24 V chopped, 1.2 A peak",factory lead,400,ARM,SP8,"staggered solder splice, taped",1,ARM,M5,motor lead BLU,4,motor's own factory lead,17HS13-1334S factory lead (400 mm)
+W4-01,W4,O/W,ENC2_SCL,3.3 V I2C,24 AWG,450,BASE,U9,TCA SC1 pad (solder),SC1,ARM,U11,encoder SCL pin (solder),SCL,"Cat6 offcut, encoders J2 + J3",twisted with the 3V3 wire
+W4-02,W4,O,+3V3,3.3 V,24 AWG,450,BASE,U9,proto 3V3 rail,VIN,ARM,U11,encoder VCC pin (solder),VCC,"Cat6 offcut, encoders J2 + J3",
+W4-03,W4,G/W,ENC2_SDA,3.3 V I2C,24 AWG,450,BASE,U9,TCA SD1 pad (solder),SD1,ARM,U11,encoder SDA pin (solder),SDA,"Cat6 offcut, encoders J2 + J3",twisted with the GND wire
+W4-04,W4,G,GND,0 V,24 AWG,450,BASE,U9,proto GND rail,GND,ARM,U11,encoder GND pin (solder),GND,"Cat6 offcut, encoders J2 + J3",
+SOLDER-05,SOLDER,-,GND,0 V,solder joint,,ARM,U11,,DIR,ARM,U11,,GND,"solder joint (component lead to lead), insulated with tape",DIR tied to GND at the module
+W4-05,W4,B/W,ENC3_SCL,3.3 V I2C,24 AWG,700,BASE,U9,TCA SC2 pad (solder),SC2,ARM,U12,encoder SCL pin (solder),SCL,"Cat6 offcut, encoders J2 + J3",twisted with the 3V3 wire
+W4-06,W4,B,+3V3,3.3 V,24 AWG,700,BASE,U9,proto 3V3 rail,VIN,ARM,U12,encoder VCC pin (solder),VCC,"Cat6 offcut, encoders J2 + J3",
+W4-07,W4,BR/W,ENC3_SDA,3.3 V I2C,24 AWG,700,BASE,U9,TCA SD2 pad (solder),SD2,ARM,U12,encoder SDA pin (solder),SDA,"Cat6 offcut, encoders J2 + J3",twisted with the GND wire
+W4-08,W4,BR,GND,0 V,24 AWG,700,BASE,U9,proto GND rail,GND,ARM,U12,encoder GND pin (solder),GND,"Cat6 offcut, encoders J2 + J3",
+SOLDER-06,SOLDER,-,GND,0 V,solder joint,,ARM,U12,,DIR,ARM,U12,,GND,"solder joint (component lead to lead), insulated with tape",DIR tied to GND at the module
+W5-01,W5,O/W,ENC4_SCL,3.3 V I2C,24 AWG,950,BASE,U9,TCA SC3 pad (solder),SC3,ARM,U13,encoder SCL pin (solder),SCL,"Cat6 offcut, encoders J4 + J5",twisted with the 3V3 wire
+W5-02,W5,O,+3V3,3.3 V,24 AWG,950,BASE,U9,proto 3V3 rail,VIN,ARM,U13,encoder VCC pin (solder),VCC,"Cat6 offcut, encoders J4 + J5",
+W5-03,W5,G/W,ENC4_SDA,3.3 V I2C,24 AWG,950,BASE,U9,TCA SD3 pad (solder),SD3,ARM,U13,encoder SDA pin (solder),SDA,"Cat6 offcut, encoders J4 + J5",twisted with the GND wire
+W5-04,W5,G,GND,0 V,24 AWG,950,BASE,U9,proto GND rail,GND,ARM,U13,encoder GND pin (solder),GND,"Cat6 offcut, encoders J4 + J5",
+SOLDER-07,SOLDER,-,GND,0 V,solder joint,,ARM,U13,,DIR,ARM,U13,,GND,"solder joint (component lead to lead), insulated with tape",DIR tied to GND at the module
+W5-05,W5,B/W,ENC5_SCL,3.3 V I2C,24 AWG,1100,BASE,U9,TCA SC4 pad (solder),SC4,ARM,U14,encoder SCL pin (solder),SCL,"Cat6 offcut, encoders J4 + J5",twisted with the 3V3 wire
+W5-06,W5,B,+3V3,3.3 V,24 AWG,1100,BASE,U9,proto 3V3 rail,VIN,ARM,U14,encoder VCC pin (solder),VCC,"Cat6 offcut, encoders J4 + J5",
+W5-07,W5,BR/W,ENC5_SDA,3.3 V I2C,24 AWG,1100,BASE,U9,TCA SD4 pad (solder),SD4,ARM,U14,encoder SDA pin (solder),SDA,"Cat6 offcut, encoders J4 + J5",twisted with the GND wire
+W5-08,W5,BR,GND,0 V,24 AWG,1100,BASE,U9,proto GND rail,GND,ARM,U14,encoder GND pin (solder),GND,"Cat6 offcut, encoders J4 + J5",
+SOLDER-08,SOLDER,-,GND,0 V,solder joint,,ARM,U14,,DIR,ARM,U14,,GND,"solder joint (component lead to lead), insulated with tape",DIR tied to GND at the module
+W6-01,W6,O/W,VMOT_SW,24 V (switched),24 AWG,950,BASE,WL5,lever port,5,ARM,U15,buck IN+ pad (solder),IN+,"Cat6 offcut, servo power + signals, J2/J3 limit loops",servo buck input (switched by the E-stop relay)
+W6-02,W6,O,GND,0 V,24 AWG,950,BASE,WL6,lever port,5,ARM,U15,buck IN- pad (solder),IN-,"Cat6 offcut, servo power + signals, J2/J3 limit loops",
+W6-03,W6,G/W,SERVO_J6_SIG,5 V PWM,24 AWG,1100,BASE,U5,Mega D44 (male Dupont),D44,ARM,SV1,servo plug signal (male Dupont),3,"Cat6 offcut, servo power + signals, J2/J3 limit loops","male Dupont end soldered at the arm end, plugs into the servo's orange socket"
+W6-04,W6,G,SERVO_GRIP_SIG,5 V PWM,24 AWG,1200,BASE,U5,Mega D45 (male Dupont),D45,ARM,SV2,servo plug signal (male Dupont),3,"Cat6 offcut, servo power + signals, J2/J3 limit loops",crosses J6: service loop
+W6-05,W6,B/W,LIM2_S,5 V logic,24 AWG,450,BASE,U5,shield Y- S pin (female Dupont),Y-S,ARM,SW3,switch COM (solder),COM,"Cat6 offcut, servo power + signals, J2/J3 limit loops",breaks out at J2
+W6-06,W6,B,GND,0 V,24 AWG,450,BASE,U5,shield Y- GND pin (female Dupont),Y-G,ARM,SW4,switch NC (solder),NC,"Cat6 offcut, servo power + signals, J2/J3 limit loops",breaks out at J2
+W6-07,W6,BR/W,LIM3_S,5 V logic,24 AWG,700,BASE,U5,shield Z- S pin (female Dupont),Z-S,ARM,SW5,switch COM (solder),COM,"Cat6 offcut, servo power + signals, J2/J3 limit loops",breaks out at J3
+W6-08,W6,BR,GND,0 V,24 AWG,700,BASE,U5,shield Z- GND pin (female Dupont),Z-G,ARM,SW6,switch NC (solder),NC,"Cat6 offcut, servo power + signals, J2/J3 limit loops",breaks out at J3
+SIG-18,SIG,offcut,LIM2_M,5 V logic,24 AWG,150,ARM,SW3,switch NC (solder),NC,ARM,SW4,switch COM (solder),COM,Cat6 offcut conductor,between the J2 (-) and (+) switches
+SIG-19,SIG,offcut,LIM3_M,5 V logic,24 AWG,150,ARM,SW5,switch NC (solder),NC,ARM,SW6,switch COM (solder),COM,Cat6 offcut conductor,between the J3 (-) and (+) switches
+PCB-10,PCB,-,GND,0 V,PCB,,ARM,U15,,IN-,ARM,U15,,OUT-,connected on the module's own PCB (verify by continuity),LM2596 module common ground
+SOLDER-09,SOLDER,-,+6V_SERVO,6 V,solder joint,,ARM,U15,,OUT+,ARM,C3,,+,"solder joint (component lead to lead), insulated with tape",C3 soldered across the buck output pads (stripe = -)
+SOLDER-10,SOLDER,-,GND,0 V,solder joint,,ARM,U15,,OUT-,ARM,C3,,-,"solder joint (component lead to lead), insulated with tape",
+PWR-20,PWR,offcut + male Dupont,+6V_SERVO,6 V,24 AWG,150,ARM,U15,buck OUT+ pad (solder),OUT+,ARM,SV1,servo plug red (male Dupont),2,Cat6 offcut conductors,set U15 to 6.0 V before plugging servos in
+PWR-21,PWR,offcut + male Dupont,GND,0 V,24 AWG,150,ARM,U15,buck OUT- pad (solder),OUT-,ARM,SV1,servo plug brown (male Dupont),1,Cat6 offcut conductors,
+PWR-22,PWR,offcut + male Dupont,+6V_SERVO,6 V,24 AWG,300,ARM,U15,buck OUT+ pad (solder),OUT+,ARM,SV2,servo plug red (male Dupont),2,Cat6 offcut conductors,crosses J6: service loop
+PWR-23,PWR,offcut + male Dupont,GND,0 V,24 AWG,300,ARM,U15,buck OUT- pad (solder),OUT-,ARM,SV2,servo plug brown (male Dupont),1,Cat6 offcut conductors,crosses J6: service loop
+BUS-01,BUS,-,+24V_F,24 V,bus bar,,BOX,WL1,,1,BOX,WL1,,2,lever connector's internal bus bar (all ports of one lever are common),
+BUS-02,BUS,-,+24V_F,24 V,bus bar,,BOX,WL1,,1,BOX,WL1,,3,lever connector's internal bus bar (all ports of one lever are common),
+BUS-03,BUS,-,VMOT_SW,24 V (switched),bus bar,,BOX,WL2,,1,BOX,WL2,,2,lever connector's internal bus bar (all ports of one lever are common),
+BUS-04,BUS,-,VMOT_SW,24 V (switched),bus bar,,BOX,WL2,,1,BOX,WL2,,3,lever connector's internal bus bar (all ports of one lever are common),
+BUS-05,BUS,-,VMOT_SW,24 V (switched),bus bar,,BOX,WL2,,1,BOX,WL2,,4,lever connector's internal bus bar (all ports of one lever are common),
+BUS-06,BUS,-,+24V_LOG,24 V,bus bar,,BOX,WL3,,1,BOX,WL3,,2,lever connector's internal bus bar (all ports of one lever are common),
+BUS-07,BUS,-,+24V_LOG,24 V,bus bar,,BOX,WL3,,1,BOX,WL3,,3,lever connector's internal bus bar (all ports of one lever are common),
+BUS-08,BUS,-,GND,0 V,bus bar,,BOX,WL4,,1,BOX,WL4,,2,lever connector's internal bus bar (all ports of one lever are common),
+BUS-09,BUS,-,GND,0 V,bus bar,,BOX,WL4,,1,BOX,WL4,,3,lever connector's internal bus bar (all ports of one lever are common),
+BUS-10,BUS,-,GND,0 V,bus bar,,BOX,WL4,,1,BOX,WL4,,4,lever connector's internal bus bar (all ports of one lever are common),
+BUS-11,BUS,-,GND,0 V,bus bar,,BOX,WL4,,1,BOX,WL4,,5,lever connector's internal bus bar (all ports of one lever are common),
+BUS-12,BUS,-,VMOT_SW,24 V (switched),bus bar,,BASE,WL5,,1,BASE,WL5,,2,lever connector's internal bus bar (all ports of one lever are common),
+BUS-13,BUS,-,VMOT_SW,24 V (switched),bus bar,,BASE,WL5,,1,BASE,WL5,,3,lever connector's internal bus bar (all ports of one lever are common),
+BUS-14,BUS,-,VMOT_SW,24 V (switched),bus bar,,BASE,WL5,,1,BASE,WL5,,4,lever connector's internal bus bar (all ports of one lever are common),
+BUS-15,BUS,-,VMOT_SW,24 V (switched),bus bar,,BASE,WL5,,1,BASE,WL5,,5,lever connector's internal bus bar (all ports of one lever are common),
+BUS-16,BUS,-,GND,0 V,bus bar,,BASE,WL6,,1,BASE,WL6,,2,lever connector's internal bus bar (all ports of one lever are common),
+BUS-17,BUS,-,GND,0 V,bus bar,,BASE,WL6,,1,BASE,WL6,,3,lever connector's internal bus bar (all ports of one lever are common),
+BUS-18,BUS,-,GND,0 V,bus bar,,BASE,WL6,,1,BASE,WL6,,4,lever connector's internal bus bar (all ports of one lever are common),
+BUS-19,BUS,-,GND,0 V,bus bar,,BASE,WL6,,1,BASE,WL6,,5,lever connector's internal bus bar (all ports of one lever are common),
+BUS-20,BUS,-,+24V_LOG,24 V,bus bar,,BASE,WL7,,1,BASE,WL7,,2,lever connector's internal bus bar (all ports of one lever are common),
+BUS-21,BUS,-,+24V_LOG,24 V,bus bar,,BASE,WL7,,1,BASE,WL7,,3,lever connector's internal bus bar (all ports of one lever are common),
+BUS-22,BUS,-,GND,0 V,bus bar,,BASE,WL8,,1,BASE,WL8,,2,lever connector's internal bus bar (all ports of one lever are common),
+BUS-23,BUS,-,GND,0 V,bus bar,,BASE,WL8,,1,BASE,WL8,,3,lever connector's internal bus bar (all ports of one lever are common),

@@ -1,0 +1,184 @@
+{
+ "sources": {
+  "A4988": "https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf",
+  "POLOLU": "https://www.pololu.com/product/1182",
+  "ORIENTAL": "https://www.orientalmotor.com/products/pdfs/C_VEXTA/StIntro.pdf",
+  "AWG": "https://en.wikipedia.org/wiki/American_wire_gauge",
+  "ATOF": "https://www.mouser.com/catalog/specsheets/littelfuse_littelfuse_atof_datasheet.pdf",
+  "SRD": "https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf",
+  "DC099": "https://www.amazon.com/outstanding-5-Pack-Threaded-Connector-Adapter/dp/B07C4F7BP5",
+  "GST": "https://www.meanwell.com/Upload/PDF/GST120A/GST120A-SPEC.PDF",
+  "MG996R": "https://www.electronicoscaldas.com/datasheet/MG996R_Tower-Pro.pdf",
+  "LM2596": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
+  "AS5600": "https://files.seeedstudio.com/wiki/Grove-12-bit-Magnetic-Rotary-Position-Sensor-AS5600/res/Magnetic%20Rotary%20Position%20Sensor%20AS5600%20Datasheet.pdf",
+  "MEGA": "https://store.arduino.cc/products/arduino-mega-2560-rev3"
+ },
+ "vref": {
+  "R050": 0.48,
+  "R068": 0.653,
+  "R100": 0.96,
+  "R200": 1.92
+ },
+ "torque": {
+  "J1": {
+   "cp2_factor": 0.6,
+   "factor": 0.424,
+   "margin_cp2": 1.63,
+   "margin": 1.15,
+   "hold": Infinity,
+   "margin_1p3": 1.25,
+   "margin_1p4": 1.34,
+   "margin_1p5": 1.44,
+   "itrip_restore": 1.7
+  },
+  "J2": {
+   "cp2_factor": 0.6,
+   "factor": 0.424,
+   "margin_cp2": 1.81,
+   "margin": 1.28,
+   "hold": 2.77,
+   "margin_1p3": 1.39,
+   "margin_1p4": 1.5,
+   "margin_1p5": 1.6,
+   "itrip_restore": 1.7
+  },
+  "J3": {
+   "cp2_factor": 0.6,
+   "factor": 0.424,
+   "margin_cp2": 1.57,
+   "margin": 1.11,
+   "hold": 2.37,
+   "margin_1p3": 1.2,
+   "margin_1p4": 1.3,
+   "margin_1p5": 1.39,
+   "itrip_restore": 1.7
+  },
+  "J4": {
+   "cp2_factor": 0.902,
+   "factor": 0.638,
+   "margin_cp2": 1.59,
+   "margin": 1.13,
+   "hold": 2.37,
+   "margin_1p3": 1.22,
+   "margin_1p4": 1.31,
+   "margin_1p5": 1.41,
+   "itrip_restore": 1.7
+  },
+  "J5": {
+   "cp2_factor": 0.902,
+   "factor": 0.638,
+   "margin_cp2": 2.4,
+   "margin": 1.69,
+   "hold": 3.64,
+   "margin_1p3": 1.84,
+   "margin_1p4": 1.98,
+   "margin_1p5": 2.12,
+   "itrip_restore": 1.7
+  }
+ },
+ "thermal": {
+  "1.2": {
+   "p_typ": 1.02,
+   "p_max": 1.34,
+   "tj_typ": 76,
+   "tj_max": 87
+  },
+  "1.3": {
+   "p_typ": 1.2,
+   "p_max": 1.57,
+   "tj_typ": 82,
+   "tj_max": 95
+  },
+  "1.4": {
+   "p_typ": 1.39,
+   "p_max": 1.82,
+   "tj_typ": 89,
+   "tj_max": 104
+  },
+  "1.5": {
+   "p_typ": 1.59,
+   "p_max": 2.09,
+   "tj_typ": 96,
+   "tj_max": 113
+  },
+  "1.7": {
+   "p_typ": 2.05,
+   "p_max": 2.69,
+   "tj_typ": 112,
+   "tj_max": 134
+  }
+ },
+ "vdrop": {
+  "i_vmot": 2.44,
+  "drop_w1": 0.264,
+  "drop_fuses": 0.119,
+  "v_min": 22.9,
+  "w6_in_max": 0.94
+ },
+ "fuse": {
+  "f2_load": 0.81,
+  "inrush_i2t": 1.15
+ },
+ "v33_mA": 32.6,
+ "loops": {
+  "J1": {
+   "travel_deg": 310,
+   "slack_mm": [
+    54,
+    108,
+    162,
+    216
+   ]
+  },
+  "J2": {
+   "travel_deg": 210,
+   "slack_mm": [
+    37,
+    73,
+    110,
+    147
+   ]
+  },
+  "J3": {
+   "travel_deg": 270,
+   "slack_mm": [
+    47,
+    94,
+    141,
+    188
+   ]
+  },
+  "J4": {
+   "travel_deg": 240,
+   "slack_mm": [
+    42,
+    84,
+    126,
+    168
+   ]
+  },
+  "J5": {
+   "travel_deg": 190,
+   "slack_mm": [
+    33,
+    66,
+    99,
+    133
+   ]
+  },
+  "J6": {
+   "travel_deg": 130,
+   "slack_mm": [
+    23,
+    45,
+    68,
+    91
+   ]
+  }
+ },
+ "j1_twist": {
+  "100": 3.6,
+  "150": 2.4,
+  "200": 1.8
+ }
+}
