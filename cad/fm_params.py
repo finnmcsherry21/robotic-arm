@@ -54,6 +54,8 @@ M3_CLR, M4_CLR = 3.4, 4.5
 # ---------------- cycloid reducers (L = J2/J3 two-disc, S = J4/J5 one-disc) ----------------
 CYC_N = 26           # ring lobes; disc has 25 lobes -> 25:1
 CYC_T = 6.0          # disc thickness
+CYC_CLR = 0.16       # CP4: disc-to-lobe equidistant clearance (was 0.20). Lost motion scales with it (GEARBOX_VERIFICATION.md); >= 0.15 repo gap
+CYC_PIN_CLR = 0.16   # CP4: radial clearance of the 6 mm output pins in the disc holes beyond 2e (was 0.20): hole = 6 + 2e + 2 x 0.16
 CYC = {
     # R lobe pitch radius, rp lobe radius, e eccentricity (R/(e*N) = 1.20 / 1.33, profiles checked loop-free)
     "L": dict(R=28.0, rp=2.5, e=0.90, OD=84.0, bolt_r=45.0, lug_d=12.0, pin_r=18.2, fl_d=70.0, ins_r=28.0, ndisc=2, bolts="front"),   # DFP: bolts on 4 external lugs (counterbore wall was 0.4 mm)
@@ -75,11 +77,21 @@ MOTOR_FACE_Z = -32.0 # motor face plane (motor body further out)
 # ---------------- GT2 belt stages (Finn's owned loops) ----------------
 def gt2_pd(z):
     return 2.0 * z / math.pi
-def gt2_center(L, z1, z2):
-    """Centre distance for a closed GT2 loop of pitch length L (mm)."""
+def gt2_belt_length(C, z1, z2):
+    """Exact pitch length of an open two-pulley loop: L = 2 C cos(b) + pi (D + d) / 2 + b (D - d), sin(b) = (D - d) / 2C."""
     D, d = gt2_pd(z2), gt2_pd(z1)
-    b = L - math.pi * (D + d) / 2
-    return (b + math.sqrt(b * b - 2 * (D - d) ** 2)) / 4
+    b = math.asin((D - d) / (2 * C))
+    return 2 * C * math.cos(b) + math.pi * (D + d) / 2 + b * (D - d)
+def gt2_center(L, z1, z2):
+    """Exact centre distance for a closed GT2 loop of pitch length L (mm): bisection on gt2_belt_length to 1e-9 mm.
+    CP4: was the usual closed-form approximation (up to 0.0x mm off at high ratios)."""
+    D, d = gt2_pd(z2), gt2_pd(z1)
+    lo, hi = (D - d) / 2 + 1e-9, L / 2
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if gt2_belt_length(mid, z1, z2) < L: lo = mid
+        else: hi = mid
+    return (lo + hi) / 2
 BELTS = {   # joint: (loop length, motor teeth, driven teeth)
     "J1": (280, 20, 120), "J2": (300, 20, 100), "J3": (200, 20, 60),
     "J4": (158, 20, 40), "J5": (122, 20, 30)}
@@ -99,9 +111,9 @@ MG996R_EAR = (54.5, 2.5, 29.5)   # ASSUMED: ear span, thickness, height of ear u
 J6_GEAR_T = 46                   # carrier gear, module 1
 J6_SERVO_GEAR_T = 54             # CP3: servo gear 54T (was 46T) so the J6 servo sits further out and the gripper-servo ears clear it at J6 +/-60.
                                  # J6 = servo angle x 54/46 (servo +/-51 deg -> J6 +/-60 deg); firmware must apply this ratio
-J6_CD = (46 + 54) / 2 + 0.6      # 50 + 0.6 mm backlash allowance: >= 0.15 mm flank gap in the assembly (repo checker), DFP T16/T23
+J6_CD = (46 + 54) / 2 + 0.45     # CP4: +0.45 (was 0.6): normal backlash 0.31 mm = 0.156 mm per flank (repo 0.15 gap), contact ratio 1.32; DFP T23 0.3 mm start
 PINION_T = 38                    # gripper pinion, module 1 (PD 38: 40 mm jaw travel per ~120 deg)
-RACK_X = 19.6                    # rack pitch line from the J6 axis (19 + 0.6 mm backlash allowance, >= 0.15 mm flank gap)
+RACK_X = 19.45                   # CP4: rack pitch line 19 + 0.45 mm (was 0.6): normal backlash 2 x 0.45 sin20 = 0.31 mm, contact ratio 1.40
 AS5600_PCB = (23.0, 23.0, 1.6)   # ASSUMED board size (WWZMDiB) - measure
 MAGNET = (5.0, 2.0)              # Finn's magnets: 5 x 2 mm (must be DIAMETRIC for AS5600)
 MAG_GAP = 1.5                    # chip-to-magnet gap (AS5600 doc: 0.5-3 mm)

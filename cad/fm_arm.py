@@ -223,6 +223,8 @@ def base_drum():
     pad = box(96.0, 102.0, -22, 22, 28, 52)
     d = d.union(pad)
     txt = cq.Workplane("YZ").workplane(offset=102.0).center(0, 40).text("FM", 18, 1.2, kind="bold", halign="center", valign="center")
+    for ang in DRUM_BAND_SCREWS:                                                   # CP4: accent-band screws, 2.5 mm self-tap pilots
+        d = d.cut(cylx(M3_TAP / 2, 96.5, 100.5, 0.0, 73.0).rotate((0, 0, 0), (0, 0, 1), ang))
     return d.union(txt)
 
 @part("turret_post", "printed", "PLA", "fixed 35 mm post for 2x 6807; cable bore 20.5 mm")
@@ -253,7 +255,7 @@ def turret_clamp_ring():
 # ------------------------------------------------------------------ J1 drive
 @part("j1_pulley_120T", "printed", "PLA", "GT2 120T, bolts under the turret hub; carries the J1 limit cam")
 def j1_pulley():
-    p = spline_prism(gt2_pts(120), 8.5, 15.5, nseg=120)
+    p = gt2_prism(120, 8.5, 15.5)
     rf = gt2_pd(120) / 2 + 1.0
     ro = gt2_pd(120) / 2 - 0.254
     p = p.union(W(cq.Solid.makeCone(rf, ro - 0.6, (rf - ro) + 0.6, V(0, 0, 8.5 - (rf - ro)), V(0, 0, 1))))   # 45 deg cone (top as printed)
@@ -289,11 +291,11 @@ def turret_base():
     t = h.union(deck).union(boss)
     t = t.cut(cylz(20.5, 39.9, 44.7))                                         # encoder cavity (CP3: top 45.5 -> 44.7, 1.3 mm roof under the boss ring)
     t = t.cut(cylz(MAGNET[0] / 2 + 0.4, 44.6, 46.1))                          # magnet passes up into the boss ring (window down to the cavity)
-    t = t.cut(box(-2.8, 2.8, -2.3, 2.3, 44.6, 46.1))                            # CP3: the AS5600 chip (top z 44.7) pokes up into this window
+    t = t.cut(cylz(3.7, 44.6, 46.1))                                          # CP4: round chip window (was a box: the chip on the fixed base hit its corners as J1 turned)
     for (x, y) in BOSS_SCREWS:
         t = t.cut(cylz(INS_M3x4[0] / 2, 46 - INS_M3x4[1], 46.1, x, y))       # boss ring: M3x8 into M3x4 inserts
     t = t.cut(box(-34, -15, -6, 6, 40.0, 44.7))                               # cable channel to the back (CP3: 1.3 mm roof)
-    t = t.cut(box(-40, 40, 33.2, 42.0, 39, 47))                               # slot: the J2 spring crank swings through here
+    t = t.cut(box(-50, 50, 33.2, 42.0, 39, 47))                               # slot: the J2 spring crank swings through here (CP4: +/-40 -> +/-50; the 60.6 mm crank crosses the deck up to J2 +/-43 deg)
     t = t.cut(box(-14, -1, 33.2, 46, 39, 47))                                 # cable down to the lower idler
     # inserts for cheeks, springs block, cable cover
     for (x, y) in CHEEK_DECK_SCREWS:                                           # M3x16 up through the deck into the cheeks' bottom edges
@@ -422,7 +424,7 @@ def upper_arm():
     for (x, z) in ENC3_SCREWS:                                                 # J3 encoder bracket is now a separate part (keeps the bed side flat)
         arm = arm.cut(cyly(INS_M3[0] / 2, yi0 - 0.01, yi0 + ins_depth(INS_M3, yi1 - yi0), x, z))
     arm = hub_holes(arm, "J2", -h, +1)
-    return arm
+    return shell_pilots(arm, UA_SHELL_SCREWS, 22.0)          # CP4: side-shell screws
 
 ENC3_SCREWS = [(-10.0, A2 - 25.0), (10.0, A2 - 25.0)]
 UA_BED_Y = -(L_h["J3"] + CLR + 8.0)            # upper-arm bed plane when printed idle-side down
@@ -471,7 +473,7 @@ def forearm():
     f = f.cut(box(-11.7, 11.7, yi1 + 4.5, yi1 + 6.1, D4 - 11.7, D4 + 11.7))
     f = hub_holes(f, "J3", h, -1)
     f = f.cut(magnet_pocket((0, -(h + 8.4 + 0.01), 0), (0, 1, 0), MAGNET[1] + 0.21))
-    return f
+    return shell_pilots(f, FA_SHELL_SCREWS, 21.0)            # CP4: side-shell screws
 
 # ------------------------------------------------------------------ LINK4 wrist frame
 @part("wrist_frame", "printed", "PLA", "J4 output frame carrying J5")
@@ -574,13 +576,16 @@ def jaw(side):
     s0 = 0.0
     zr0, zr1 = 58.2, 64.2                                                     # rack plane = pinion plane
     p = math.pi
-    ystart = s0 - 52.0 - 1.316                                              # phase: a rack GAP faces the pinion tooth at +x (y = 0)
+    # CP4: standard m1 20 deg basic rack (tooth p/2 on the pitch line, addendum 1, dedendum 1.25; was 0.09 mm thinned and
+    # off-centre). Gaps sit at y = k p, so a gap faces the pinion tooth at +x when the jaw is at y = 0 (pinion phase as placed).
+    ystart = s0 - 17 * p
+    ht, hr = p / 4 - math.tan(math.radians(20)), p / 4 + 1.25 * math.tan(math.radians(20))   # half widths at tip and root
     pts = [(RACK_X + 1.25, ystart)]
     for k in range(17):
-        y0 = ystart + k * p
-        pts += [(RACK_X + 1.25, y0 + 0.24), (RACK_X - 1.0, y0 + 1.06), (RACK_X - 1.0, y0 + p / 2 + 0.24), (RACK_X + 1.25, y0 + p / 2 + 1.06)]
+        yc = ystart + (k + 0.5) * p
+        pts += [(RACK_X + 1.25, yc - hr), (RACK_X - 1.0, yc - ht), (RACK_X - 1.0, yc + ht), (RACK_X + 1.25, yc + hr)]
     yend = ystart + 17 * p
-    pts += [(RACK_X + 1.25, yend)]
+    pts += [(RACK_X + 1.25, yend), (RACK_X + 2.5, yend), (RACK_X + 2.5, ystart)]   # closes behind the root line (no overlapping edges)
     rk = poly_prism(pts, zr0, zr1).union(box(RACK_X + 1.25 - 0.01, 25.4, ystart, s0 + 11.2, zr0, zr1))
     yf0 = s0 + 3.2
     arm = box(-10, 25.4, yf0, yf0 + 8, zr1 + CLR, zr1 + CLR + 6.0).union(box(RACK_X + 1.25, 25.4, yf0, yf0 + 8, zr1 - 0.01, zr1 + CLR + 0.01))
@@ -605,6 +610,56 @@ def gripper_pinion():
     g = spur(PINION_T, 6.0, 0.1).translate((0, 0, 58.2))
     hub0 = GRIP_SERVO_Z0 + MG996R[2] + 1.1                                    # hub starts 1.1 mm above the servo top (CP3: servo raised 3 mm)
     return g.union(cylz(7.0, hub0, 58.21)).cut(cylz(3.2, hub0 - 2, 66))
+
+# ------------------------------------------------------------------ CP4 restyle: cosmetic shells (orange accents, FM lettering only)
+# Rounded stadium covers on the broad faces of the upper arm and forearm (the reference look: dark links with orange
+# rounded side shells) and an accent band round the base drum. Non-structural 3.0 / 2.4 mm PLA held by M3x8 screws
+# self-tapped into 2.5 mm pilots in the 3 mm link / drum walls (heads stay visible, like the reference's cap screws),
+# over a modelled 0.2 mm gap. Nothing moves across these faces (checked by fm_interference / fm_limits).
+SHELL_T = 3.0
+UA_SHELL_SCREWS = [(0.0, 66.0), (0.0, 116.0)]
+FA_SHELL_SCREWS = [(0.0, 45.0), (0.0, 63.0)]       # (y, z) on the forearm's +/-x faces
+DRUM_BAND_SCREWS = [30.0, 150.0, 270.0]            # deg, z 73
+def stadium_panel(x0, t, yc, zc, w, h, chamfer=0.8):
+    """Panel normal +x from x0 to x0 + t; rounded-rectangle outline w (y) x h (z), end radius w/2 - 0.5."""
+    p = cq.Workplane("YZ", origin=(x0, 0, 0)).center(yc, zc).rect(w, h).extrude(t)
+    p = p.edges("|X").fillet(min(w, h) / 2 - 0.5)
+    return p.faces(">X").edges().chamfer(chamfer)
+
+@part("shell_upper_arm", "printed", "PLA", "cosmetic orange side shell, upper arm (x2, 2x M3x8 self-tapping each)")
+def shell_upper_arm():
+    x0 = 22.0 + CLR
+    s = stadium_panel(x0, SHELL_T, 0.0, 94.5, 38.0, 73.0)          # z 58-131: the lower end clears turret_boss_ring and the turret deck to J2 +115 (z 31/38/48 hit them at 112.5-115)
+    for (y, z) in UA_SHELL_SCREWS:
+        s = s.cut(cylx(M3_CLR / 2, x0 - 1, x0 + SHELL_T + 1, y, z))
+    return s.union(fm_text_x(x0 + SHELL_T, 0.0, 94.5, 14.0))
+
+@part("shell_forearm", "printed", "PLA", "cosmetic orange side shell, forearm (x2, 2x M3x8 self-tapping each)")
+def shell_forearm():
+    x0 = 21.0 + CLR
+    s = stadium_panel(x0, SHELL_T, 0.0, 54.0, 38.0, 32.0)          # z 38-70: starts 8 mm up the beam so J3 keeps +/-110 (shell at z 30 hit the upper arm at 112.5)
+    for (y, z) in FA_SHELL_SCREWS:
+        s = s.cut(cylx(M3_CLR / 2, x0 - 1, x0 + SHELL_T + 1, y, z))
+    return s
+
+@part("drum_band", "printed", "PLA", "cosmetic orange accent band round the top of the base drum (3x M3x8 self-tapping)")
+def drum_band():
+    b = ring(100.0 + CLR + 2.4, 100.0 + CLR, 68.0, 78.0)
+    for a in DRUM_BAND_SCREWS:
+        b = b.cut(cylx(M3_CLR / 2, 95.0, 106.0, 0.0, 73.0).rotate((0, 0, 0), (0, 0, 1), a))
+    return b
+
+def shell_pilots(part_, screws, x_face, wall=3.0):
+    """2.5 mm self-tap pilots through a link's +/-x walls for the shell screws."""
+    for sx in (1, -1):
+        for (y, z) in screws:
+            x_out = sx * x_face
+            part_ = part_.cut(cylx(M3_TAP / 2, min(x_out, x_out - sx * (wall + 0.5)) - 0.01, max(x_out, x_out - sx * (wall + 0.5)) + 0.01, sx * y, z))
+    return part_
+
+def fm_text_x(x0, yc, zc, size, height=0.8):
+    """Raised FM on a face whose normal is +x."""
+    return cq.Workplane("YZ", origin=(x0 - 0.01, 0, 0)).center(yc, zc).text("FM", size, height + 0.01, kind="bold", halign="center", valign="center")
 
 # ------------------------------------------------------------------ FM end caps (branding where the reference shows it)
 def end_cap(r, t=2.0):
@@ -676,6 +731,58 @@ def coupon():
     c = c.union(fm_text(T, 8, 0.6, 190, 96))
     return c
 
+# CP4 gearbox coupon (B4): the cycloid fits that the main coupon does not cover, at the real disc thickness (6 mm).
+def _lobe_ring_sector(sz, nlobe=5, band=5.0, base=2.0, h=CYC_T):
+    """Ring band R .. R + band with nlobe ring lobes (exact CAD lobes), centred on +y, ring centre at the origin."""
+    c = CYC[sz]; R = c["R"]; pit = 2 * math.pi / CYC_N; a0 = math.pi / 2 - (nlobe / 2) * pit; a1 = math.pi / 2 + (nlobe / 2) * pit
+    arc = lambda r, a, b, n=40: [(r * math.cos(a + (b - a) * i / n), r * math.sin(a + (b - a) * i / n)) for i in range(n + 1)]
+    sec = poly_prism(arc(R + band, a0, a1) + list(reversed(arc(R - c["rp"] - 1.0, a0, a1))), 0, base + h)
+    sec = sec.cut(cylz(R, base, base + h + 1))
+    for k in range(nlobe):
+        a = a0 + (k + 0.5) * pit
+        sec = sec.union(cylz(c["rp"], base - 0.01, base + h, R * math.cos(a), R * math.sin(a)))
+    return sec
+
+@part("calibration_coupon_gearbox", "printed", "PLA", "gearbox coupon: 5-lobe L ring sector, disc seats 23.85-24.05, disc pin holes, cam pegs, keyed hex socket")
+def coupon_gearbox():
+    T = 2.0; H = CYC_T
+    c = box(0, 112, 0, 92, 0, T)
+    # row 1: disc 6802 grip seats in 3 mm rings, 6 mm tall like the disc (nominal SEAT_6802_GRIP 23.95)
+    for k, d in enumerate([23.85, 23.95, 24.05]):
+        x = 18 + 32 * k
+        c = c.union(ring(d / 2 + 3.0, d / 2, T - 0.01, T + H).translate((x, 20, 0))).cut(cylz(d / 2 - 1.5, -1, T + 1, x, 20))
+        c = _label(c, x, 2.5, T, f"{d:.2f}", 2.2)
+    # row 2: disc output-pin holes for the 6 mm pins (nominal 6 + 2e + 2 x CYC_PIN_CLR: S 7.82, L 8.12; each +0.10) in a 6 mm pad
+    c = c.union(box(4, 58, 44, 58, T - 0.01, T + H))
+    for k, d in enumerate([7.82, 7.92, 8.12, 8.22]):
+        x = 10.5 + 13.5 * k
+        c = c.cut(cylz(d / 2, -1, T + H + 1, x, 51))
+        c = _label(c, x, 40.5, T, f"{d:.2f}", 2.2)
+    # row 2 right: eccentric cam pegs (6802 inner ring on the printed cam; nominal 15.00)
+    for k, d in enumerate([14.95, 15.00, 15.05]):
+        x = 68 + 16.5 * k
+        c = c.union(cylz(d / 2, T - 0.01, T + 5.0, x, 51))
+        c = _label(c, x, 40.5, T, f"{d:.2f}", 2.2)
+    # row 3: 5-lobe L ring sector (exact CAD lobes, open chamber toward the centre) + keyed front-hex socket on a -e cam
+    c = c.union(_lobe_ring_sector("L").translate((34, 44, 0)))
+    cx, cy = 92, 76
+    cam = cylz(7.5, T - 0.01, T + H, cx - CYC["L"]["e"], cy)
+    cam = cam.cut(poly_prism([(cx + a, cy + b) for a, b in HEX_OUT_F], T + H - 4.2, T + H + 1)).cut(cylz(PIN_PRESS / 2, -1, T + H + 1, cx, cy))
+    c = c.union(cam)
+    c = _label(c, 92, 87.5, T, "KEY", 2.2)
+    c = c.union(fm_text(T, 6, 0.6, 9, 84))
+    return c
+
+@part("calibration_coupon_lobe_disc", "printed", "PLA", "gearbox coupon: 4-lobe L disc sector (exact CAD profile) + keyed male front hex")
+def coupon_lobe_disc():
+    c = CYC["L"]; pit = 2 * math.pi / (CYC_N - 1)
+    d = cyc_disc("L")
+    a0 = math.pi / 2 - 2 * pit; a1 = math.pi / 2 + 2 * pit
+    wedge = poly_prism([(0, 0)] + [(40 * math.cos(a0 + (a1 - a0) * i / 30), 40 * math.sin(a0 + (a1 - a0) * i / 30)) for i in range(31)], -1, CYC_T + 1)
+    s = d.intersect(wedge).intersect(ring(40, c["R"] - 14.0, -1, CYC_T + 1))
+    s = s.union(poly_prism([(a, c["R"] - 8.5 + b) for a, b in HEX_IN_F], CYC_T - 0.01, CYC_T + 4.0))   # male keyed hex (same as the journal's)
+    return s
+
 @part("calibration_coupon_6807", "printed", "PLA/PETG", "6807 fit coupon: 4 seat rings (8 deep + 1 mm lip, 3 mm wall) and 4 journals for the inner ring")
 def coupon_6807():
     c = box(4, 228, 51, 59, 0, 2.0)                                            # spine with the size labels
@@ -719,13 +826,14 @@ def plank_foot():
     hexn = [(4.1 * math.cos(math.radians(60 * k + 30)), 4.1 * math.sin(math.radians(60 * k + 30))) for k in range(6)]
     return f.cut(poly_prism(hexn, -1, 3.6))
 
-NOT_IN_ARM = ["calibration_coupon", "calibration_coupon_6807", "test_caddy_2lb", "control_box_base", "control_box_lid", "plank_foot"]
+NOT_IN_ARM = ["calibration_coupon", "calibration_coupon_6807", "calibration_coupon_gearbox", "calibration_coupon_lobe_disc", "test_caddy_2lb", "control_box_base", "control_box_lid", "plank_foot"]
 
 # ================================================================== PLACEMENT
 I = np.eye(4)
 # base
 place("base_floor", "base_floor", "base", I)
 place("base_drum", "base_drum", "base", I)
+place("drum_band", "drum_band", "base", I)
 place("turret_post", "turret_post", "base", I)
 place("turret_clamp_ring", "turret_clamp_ring", "base", I)
 place("Encoder_AS5600_J1", "Encoder_AS5600_board", "base", Tm(0, 0, J1_Z + 40.2 + 1.2 + CLR) @ Rz(0) @ Rx(0))
@@ -788,6 +896,8 @@ for j in RED_TEETH:
 
 # link2 upper arm
 place("upper_arm", "upper_arm", "link2", I)
+place("shell_upper_arm_a", "shell_upper_arm", "link2", I)
+place("shell_upper_arm_b", "shell_upper_arm", "link2", Rz(180))
 place("j3_encoder_bracket", "j3_encoder_bracket", "link2", I)
 place("j2_spring_crank", "j2_spring_crank", "link2", I)
 place("Magnet_J2", "Magnet_5x2_diametric", "link2", Tm(0, SPRING_Y - 1.4 - MAGNET[1] - 0.0, 0) @ Rx(-90))
@@ -796,6 +906,8 @@ place("Encoder_AS5600_J3", "Encoder_AS5600_board", "link2", Tm(0, -(L_h["J3"] + 
 place("fm_cap_J3", "fm_cap_30", "link2", Tm(0, -(L_h["J3"] + CLR + 8.0 + 7.6 + CLR), A2) @ Rx(90))
 # link3 forearm
 place("forearm", "forearm", "link3", I)
+place("shell_forearm_a", "shell_forearm", "link3", I)
+place("shell_forearm_b", "shell_forearm", "link3", Rz(180))
 place("Magnet_J3", "Magnet_5x2_diametric", "link3", Tm(0, -(L_h["J3"] + 8.4), 0) @ Rx(-90))
 place("Bearing_608_J4_idle", "Bearing_608", "link3", Tm(0, 33.7 + 8.0 + CLR + 0.5, D4) @ Rx(-90))
 place("Encoder_AS5600_J4", "Encoder_AS5600_board", "link3", Tm(0, 33.7 + 16.2 + 4.5 + 1.4, D4) @ Rx(90))

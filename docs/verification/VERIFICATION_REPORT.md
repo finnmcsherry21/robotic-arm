@@ -20,13 +20,13 @@ Three kinds of evidence, kept separate:
 
 ## 2. Calculations
 - **Motor torque**: docs/verification/stepper_current_recheck.md. The A4988 current convention was corrected: the earlier CP1/CP2 margins were 1.41x too optimistic. With the real CAD masses (mass_torque.md), at 1.2 A: J2 1.14, J3 1.05, J4 1.11, J5 1.63 (target 1.5). **As built, the arm is rated about 0.8 lb at 454 mm, not 2 lb.** Option B gets 2 lb (Finn chooses).
-- **Repeatability** (docs/calc/repeatability.csv, summary.json): with the AS5600 encoders closing the loop, about ±1.6 mm RSS and ±4.8 mm worst case at full reach (target ±5). Without encoders the worst case would be about 7.9 mm.
+- **Repeatability** (docs/calc/repeatability.csv, summary.json): with the AS5600 encoders closing the loop, about ±1.6 mm RSS and ±4.8 mm worst case at full reach (target ±5). Without encoders the worst case would be about 10.8 mm (CP4: cycloid lost motion from GEARBOX_VERIFICATION.md, +/-30 arcmin per stage as printed; was 7.9 mm at an assumed +/-20).
 - **Power**: about 39 W typical, 63 W peak, on the 120 W brick.
 - **Mass**: moving mass 3.44 kg; whole arm about 4.3 kg plus plank.
 
 ## 3. CP3 changes found by these checks (all applied)
 - DFP pass (design-for-fdm-printing): cycL lugs, cycS insert radii, split J2-J5 cheeks/brackets (J4/J5 PETG), grip fits, insert depths, Mega standoffs, ribs, turret split, coupons, teardrops/chamfers, orientations, 0.3 mm jaw slide gap, J1 pulley windows.
-- Gear meshes: 0.6 mm backlash allowance (J6 centre distance 50.6, rack 19.6), rack tooth phase fixed, pinion phased to the gripper pose.
+- Gear meshes (CP4): J6 centre distance 50.45, rack pitch line 19.45, exact involute teeth and a standard basic rack: 0.31 mm normal backlash, contact ratio 1.32 / 1.40. Full gearbox verification (cycloids, belts, GT2 grooves, gears): GEARBOX_VERIFICATION.md.
 - J3 ±10° clash with the new lugs fixed (forearm bridge raised). J6 ±35° clash fixed: J6 servo roof removed (2 ear screws instead), gripper servo +3 mm, **J6 servo gear 54T (J6 = servo x 54/46)**, carrier relief, cage walls reconnected (verify caught a 2-solid carrier).
 - AP242: the first file was being written as AP214. Fixed.
 - Repo-checker thin walls (all real, all fixed): spring_idler_bracket (foot in the M4 bolt path, 0.09 mm; feet moved sideways, 2 screws), turret_clamp_ring (0.20 sliver at a bolt hole), j3_encoder_bracket / forearm / turret_cheek_idle_J2 (0.30 lips at the AS5600 pockets), j2_spring_crank (0.5 mm webs between adjust holes; now one 45-57 mm slot, so option B's pin radius is 57 mm max, not 60), turret_base (0.5 roof over the encoder cavity; 1.3 roof + chip window), base_drum (blind fan-grille holes), blind insert floors 1.0 -> 1.3 mm (cheeks, flanges, upper arm), cycloid ring back lip removed (input 6802 now backed by the cheek), S-ring pin relief, pulley flange rims 1.25-1.3 mm. Purchased-part instances renamed (Pulley_GT2_20T_owned_*, Spring_ext_J2_*).

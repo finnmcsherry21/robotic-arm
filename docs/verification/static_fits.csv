@@ -1,10 +1,12 @@
 a,b,overlap_mm3,min_gap_mm,status
 base_floor,base_drum,0.0,0.2,ok
+base_drum,drum_band,0.0,0.2,ok
 base_drum,turret_post,0.0,0.2,ok
 base_drum,Motor_J1,0.0,0.2,ok
 base_drum,Pulley_GT2_20T_owned_J1,0.0,4.031,ok
 base_drum,Switch_V153_J1_0,0.0,0.2,ok
 base_drum,Switch_V153_J1_1,0.0,0.2,ok
+drum_band,Motor_J1,0.0,15.51,ok
 turret_post,turret_clamp_ring,0.0,0.2,ok
 turret_post,Bearing_6807_lower,30.823,0.0,press-fit overlap
 turret_post,Bearing_6807_upper,30.823,0.0,press-fit overlap
@@ -16,13 +18,13 @@ turret_post,j2_spring_crank,0.0,16.06,ok
 turret_clamp_ring,Encoder_AS5600_J1,0.0,0.2,ok
 turret_clamp_ring,Bearing_6807_upper,0.0,0.2,ok
 turret_clamp_ring,turret_base,0.0,1.0,ok
-Encoder_AS5600_J1,turret_base,0.0,0.3,ok
+Encoder_AS5600_J1,turret_base,0.0,0.498,ok
 Encoder_AS5600_J1,Magnet_J1,0.0,0.9,ok
 Motor_J1,Pulley_GT2_20T_owned_J1,0.0,0.2,ok
-Motor_J1,j1_pulley_120T,0.0,6.7,ok
-Motor_J1,turret_base,0.0,23.547,ok
+Motor_J1,j1_pulley_120T,0.0,6.557,ok
+Motor_J1,turret_base,0.0,23.464,ok
 Motor_J1,Belt_GT2_280mm_J1,0.0,3.812,ok
-Pulley_GT2_20T_owned_J1,Belt_GT2_280mm_J1,0.0,0.191,ok
+Pulley_GT2_20T_owned_J1,Belt_GT2_280mm_J1,0.0,0.2,ok
 Switch_V153_J1_0,turret_base,0.0,20.009,ok
 Switch_V153_J1_1,turret_base,0.0,20.009,ok
 Bearing_6807_lower,turret_bearing_spacer,0.0,0.2,ok
@@ -32,11 +34,11 @@ Bearing_6807_upper,turret_bearing_spacer,0.0,0.2,ok
 Bearing_6807_upper,turret_base,0.0,0.0,press/contact (exempt)
 turret_bearing_spacer,turret_base,0.0,0.25,ok
 j1_pulley_120T,turret_base,0.0,0.2,ok
-j1_pulley_120T,Belt_GT2_280mm_J1,0.0,0.19,ok
+j1_pulley_120T,Belt_GT2_280mm_J1,0.0,0.2,ok
 turret_base,turret_boss_ring,0.0,0.2,ok
-turret_base,Magnet_J1,0.0,0.4,ok
+turret_base,Magnet_J1,0.0,1.2,ok
 turret_base,turret_cheek_idle_J2,0.0,0.2,ok
-turret_base,spring_idler_top,0.0,0.6,ok
+turret_base,spring_idler_top,0.0,0.849,ok
 turret_base,spring_idler_low,0.0,6.129,ok
 turret_base,spring_idler_bracket_low,0.0,0.2,ok
 turret_base,spring_anchor,0.0,0.2,ok
@@ -78,14 +80,14 @@ J2_cheek_drive,Motor_J2,0.0,9.035,ok
 J2_cheek_drive,Pulley_GT2_20T_owned_J2,0.0,3.543,ok
 J2_motor_bracket,Motor_J2,0.0,0.2,ok
 J2_motor_bracket,Pulley_GT2_20T_owned_J2,0.0,3.97,ok
-J2_motor_bracket,Belt_J2,0.0,10.133,ok
+J2_motor_bracket,Belt_J2,0.0,10.131,ok
 J2_ring,Bearing_6802_J2_input,0.0,0.025,press/contact (exempt)
 J2_ring,J2_input_journal,0.0,3.659,ok
 J2_ring,J2_input_front,0.0,7.618,ok
 J2_ring,Pin_6x30_J2_axle,0.0,9.025,ok
-J2_ring,J2_disc1,0.0,0.199,ok
+J2_ring,J2_disc1,0.0,0.16,ok
 J2_ring,Bearing_6802_J2_cam1,0.0,1.0,ok
-J2_ring,J2_disc2,0.0,0.199,ok
+J2_ring,J2_disc2,0.0,0.16,ok
 J2_ring,Bearing_6802_J2_cam2,0.0,7.5,ok
 J2_ring,J2_flange,0.0,0.3,ok
 J2_ring,Bearing_6802_J2_flange,0.0,13.3,ok
@@ -96,13 +98,13 @@ J2_ring,Pin_6x30_J2_3,0.0,1.5,ok
 J2_ring,upper_arm,0.0,0.5,ok
 Bearing_6802_J2_input,J2_input_journal,9.45,0.0,press-fit overlap
 Bearing_6802_J2_input,Pin_6x30_J2_axle,0.0,4.5,ok
-J2_input_journal,J2_input_front,0.0,0.199,ok
+J2_input_journal,J2_input_front,0.0,0.2,ok
 J2_input_journal,J2_pulley,0.0,0.199,ok
 J2_input_journal,Pin_6x30_J2_axle,26.169,0.0,press-fit overlap
 J2_input_journal,J2_disc1,0.0,3.536,ok
 J2_input_journal,Bearing_6802_J2_cam1,0.0,0.0,press/contact (exempt)
 J2_input_journal,J2_disc2,0.0,2.721,ok
-J2_input_journal,Bearing_6802_J2_cam2,0.0,0.83,ok
+J2_input_journal,Bearing_6802_J2_cam2,0.0,1.0,ok
 J2_input_journal,Belt_J2,0.0,24.58,ok
 J2_input_front,Pin_6x30_J2_axle,1.495,0.0,press-fit overlap
 J2_input_front,J2_disc1,0.0,2.682,ok
@@ -113,7 +115,7 @@ J2_input_front,J2_flange,0.0,2.5,ok
 J2_input_front,Bearing_6802_J2_flange,0.0,0.0,press/contact (exempt)
 J2_input_front,upper_arm,0.0,3.2,ok
 J2_pulley,Pin_6x30_J2_axle,0.0,2.196,ok
-J2_pulley,Belt_J2,0.0,0.19,ok
+J2_pulley,Belt_J2,0.0,0.2,ok
 Pin_6x30_J2_axle,J2_disc1,0.0,8.075,ok
 Pin_6x30_J2_axle,Bearing_6802_J2_cam1,0.0,3.6,ok
 Pin_6x30_J2_axle,J2_disc2,0.0,8.075,ok
@@ -124,10 +126,10 @@ Pin_6x30_J2_axle,Belt_J2,0.0,28.777,ok
 J2_disc1,Bearing_6802_J2_cam1,9.415,0.0,press-fit overlap
 J2_disc1,J2_disc2,0.0,0.5,ok
 J2_disc1,Bearing_6802_J2_cam2,0.0,1.0,ok
-J2_disc1,Pin_6x30_J2_0,0.0,0.2,ok
-J2_disc1,Pin_6x30_J2_1,0.0,0.2,ok
-J2_disc1,Pin_6x30_J2_2,0.0,0.2,ok
-J2_disc1,Pin_6x30_J2_3,0.0,0.2,ok
+J2_disc1,Pin_6x30_J2_0,0.0,0.16,ok
+J2_disc1,Pin_6x30_J2_1,0.0,0.16,ok
+J2_disc1,Pin_6x30_J2_2,0.0,0.16,ok
+J2_disc1,Pin_6x30_J2_3,0.0,0.16,ok
 Bearing_6802_J2_cam1,J2_disc2,0.0,1.0,ok
 Bearing_6802_J2_cam1,Pin_6x30_J2_0,0.0,2.575,ok
 Bearing_6802_J2_cam1,Pin_6x30_J2_1,0.0,3.847,ok
@@ -136,10 +138,10 @@ Bearing_6802_J2_cam1,Pin_6x30_J2_3,0.0,2.575,ok
 J2_disc2,Bearing_6802_J2_cam2,9.415,0.0,press-fit overlap
 J2_disc2,J2_flange,0.0,0.3,ok
 J2_disc2,Bearing_6802_J2_flange,0.0,0.3,ok
-J2_disc2,Pin_6x30_J2_0,0.0,0.2,ok
-J2_disc2,Pin_6x30_J2_1,0.0,0.2,ok
-J2_disc2,Pin_6x30_J2_2,0.0,0.2,ok
-J2_disc2,Pin_6x30_J2_3,0.0,0.2,ok
+J2_disc2,Pin_6x30_J2_0,0.0,0.16,ok
+J2_disc2,Pin_6x30_J2_1,0.0,0.16,ok
+J2_disc2,Pin_6x30_J2_2,0.0,0.16,ok
+J2_disc2,Pin_6x30_J2_3,0.0,0.16,ok
 Bearing_6802_J2_cam2,J2_flange,0.0,0.8,ok
 Bearing_6802_J2_cam2,Bearing_6802_J2_flange,0.0,0.8,ok
 Bearing_6802_J2_cam2,Pin_6x30_J2_0,0.0,3.847,ok
@@ -163,7 +165,7 @@ Pin_6x30_J2_2,upper_arm,0.0,0.05,press/contact (exempt)
 Pin_6x30_J2_3,upper_arm,0.0,0.05,press/contact (exempt)
 Motor_J2,Pulley_GT2_20T_owned_J2,0.0,0.2,ok
 Motor_J2,Belt_J2,0.0,3.812,ok
-Pulley_GT2_20T_owned_J2,Belt_J2,0.0,0.191,ok
+Pulley_GT2_20T_owned_J2,Belt_J2,0.0,0.2,ok
 J3_cheek_drive,J3_motor_bracket,0.0,0.2,ok
 J3_cheek_drive,J3_ring,0.0,0.2,ok
 J3_cheek_drive,Bearing_6802_J3_input,0.0,0.2,ok
@@ -177,14 +179,14 @@ J3_cheek_drive,forearm,0.0,9.0,ok
 J3_motor_bracket,Motor_J3,0.0,0.2,ok
 J3_motor_bracket,Pulley_GT2_20T_owned_J3,0.0,3.97,ok
 J3_motor_bracket,Belt_J3,0.0,10.288,ok
-J3_motor_bracket,forearm,0.0,41.52,ok
+J3_motor_bracket,forearm,0.0,41.517,ok
 J3_ring,Bearing_6802_J3_input,0.0,0.025,press/contact (exempt)
 J3_ring,J3_input_journal,0.0,3.659,ok
 J3_ring,J3_input_front,0.0,7.618,ok
 J3_ring,Pin_6x30_J3_axle,0.0,9.025,ok
-J3_ring,J3_disc1,0.0,0.199,ok
+J3_ring,J3_disc1,0.0,0.16,ok
 J3_ring,Bearing_6802_J3_cam1,0.0,1.0,ok
-J3_ring,J3_disc2,0.0,0.199,ok
+J3_ring,J3_disc2,0.0,0.16,ok
 J3_ring,Bearing_6802_J3_cam2,0.0,7.5,ok
 J3_ring,J3_flange,0.0,0.3,ok
 J3_ring,Bearing_6802_J3_flange,0.0,13.3,ok
@@ -198,13 +200,13 @@ Bearing_6802_J3_input,J3_input_journal,9.45,0.0,press-fit overlap
 Bearing_6802_J3_input,Pin_6x30_J3_axle,0.0,4.5,ok
 Bearing_6802_J3_input,upper_arm,0.0,30.5,ok
 Bearing_6802_J3_input,forearm,0.0,22.5,ok
-J3_input_journal,J3_input_front,0.0,0.199,ok
+J3_input_journal,J3_input_front,0.0,0.2,ok
 J3_input_journal,J3_pulley,0.0,0.199,ok
 J3_input_journal,Pin_6x30_J3_axle,26.169,0.0,press-fit overlap
 J3_input_journal,J3_disc1,0.0,3.536,ok
 J3_input_journal,Bearing_6802_J3_cam1,0.0,0.0,press/contact (exempt)
 J3_input_journal,J3_disc2,0.0,2.721,ok
-J3_input_journal,Bearing_6802_J3_cam2,0.0,0.83,ok
+J3_input_journal,Bearing_6802_J3_cam2,0.0,1.0,ok
 J3_input_journal,Belt_J3,0.0,12.17,ok
 J3_input_journal,upper_arm,0.0,31.325,ok
 J3_input_journal,forearm,0.0,11.0,ok
@@ -218,7 +220,7 @@ J3_input_front,Bearing_6802_J3_flange,0.0,0.0,press/contact (exempt)
 J3_input_front,upper_arm,0.0,27.686,ok
 J3_input_front,forearm,0.0,3.2,ok
 J3_pulley,Pin_6x30_J3_axle,0.0,2.196,ok
-J3_pulley,Belt_J3,0.0,0.19,ok
+J3_pulley,Belt_J3,0.0,0.2,ok
 J3_pulley,forearm,0.0,33.883,ok
 Pin_6x30_J3_axle,J3_disc1,0.0,8.075,ok
 Pin_6x30_J3_axle,Bearing_6802_J3_cam1,0.0,3.6,ok
@@ -232,11 +234,11 @@ Pin_6x30_J3_axle,forearm,0.0,9.0,ok
 J3_disc1,Bearing_6802_J3_cam1,9.415,0.0,press-fit overlap
 J3_disc1,J3_disc2,0.0,0.5,ok
 J3_disc1,Bearing_6802_J3_cam2,0.0,1.0,ok
-J3_disc1,Pin_6x30_J3_0,0.0,0.2,ok
-J3_disc1,Pin_6x30_J3_1,0.0,0.2,ok
-J3_disc1,Pin_6x30_J3_2,0.0,0.2,ok
-J3_disc1,Pin_6x30_J3_3,0.0,0.2,ok
-J3_disc1,upper_arm,0.0,16.349,ok
+J3_disc1,Pin_6x30_J3_0,0.0,0.16,ok
+J3_disc1,Pin_6x30_J3_1,0.0,0.16,ok
+J3_disc1,Pin_6x30_J3_2,0.0,0.16,ok
+J3_disc1,Pin_6x30_J3_3,0.0,0.16,ok
+J3_disc1,upper_arm,0.0,16.309,ok
 J3_disc1,forearm,0.0,15.0,ok
 Bearing_6802_J3_cam1,J3_disc2,0.0,1.0,ok
 Bearing_6802_J3_cam1,Pin_6x30_J3_0,0.0,2.575,ok
@@ -248,11 +250,11 @@ Bearing_6802_J3_cam1,forearm,0.0,15.5,ok
 J3_disc2,Bearing_6802_J3_cam2,9.415,0.0,press-fit overlap
 J3_disc2,J3_flange,0.0,0.3,ok
 J3_disc2,Bearing_6802_J3_flange,0.0,0.3,ok
-J3_disc2,Pin_6x30_J3_0,0.0,0.2,ok
-J3_disc2,Pin_6x30_J3_1,0.0,0.2,ok
-J3_disc2,Pin_6x30_J3_2,0.0,0.2,ok
-J3_disc2,Pin_6x30_J3_3,0.0,0.2,ok
-J3_disc2,upper_arm,0.0,12.27,ok
+J3_disc2,Pin_6x30_J3_0,0.0,0.16,ok
+J3_disc2,Pin_6x30_J3_1,0.0,0.16,ok
+J3_disc2,Pin_6x30_J3_2,0.0,0.16,ok
+J3_disc2,Pin_6x30_J3_3,0.0,0.16,ok
+J3_disc2,upper_arm,0.0,12.241,ok
 J3_disc2,forearm,0.0,8.5,ok
 Bearing_6802_J3_cam2,J3_flange,0.0,0.8,ok
 Bearing_6802_J3_cam2,Bearing_6802_J3_flange,0.0,0.8,ok
@@ -285,7 +287,7 @@ Pin_6x30_J3_3,upper_arm,0.0,19.131,ok
 Pin_6x30_J3_3,forearm,0.0,0.05,press/contact (exempt)
 Motor_J3,Pulley_GT2_20T_owned_J3,0.0,0.2,ok
 Motor_J3,Belt_J3,0.0,3.812,ok
-Pulley_GT2_20T_owned_J3,Belt_J3,0.0,0.191,ok
+Pulley_GT2_20T_owned_J3,Belt_J3,0.0,0.2,ok
 J4_cheek_drive,J4_motor_bracket,0.0,0.2,ok
 J4_cheek_drive,J4_ring,0.0,0.2,ok
 J4_cheek_drive,Bearing_6802_J4_input,0.0,0.2,ok
@@ -302,7 +304,7 @@ J4_ring,Bearing_6802_J4_input,0.0,0.025,press/contact (exempt)
 J4_ring,J4_input_journal,0.0,3.808,ok
 J4_ring,J4_input_front,0.0,8.085,ok
 J4_ring,Pin_6x30_J4_axle,0.0,9.025,ok
-J4_ring,J4_disc1,0.0,0.2,ok
+J4_ring,J4_disc1,0.0,0.16,ok
 J4_ring,Bearing_6802_J4_cam1,0.0,1.0,ok
 J4_ring,J4_flange,0.0,0.3,ok
 J4_ring,Bearing_6802_J4_flange,0.0,6.8,ok
@@ -315,7 +317,7 @@ J4_ring,wrist_frame,0.0,0.5,ok
 Bearing_6802_J4_input,J4_input_journal,9.45,0.0,press-fit overlap
 Bearing_6802_J4_input,Pin_6x30_J4_axle,0.0,4.5,ok
 Bearing_6802_J4_input,forearm,0.0,28.0,ok
-J4_input_journal,J4_input_front,0.0,0.199,ok
+J4_input_journal,J4_input_front,0.0,0.2,ok
 J4_input_journal,J4_pulley,0.0,0.199,ok
 J4_input_journal,Pin_6x30_J4_axle,26.169,0.0,press-fit overlap
 J4_input_journal,J4_disc1,0.0,3.686,ok
@@ -331,7 +333,7 @@ J4_input_front,J4_flange,0.0,2.5,ok
 J4_input_front,Bearing_6802_J4_flange,0.0,0.0,press/contact (exempt)
 J4_input_front,forearm,0.0,32.5,ok
 J4_pulley,Pin_6x30_J4_axle,0.0,2.196,ok
-J4_pulley,Belt_J4,0.0,0.19,ok
+J4_pulley,Belt_J4,0.0,0.2,ok
 Pin_6x30_J4_axle,J4_disc1,0.0,8.225,ok
 Pin_6x30_J4_axle,Bearing_6802_J4_cam1,0.0,3.75,ok
 Pin_6x30_J4_axle,J4_flange,0.0,7.0,ok
@@ -341,11 +343,11 @@ Pin_6x30_J4_axle,forearm,0.0,37.0,ok
 J4_disc1,Bearing_6802_J4_cam1,9.415,0.0,press-fit overlap
 J4_disc1,J4_flange,0.0,0.3,ok
 J4_disc1,Bearing_6802_J4_flange,0.0,0.3,ok
-J4_disc1,Pin_6x30_J4_0,0.0,0.2,ok
-J4_disc1,Pin_6x30_J4_1,0.0,0.2,ok
-J4_disc1,Pin_6x30_J4_2,0.0,0.2,ok
-J4_disc1,Pin_6x30_J4_3,0.0,0.2,ok
-J4_disc1,forearm,0.0,15.495,ok
+J4_disc1,Pin_6x30_J4_0,0.0,0.16,ok
+J4_disc1,Pin_6x30_J4_1,0.0,0.16,ok
+J4_disc1,Pin_6x30_J4_2,0.0,0.16,ok
+J4_disc1,Pin_6x30_J4_3,0.0,0.16,ok
+J4_disc1,forearm,0.0,15.455,ok
 Bearing_6802_J4_cam1,J4_flange,0.0,0.8,ok
 Bearing_6802_J4_cam1,Bearing_6802_J4_flange,0.0,0.8,ok
 Bearing_6802_J4_cam1,Pin_6x30_J4_0,0.0,2.078,ok
@@ -375,7 +377,7 @@ Pin_6x30_J4_3,forearm,0.0,49.445,ok
 Pin_6x30_J4_3,wrist_frame,0.0,0.05,press/contact (exempt)
 Motor_J4,Pulley_GT2_20T_owned_J4,0.0,0.2,ok
 Motor_J4,Belt_J4,0.0,3.812,ok
-Pulley_GT2_20T_owned_J4,Belt_J4,0.0,0.191,ok
+Pulley_GT2_20T_owned_J4,Belt_J4,0.0,0.2,ok
 J5_cheek_drive,J5_motor_bracket,0.0,0.2,ok
 J5_cheek_drive,J5_ring,0.0,0.2,ok
 J5_cheek_drive,Bearing_6802_J5_input,0.0,0.2,ok
@@ -394,7 +396,7 @@ J5_ring,Bearing_6802_J5_input,0.0,0.025,press/contact (exempt)
 J5_ring,J5_input_journal,0.0,3.808,ok
 J5_ring,J5_input_front,0.0,8.085,ok
 J5_ring,Pin_6x30_J5_axle,0.0,9.025,ok
-J5_ring,J5_disc1,0.0,0.2,ok
+J5_ring,J5_disc1,0.0,0.16,ok
 J5_ring,Bearing_6802_J5_cam1,0.0,1.0,ok
 J5_ring,J5_flange,0.0,0.3,ok
 J5_ring,Bearing_6802_J5_flange,0.0,6.8,ok
@@ -404,11 +406,11 @@ J5_ring,Pin_6x30_J5_2,0.0,1.37,ok
 J5_ring,Pin_6x30_J5_3,0.0,1.37,ok
 J5_ring,wrist_frame,0.0,8.411,ok
 J5_ring,wrist_yaw_body,0.0,0.5,ok
-J5_ring,j6_carrier,0.0,0.983,ok
+J5_ring,j6_carrier,0.0,1.1,ok
 Bearing_6802_J5_input,J5_input_journal,9.45,0.0,press-fit overlap
 Bearing_6802_J5_input,Pin_6x30_J5_axle,0.0,4.5,ok
 Bearing_6802_J5_input,wrist_frame,0.0,29.373,ok
-J5_input_journal,J5_input_front,0.0,0.199,ok
+J5_input_journal,J5_input_front,0.0,0.2,ok
 J5_input_journal,J5_pulley,0.0,0.199,ok
 J5_input_journal,Pin_6x30_J5_axle,26.169,0.0,press-fit overlap
 J5_input_journal,J5_disc1,0.0,3.686,ok
@@ -424,7 +426,7 @@ J5_input_front,J5_flange,0.0,2.5,ok
 J5_input_front,Bearing_6802_J5_flange,0.0,0.0,press/contact (exempt)
 J5_input_front,wrist_frame,0.0,36.246,ok
 J5_pulley,Pin_6x30_J5_axle,0.0,2.196,ok
-J5_pulley,Belt_J5,0.0,0.19,ok
+J5_pulley,Belt_J5,0.0,0.2,ok
 J5_pulley,wrist_frame,0.0,30.825,ok
 Pin_6x30_J5_axle,J5_disc1,0.0,8.225,ok
 Pin_6x30_J5_axle,Bearing_6802_J5_cam1,0.0,3.75,ok
@@ -435,11 +437,11 @@ Pin_6x30_J5_axle,wrist_frame,0.0,38.373,ok
 J5_disc1,Bearing_6802_J5_cam1,9.415,0.0,press-fit overlap
 J5_disc1,J5_flange,0.0,0.3,ok
 J5_disc1,Bearing_6802_J5_flange,0.0,0.3,ok
-J5_disc1,Pin_6x30_J5_0,0.0,0.2,ok
-J5_disc1,Pin_6x30_J5_1,0.0,0.2,ok
-J5_disc1,Pin_6x30_J5_2,0.0,0.2,ok
-J5_disc1,Pin_6x30_J5_3,0.0,0.2,ok
-J5_disc1,wrist_frame,0.0,17.89,ok
+J5_disc1,Pin_6x30_J5_0,0.0,0.16,ok
+J5_disc1,Pin_6x30_J5_1,0.0,0.16,ok
+J5_disc1,Pin_6x30_J5_2,0.0,0.16,ok
+J5_disc1,Pin_6x30_J5_3,0.0,0.16,ok
+J5_disc1,wrist_frame,0.0,17.853,ok
 Bearing_6802_J5_cam1,J5_flange,0.0,0.8,ok
 Bearing_6802_J5_cam1,Bearing_6802_J5_flange,0.0,0.8,ok
 Bearing_6802_J5_cam1,Pin_6x30_J5_0,0.0,2.078,ok
@@ -454,7 +456,7 @@ J5_flange,Pin_6x30_J5_2,7.127,0.0,press-fit overlap
 J5_flange,Pin_6x30_J5_3,7.127,0.0,press-fit overlap
 J5_flange,wrist_frame,0.0,21.391,ok
 J5_flange,wrist_yaw_body,0.0,0.2,ok
-J5_flange,j6_carrier,0.0,1.614,ok
+J5_flange,j6_carrier,0.0,1.697,ok
 Bearing_6802_J5_flange,Pin_6x30_J5_0,0.0,2.6,ok
 Bearing_6802_J5_flange,Pin_6x30_J5_1,0.0,2.6,ok
 Bearing_6802_J5_flange,Pin_6x30_J5_2,0.0,2.6,ok
@@ -471,7 +473,9 @@ Pin_6x30_J5_3,wrist_yaw_body,0.0,0.035,press/contact (exempt)
 Motor_J5,Pulley_GT2_20T_owned_J5,0.0,0.2,ok
 Motor_J5,Belt_J5,0.0,3.812,ok
 Motor_J5,wrist_frame,0.0,48.027,ok
-Pulley_GT2_20T_owned_J5,Belt_J5,0.0,0.191,ok
+Pulley_GT2_20T_owned_J5,Belt_J5,0.0,0.2,ok
+upper_arm,shell_upper_arm_a,0.0,0.2,ok
+upper_arm,shell_upper_arm_b,0.0,0.2,ok
 upper_arm,j3_encoder_bracket,0.0,0.2,ok
 upper_arm,j2_spring_crank,0.0,0.199,ok
 upper_arm,Magnet_J2,0.0,0.21,ok
@@ -487,6 +491,8 @@ Bearing_6802_J3_idle,forearm,0.0,0.0,press/contact (exempt)
 Bearing_6802_J3_idle,Magnet_J3,0.0,5.0,ok
 Encoder_AS5600_J3,forearm,0.0,2.6,ok
 fm_cap_J3,forearm,0.0,7.6,ok
+forearm,shell_forearm_a,0.0,0.2,ok
+forearm,shell_forearm_b,0.0,0.2,ok
 forearm,Magnet_J3,0.0,0.0,press/contact (exempt)
 forearm,Bearing_608_J4_idle,0.0,0.025,press/contact (exempt)
 forearm,Encoder_AS5600_J4,0.0,0.2,ok
@@ -501,7 +507,7 @@ wrist_frame,Bearing_608_J5_idle,4.944,0.0,press-fit overlap
 wrist_frame,wrist_yaw_body,0.0,0.4,ok
 wrist_frame,Magnet_J5,0.0,4.8,ok
 wrist_frame,Bearing_6802_J6,0.0,13.463,ok
-wrist_frame,j6_carrier,0.0,10.039,ok
+wrist_frame,j6_carrier,0.0,10.05,ok
 Encoder_AS5600_J5,wrist_yaw_body,0.0,1.5,ok
 Bearing_608_J5_idle,wrist_yaw_body,0.0,0.0,press/contact (exempt)
 Bearing_608_J5_idle,Magnet_J5,0.0,1.5,ok
@@ -513,7 +519,7 @@ wrist_yaw_body,j6_carrier,0.0,1.0,ok
 wrist_yaw_body,Servo_MG996R_grip,0.0,10.4,ok
 Bearing_6802_J6,j6_carrier,0.0,0.0,press/contact (exempt)
 Servo_MG996R_J6,j6_gear_servo,0.0,0.3,ok
-j6_gear_servo,j6_carrier,0.0,0.17,ok
+j6_gear_servo,j6_carrier,0.0,0.159,ok
 j6_carrier,Servo_MG996R_grip,0.0,0.2,ok
 j6_carrier,gripper_pinion,0.0,0.2,ok
 j6_carrier,gripper_jaw_l,0.0,0.2,ok
@@ -523,12 +529,12 @@ j6_carrier,gripper_pad_r,0.0,7.0,ok
 Servo_MG996R_grip,gripper_pinion,0.0,0.3,ok
 Servo_MG996R_grip,gripper_jaw_l,0.0,8.86,ok
 Servo_MG996R_grip,gripper_jaw_r,0.0,8.86,ok
-gripper_pinion,gripper_jaw_l,0.0,0.167,ok
-gripper_pinion,gripper_jaw_r,0.0,0.167,ok
+gripper_pinion,gripper_jaw_l,0.0,0.154,ok
+gripper_pinion,gripper_jaw_r,0.0,0.154,ok
 gripper_pinion,gripper_pad_l,0.0,0.8,ok
 gripper_pinion,gripper_pad_r,0.0,0.8,ok
-gripper_jaw_l,gripper_jaw_r,0.0,8.602,ok
+gripper_jaw_l,gripper_jaw_r,0.0,8.452,ok
 gripper_jaw_l,gripper_pad_l,0.0,0.2,ok
-gripper_jaw_l,gripper_pad_r,0.0,8.637,ok
-gripper_jaw_r,gripper_pad_l,0.0,8.637,ok
+gripper_jaw_l,gripper_pad_r,0.0,8.488,ok
+gripper_jaw_r,gripper_pad_l,0.0,8.488,ok
 gripper_jaw_r,gripper_pad_r,0.0,0.2,ok

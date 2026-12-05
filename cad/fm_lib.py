@@ -105,46 +105,73 @@ def cycloid_pts(R, rp, e, n=CYC_N, samples=1500):
         pts.append((x, y))
     return pts
 
-def gt2_pts(z, samples_per_tooth=8):
-    """Printed GT2 pulley outline: OD = PD - 0.508, semicircular grooves 0.75 deep (approximate GT2 form)."""
-    ro = gt2_pd(z) / 2 - 0.254
-    rg, depth = 0.555, 0.75
-    pts = []
-    n = z * samples_per_tooth
-    for i in range(n):
-        a = 2 * math.pi * i / n
-        k = round(a / (2 * math.pi / z)); ac = k * 2 * math.pi / z
-        da = a - ac
-        cx = (ro - depth + rg)  # groove centre radius
-        # distance along circumference from groove centre
-        s = ro * da
-        if abs(s) < rg:
-            r = cx - math.sqrt(max(rg * rg - s * s, 0)) + 0.0
-            r = min(r, ro)
-        else:
-            r = ro
-        pts.append((r * math.cos(a), r * math.sin(a)))
-    return pts
+# GT2 2 mm groove (droftarts Parametric Pulley, from Gates PowerGrip GT2 data): x across the groove, y into the pulley
+# from the chord where the groove meets the OD. Groove width at the OD 1.494 mm, depth 0.764 mm below that chord.
+GT2_GROOVE = [(0.747183, 0), (0.647876, 0.037218), (0.598311, 0.130528), (0.578556, 0.238423), (0.547158, 0.343077),
+              (0.504649, 0.443762), (0.451556, 0.53975), (0.358229, 0.636924), (0.2484, 0.707276), (0.127259, 0.750044),
+              (0, 0.76447), (-0.127259, 0.750044), (-0.2484, 0.707276), (-0.358229, 0.636924), (-0.451556, 0.53975),
+              (-0.504797, 0.443762), (-0.547291, 0.343077), (-0.578605, 0.238423), (-0.598311, 0.130528),
+              (-0.648009, 0.037218), (-0.747183, 0)]
+GT2_PLD = 0.254                     # pitch line differential: OD = PD - 2 * 0.254
 
-def gear_pts(z, m=1.0, samples=8):
-    """Spur gear outline, 20 deg involute approximated by sampled flanks."""
-    rp = m * z / 2; ra = rp + m; rf = rp - 1.25 * m; rb = rp * math.cos(math.radians(20))
-    def inv(a): return math.tan(a) - a
-    t_half = math.pi / (2 * z) + inv(math.acos(rb / rp))
-    pts = []
+def gt2_groove_xy(z, k, extra_w=0.0):
+    """Groove k of a z-tooth pulley as (x, y) points, centred on angle 2 pi k / z (extra_w widens it for coupons)."""
+    ro = gt2_pd(z) / 2 - GT2_PLD
+    hw = GT2_GROOVE[0][0]; sw = (hw + extra_w / 2) / hw
+    d0 = math.sqrt(ro * ro - (hw * sw) ** 2)
+    c = 2 * math.pi * k / z; u = (math.cos(c), math.sin(c)); t = (-math.sin(c), math.cos(c))
+    return [((d0 - y) * u[0] + x * sw * t[0], (d0 - y) * u[1] + x * sw * t[1]) for x, y in reversed(GT2_GROOVE)]
+
+def gt2_face(z, z0, extra_w=0.0):
+    """Exact pulley outline: OD arcs between the teeth, one spline through the reference points per groove."""
+    ro = gt2_pd(z) / 2 - GT2_PLD; edges = []
     for k in range(z):
-        c = 2 * math.pi * k / z
-        flank = []
-        for i in range(samples + 1):
-            r = max(rb, rf) + (ra - max(rb, rf)) * i / samples
-            phi = inv(math.acos(min(rb / r, 1.0)))
-            flank.append((r, t_half - phi))
-        left = [(r * math.cos(c - a), r * math.sin(c - a)) for r, a in flank]
-        right = [(r * math.cos(c + a), r * math.sin(c + a)) for r, a in reversed(flank)]
-        root_a = c - t_half - 0.5 * (2 * math.pi / z - 2 * t_half)
-        pts.append((rf * math.cos(root_a), rf * math.sin(root_a)))
-        pts += left + right
-    return pts
+        g = gt2_groove_xy(z, k, extra_w); g2 = gt2_groove_xy(z, k + 1, extra_w)
+        edges.append(cq.Edge.makeSpline([cq.Vector(x, y, z0) for x, y in g]))
+        am = 2 * math.pi * (k + 0.5) / z
+        edges.append(cq.Edge.makeThreePointArc(cq.Vector(*g[-1], z0), cq.Vector(ro * math.cos(am), ro * math.sin(am), z0), cq.Vector(*g2[0], z0)))
+    return cq.Face.makeFromWires(cq.Wire.assembleEdges(edges))
+
+def gt2_prism(z, z0, z1, extra_w=0.0):
+    return cq.Workplane("XY").add(cq.Solid.extrudeLinear(gt2_face(z, z0, extra_w), cq.Vector(0, 0, z1 - z0)))
+
+def inv(a):
+    return math.tan(a) - a
+
+def gear_geom(z, m=1.0, alpha=20.0):
+    rp = m * z / 2
+    return dict(rp=rp, ra=rp + m, rf=rp - 1.25 * m, rb=rp * math.cos(math.radians(alpha)),
+                t_half=math.pi / (2 * z) + inv(math.radians(alpha)))   # half tooth angle on the base-circle involute origin
+
+def involute_flank(z, m=1.0, samples=24):
+    """(r, polar half-angle) along one flank from max(rb, rf) to ra; the half-angle is measured from the tooth centre."""
+    g = gear_geom(z, m); r0 = max(g["rb"], g["rf"]); out = []
+    for i in range(samples + 1):
+        r = r0 + (g["ra"] - r0) * i / samples
+        out.append((r, g["t_half"] - inv(math.acos(min(g["rb"] / r, 1.0)))))
+    return out
+
+def gear_face(z, m=1.0, z0=0.0, samples=24):
+    """Exact 20 deg involute spur outline (zero-backlash tooth; backlash comes from centre distance): per tooth a radial
+    line from the root circle to the base circle where rb > rf, the involute (spline through 25 exact points), a tip arc,
+    the other involute and line, then a root arc to the next tooth."""
+    g = gear_geom(z, m); fl = involute_flank(z, m, samples); edges = []
+    P = lambda r, a: cq.Vector(r * math.cos(a), r * math.sin(a), z0)
+    pitch = 2 * math.pi / z
+    for k in range(z):
+        c = k * pitch
+        L = [P(r, c - a) for r, a in fl]; Rr = [P(r, c + a) for r, a in reversed(fl)]
+        a_root = fl[0][1]
+        if fl[0][0] > g["rf"] + 1e-6:
+            edges.append(cq.Edge.makeLine(P(g["rf"], c - a_root), L[0]))
+        edges.append(cq.Edge.makeSpline(L))
+        edges.append(cq.Edge.makeThreePointArc(L[-1], P(g["ra"], c), Rr[0]))
+        edges.append(cq.Edge.makeSpline(Rr))
+        if fl[0][0] > g["rf"] + 1e-6:
+            edges.append(cq.Edge.makeLine(Rr[-1], P(g["rf"], c + a_root)))
+        cn = c + pitch
+        edges.append(cq.Edge.makeThreePointArc(P(g["rf"], c + a_root), P(g["rf"], c + pitch / 2), P(g["rf"], cn - a_root)))
+    return cq.Face.makeFromWires(cq.Wire.assembleEdges(edges))
 
 # ---------------------------------------------------------------- purchased stand-ins
 def nema17(model="17HS16-2004S"):
@@ -180,7 +207,7 @@ def magnet():
 def gt2_20t_owned():
     """Owned GT2 20T pulley (5 mm bore). Dimensions ASSUMED typical: hub 16 dia x 7, flanges 16 dia x 1, teeth 7 long.
     Local: hub end at z=0 .. flange top z=16; teeth z [8, 15]. Bore modelled 5.4 (0.2 mm modelling gap)."""
-    p = cylz(8, 0, 7).union(cylz(8, 7, 8)).union(spline_prism(gt2_pts(20), 8, 15, nseg=20)).union(cylz(8, 15, 16))
+    p = cylz(8, 0, 7).union(cylz(8, 7, 8)).union(gt2_prism(20, 8, 15)).union(cylz(8, 15, 16))
     return p.cut(cylz(2.7, -1, 17))
 
 def spring_body():
@@ -234,10 +261,10 @@ def cyc_ring(size):
 
 def cyc_disc(size):
     c = CYC[size]
-    d = spline_prism(cycloid_pts(c["R"], c["rp"] + 0.2, c["e"], samples=1000), 0, CYC_T, nseg=4 * (CYC_N - 1))   # +0.2 mm equidistant clearance to the lobes
+    d = spline_prism(cycloid_pts(c["R"], c["rp"] + CYC_CLR, c["e"], samples=2500), 0, CYC_T, nseg=4 * (CYC_N - 1))   # CYC_CLR equidistant clearance to the lobes (CP4: 25 exact points per quarter lobe)
     d = d.cut(cylz(SEAT_6802_GRIP / 2, -1, CYC_T + 1))                 # grip seat (outer ring turns vs load); print solid
     for (x, y) in bolt_circle(c["pin_r"], 4, 45):
-        d = d.cut(cylz((PIN[0] + 2 * c["e"] + 0.4) / 2, -1, CYC_T + 1, x, y))
+        d = d.cut(cylz((PIN[0] + 2 * c["e"] + 2 * CYC_PIN_CLR) / 2, -1, CYC_T + 1, x, y))
     return d
 
 def cyc_flange(size):
@@ -254,6 +281,26 @@ def cyc_flange(size):
 HEX_IN = [(5.77 * math.cos(math.radians(60 * k)), 5.77 * math.sin(math.radians(60 * k))) for k in range(6)]     # 10 mm A/F
 HEX_OUT = [(6.0 * math.cos(math.radians(60 * k)), 6.0 * math.sin(math.radians(60 * k))) for k in range(6)]      # socket: 0.2 mm per flat (10.4 A/F)
 
+def keyed_hex(af, key_r):
+    """Hex (vertices at 0, 60 .. deg) with the +x vertex cut off at radius key_r: fits one way only, so eccentric 2
+    can only go on 180 deg from eccentric 1. Used for the journal's front hex and the front piece's socket."""
+    rc = af / math.sqrt(3); pts = []
+    for k in range(6):
+        a = math.radians(60 * k)
+        if k == 0:
+            # cut the vertex: points where the chord x = key_r meets the two adjacent edges
+            for a2 in (math.radians(-60), math.radians(60)):
+                v0 = (rc, 0.0); v1 = (rc * math.cos(a2), rc * math.sin(a2)); f = (rc - key_r) / (rc - v1[0])
+                pts.append((rc + (v1[0] - rc) * f, v1[1] * f))
+            pts[-2], pts[-1] = pts[-2], pts[-1]
+        else:
+            pts.append((rc * math.cos(a), rc * math.sin(a)))
+    # order: (-y chord point), (+y chord point), 60, 120 .. 300 deg
+    return pts
+
+HEX_IN_F = keyed_hex(8.6, 4.10)     # journal front hex: 8.6 A/F, +x vertex cut at r 4.10 (corners r 4.97)
+HEX_OUT_F = keyed_hex(9.0, 4.30)    # front-piece socket: 0.2 mm per flat; corners r 5.20 -> 7.5 - 0.9 - 5.20 = 1.40 mm wall to the -e eccentric
+
 def cyc_input_journal(size):
     """Input journal: rear hex (drives from the pulley), journal through the input 6802, eccentric 1, front hex.
     Goes in from the inside of the housing; the pulley goes on from outside."""
@@ -263,13 +310,13 @@ def cyc_input_journal(size):
     p = p.union(cylz(JOURNAL_15_GRIP / 2, -0.4, 6.4))                  # grip journal under the input 6802 (CP3: bearing z 0..5, ring lip removed)
     p = p.union(cylz(7.5, 6.4, d1[0]))
     p = p.union(cylz(7.5, d1[0], d1[1], c["e"], 0))                    # eccentric 1 (+e)
-    p = p.union(poly_prism(HEX_IN, d1[1], d1[1] + 4.0))                # front hex into the front piece
+    p = p.union(poly_prism(HEX_IN_F, d1[1], d1[1] + 4.0))              # keyed front hex into the front piece (CP4)
     return p.cut(cylz(PIN_PRESS / 2, PULLEY_Z[0] - 2, d1[1] + 5))      # 6 mm steel axle core
 
 def pulley_input(teeth):
     """Printed GT2 input pulley with flanges and a hex socket (local z = reducer z)."""
     rf = gt2_pd(teeth) / 2 + 1.0
-    p = spline_prism(gt2_pts(teeth), PULLEY_Z[0], PULLEY_Z[1], nseg=teeth)
+    p = gt2_prism(teeth, PULLEY_Z[0], PULLEY_Z[1])
     ro = gt2_pd(teeth) / 2 - 0.254
     p = p.union(cylz(rf, PULLEY_Z[0] - 1.0, PULLEY_Z[0] + 0.3))       # flat bottom flange (on the bed); CP3: 1.3 thick (was 1.0), belt band 6.7 mm
     p = p.union(W(cq.Solid.makeCone(ro - 0.6, rf, (rf - ro) + 0.6, V(0, 0, PULLEY_Z[1] - 0.6), V(0, 0, 1))))   # 45 deg cone top flange (DFP A11)
@@ -287,7 +334,7 @@ def cyc_input_front(size):
     """Second eccentric (two-disc) and the front journal that carries the flange 6802."""
     c = CYC[size]; ndisc = c["ndisc"]; L = cyc_len(ndisc); d1 = L["discs"][0]; fz = L["flange"]
     z0 = d1[1] + 0.2
-    hexs = HEX_OUT
+    hexs = HEX_OUT_F
     if ndisc == 2:
         d2 = L["discs"][1]
         p = cylz(7.5, z0, d2[1], -c["e"], 0)                                 # eccentric 2 (-e)
@@ -300,7 +347,7 @@ def cyc_input_front(size):
 
 # ---------------------------------------------------------------- gears for J6 and the gripper
 def spur(z, t, bore, m=1.0):
-    g = spline_prism(gear_pts(z, m, samples=4), 0, t, nseg=z)
+    g = cq.Workplane("XY").add(cq.Solid.extrudeLinear(gear_face(z, m, 0.0), cq.Vector(0, 0, t)))
     return g.cut(cylz(bore / 2, -1, t + 1))
 
 # ---------------------------------------------------------------- bed-face chamfers (DFP T6/T7, E31-E33)
@@ -339,31 +386,38 @@ def bed_chamfer(shape, orient, outer=0.6, bore=0.4, name=""):
     def try_ch(solid, edges, d):
         try:
             out = solid.chamfer(d, None, edges)
-            if out.isValid() and abs(out.Volume() - solid.Volume()) < 0.2 * solid.Volume(): return out
+            # a 45 deg chamfer moves about d^2/2 per mm of edge; CP4: anything far beyond that is a bad OCC result
+            lim = d * d * sum(e.Length() for e in edges) + 5.0
+            if out.isValid() and abs(out.Volume() - solid.Volume()) < min(0.2 * solid.Volume(), lim): return out
         except Exception:
             pass
         return None
-    cur = s
+    # CP4: the edges are picked in the print frame but chamfered on the part in its own frame. Rotating a chamfered solid back
+    # could give an invalid solid (turret_base: valid before the rotation, invalid and 2 % smaller after it).
+    ax, _, ang = ORIENT_R[orient]
+    axis = V(*[(1, 0, 0), (0, 1, 0)][ax - 1]) if ang else None
+    def back(p):
+        return p if not ang else cq.Vertex.makeVertex(p.x, p.y, p.z).rotate(V(0, 0, 0), axis, -ang).Center()
+    cur = shape
     for group, d, key in ((outer_e, outer, "outer"), (bore_e, bore, "bore")):
         if not group: continue
         # edges must be re-found on the current solid (a chamfer makes a new shape): match by midpoint
-        mids = [e.positionAt(0.5) for e in group]
-        def find(sol):
-            res = []
-            for e in sol.Edges():
-                p = e.positionAt(0.5)
-                if abs(p.z - zmin) < 1e-3 and any((p - m).Length < 1e-3 for m in mids): res.append(e)
-            return res
-        out = try_ch(cur, find(cur), d)
+        mids = [back(e.positionAt(0.5)) for e in group]
+        def find(sol, ms):
+            return [e for e in sol.Edges() if any((e.positionAt(0.5) - m).Length < 1e-3 for m in ms)]
+        out = try_ch(cur, find(cur, mids), d)
         if out is not None:
             cur = out; done[key] += len(group); continue
         for m in mids:                                   # one edge at a time, 0.6 then 0.4
-            es = [e for e in cur.Edges() if abs(e.positionAt(0.5).z - zmin) < 1e-3 and (e.positionAt(0.5) - m).Length < 1e-3]
+            es = find(cur, [m])
             ok = False
             for dd in (d, 0.4) if d > 0.4 else (d,):
                 out = try_ch(cur, es, dd) if es else None
                 if out is not None:
                     cur = out; ok = True; break
             done[key if ok else "skipped"] += 1
+    if not cur.isValid():
+        CHAMFER_LOG[name] = dict(done, fallback="no chamfer (invalid result)")
+        return shape
     CHAMFER_LOG[name] = done
-    return _orient(cur, orient, inverse=True)
+    return cur

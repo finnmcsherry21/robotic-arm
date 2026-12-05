@@ -53,6 +53,9 @@ PLAN = {
     "gripper_pad":          ("PETG", "SOLID",  "x+90",  "none", "print 2; ribbed face up"),
     "gripper_pinion": ("PLA",  "GEAR",   "flip",  "none", "gear face down"),
     "fm_cap_30":            ("PLA",  "STD",    "as-is", "none", "print 2; FM up (optional colour change at the letters)"),
+    "shell_upper_arm":      ("PLA",  "STD",    "y-90", "none", "orange; print 2, outer face up so the FM and chamfer stay clean; VHB tape"),
+    "shell_forearm":        ("PLA",  "STD",    "y-90", "none", "orange; print 2, outer face up; VHB tape"),
+    "drum_band":            ("PLA",  "STD",    "as-is", "none", "orange accent band; slides over the drum top, VHB tape"),
     "fm_cap_20":            ("PLA",  "STD",    "as-is", "none", "FM up"),
     "calibration_coupon": ("PLA/PETG", "STRONG", "as-is", "none", "print one in PLA AND one in PETG before anything else; snap off the peg and the gauge"),
     "test_caddy_2lb":       ("PETG", "STD",    "as-is", "build plate only", "support under the lid bar and handle"),
@@ -66,8 +69,10 @@ PLAN = {
     "turret_boss_ring":     ("PLA",  "STRONG", "flip",  "none", "top face down; magnet pocket opens up"),
     "j3_encoder_bracket":   ("PLA",  "STD",    "x+90",  "none", "board plate down"),
     "calibration_coupon_6807": ("PLA/PETG", "STRONG", "as-is", "none", "print with the main coupon, PLA and PETG"),
+    "calibration_coupon_gearbox": ("PLA", "STRONG", "as-is", "none", "print with the main coupon; check disc seat, pin holes, cam pegs, keyed hex and the 0.2 mm lobe gap (GEARBOX_VERIFICATION.md section 6)"),
+    "calibration_coupon_lobe_disc": ("PLA", "STRONG", "as-is", "none", "print with the gearbox coupon (100 % infill like the disc); fit into the ring sector"),
 }
-QTY_EXTRA = {"plank_foot": 4, "calibration_coupon": 2, "calibration_coupon_6807": 2, "test_caddy_2lb": 1, "control_box_base": 1, "control_box_lid": 1}
+QTY_EXTRA = {"plank_foot": 4, "calibration_coupon": 2, "calibration_coupon_6807": 2, "calibration_coupon_gearbox": 1, "calibration_coupon_lobe_disc": 1, "test_caddy_2lb": 1, "control_box_base": 1, "control_box_lid": 1}
 
 # parts that get the 0.6 / 0.4 mm bed-face chamfers in CAD (links, cheeks, flanges, rings, base, control box)
 CHAMFER_PARTS = ["cycL_ring", "cycS_ring", "cycL_flange", "cycS_flange", "J2_cheek_drive", "J3_cheek_drive", "J4_cheek_drive",
