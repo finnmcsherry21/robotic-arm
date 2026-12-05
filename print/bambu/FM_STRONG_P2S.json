@@ -1,0 +1,15 @@
+{
+  "type": "process",
+  "name": "FM STRONG @P2S",
+  "inherits": "0.20mm Standard @BBL P2S",
+  "from": "User",
+  "instantiation": "true",
+  "seam_position": "aligned",
+  "xy_hole_compensation": "0",
+  "elefant_foot_compensation": "0",
+  "wall_loops": "4",
+  "sparse_infill_density": "40%",
+  "sparse_infill_pattern": "gyroid",
+  "top_shell_layers": "5",
+  "bottom_shell_layers": "5"
+}

@@ -1,0 +1,298 @@
+[
+ {
+  "mat": "PETG",
+  "prof": "SOLID",
+  "shelves": [
+   {
+    "d": 20.0,
+    "x": 100.0
+   }
+  ],
+  "y": 25.0,
+  "parts": [
+   "gripper_pad",
+   "gripper_pad",
+   "spring_idler",
+   "spring_idler"
+  ]
+ },
+ {
+  "mat": "PETG",
+  "prof": "STD",
+  "shelves": [
+   {
+    "d": 110.0,
+    "x": 165.0
+   },
+   {
+    "d": 90.0,
+    "x": 95.0
+   }
+  ],
+  "y": 210.0,
+  "parts": [
+   "control_box_lid",
+   "test_caddy_2lb"
+  ]
+ },
+ {
+  "mat": "PETG",
+  "prof": "STRONG",
+  "shelves": [
+   {
+    "d": 200.0,
+    "x": 237.2
+   },
+   {
+    "d": 24.0,
+    "x": 87.0
+   }
+  ],
+  "y": 234.0,
+  "parts": [
+   "base_drum",
+   "plank_foot",
+   "plank_foot",
+   "plank_foot",
+   "plank_foot"
+  ]
+ },
+ {
+  "mat": "PETG",
+  "prof": "STRONG",
+  "shelves": [
+   {
+    "d": 200.0,
+    "x": 205.0
+   }
+  ],
+  "y": 205.0,
+  "parts": [
+   "base_floor"
+  ]
+ },
+ {
+  "mat": "PETG",
+  "prof": "STRONG",
+  "shelves": [
+   {
+    "d": 110.0,
+    "x": 221.2
+   },
+   {
+    "d": 50.3,
+    "x": 56.2
+   }
+  ],
+  "y": 170.3,
+  "parts": [
+   "control_box_base",
+   "J4_motor_bracket",
+   "J5_motor_bracket"
+  ]
+ },
+ {
+  "mat": "PLA",
+  "prof": "GEAR",
+  "shelves": [
+   {
+    "d": 56.1,
+    "x": 106.4
+   }
+  ],
+  "y": 61.1,
+  "parts": [
+   "j6_gear_servo",
+   "gripper_pinion"
+  ]
+ },
+ {
+  "mat": "PLA",
+  "prof": "PULLEY",
+  "shelves": [
+   {
+    "d": 78.4,
+    "x": 238.60000000000002
+   }
+  ],
+  "y": 83.4,
+  "parts": [
+   "j1_pulley_120T",
+   "pulley_100T_J2",
+   "pulley_60T_J3",
+   "pulley_40T_J4"
+  ]
+ },
+ {
+  "mat": "PLA",
+  "prof": "SOLID",
+  "shelves": [
+   {
+    "d": 52.2,
+    "x": 250.1
+   },
+   {
+    "d": 48.9,
+    "x": 247.0
+   },
+   {
+    "d": 22.0,
+    "x": 249.90000000000003
+   }
+  ],
+  "y": 138.1,
+  "parts": [
+   "cycL_disc",
+   "cycL_disc",
+   "cycL_disc",
+   "cycL_disc",
+   "cycS_disc",
+   "cycS_disc",
+   "gripper_jaw",
+   "gripper_jaw",
+   "j2_spring_crank",
+   "spring_yoke",
+   "cycL_input_journal",
+   "cycL_input_journal",
+   "cycS_input_journal",
+   "cycS_input_journal",
+   "cycL_input_front",
+   "cycL_input_front",
+   "cycS_input_front",
+   "cycS_input_front"
+  ]
+ },
+ {
+  "mat": "PLA",
+  "prof": "STD",
+  "shelves": [
+   {
+    "d": 60.0,
+    "x": 241.8
+   },
+   {
+    "d": 30.0,
+    "x": 95.5
+   }
+  ],
+  "y": 100.0,
+  "parts": [
+   "fm_cap_30",
+   "fm_cap_30",
+   "turret_clamp_ring",
+   "fm_cap_20",
+   "j3_encoder_bracket",
+   "spring_idler_bracket_low",
+   "spring_idler_bracket"
+  ]
+ },
+ {
+  "mat": "PLA",
+  "prof": "STRONG",
+  "shelves": [
+   {
+    "d": 123.5,
+    "x": 254.0
+   },
+   {
+    "d": 95.2,
+    "x": 243.7
+   },
+   {
+    "d": 12.0,
+    "x": 37.0
+   }
+  ],
+  "y": 245.7,
+  "parts": [
+   "turret_base",
+   "wrist_frame",
+   "J3_cheek_drive",
+   "spring_anchor"
+  ]
+ },
+ {
+  "mat": "PLA",
+  "prof": "STRONG",
+  "shelves": [
+   {
+    "d": 87.6,
+    "x": 250.2
+   },
+   {
+    "d": 84.0,
+    "x": 203.6
+   },
+   {
+    "d": 60.0,
+    "x": 203.8
+   }
+  ],
+  "y": 246.6,
+  "parts": [
+   "J2_cheek_drive",
+   "cycL_ring",
+   "cycL_ring",
+   "J4_cheek_drive",
+   "turret_cheek_idle_J2",
+   "j6_carrier"
+  ]
+ },
+ {
+  "mat": "PLA",
+  "prof": "STRONG",
+  "shelves": [
+   {
+    "d": 70.0,
+    "x": 248.9
+   },
+   {
+    "d": 70.0,
+    "x": 221.0
+   },
+   {
+    "d": 68.0,
+    "x": 244.0
+   }
+  ],
+  "y": 223.0,
+  "parts": [
+   "J5_cheek_drive",
+   "cycL_flange",
+   "cycL_flange",
+   "turret_post",
+   "upper_arm",
+   "cycS_ring",
+   "cycS_ring"
+  ]
+ },
+ {
+  "mat": "PLA",
+  "prof": "STRONG",
+  "shelves": [
+   {
+    "d": 68.0,
+    "x": 230.2
+   },
+   {
+    "d": 65.0,
+    "x": 212.8
+   },
+   {
+    "d": 48.0,
+    "x": 157.5
+   }
+  ],
+  "y": 196.0,
+  "parts": [
+   "forearm",
+   "wrist_yaw_body",
+   "J2_motor_bracket",
+   "J3_motor_bracket",
+   "turret_boss_ring",
+   "cycS_flange",
+   "cycS_flange",
+   "turret_bearing_spacer"
+  ]
+ }
+]

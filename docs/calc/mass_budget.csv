@@ -1,0 +1,19 @@
+item,group,mass_g,x_from_J2_mm,basis
+Upper-arm printed structure,upper,135.40800000000002,87.5,"ESTIMATE shell 56x44, 2.4 mm wall, +30 %"
+J3 motor 17HS16-2004S on upper arm near J2,upper,300.0,115.29999999999998,VERIFIED mass; CP3: 59.7 mm before J3 so Finn's owned 200 mm loop fits
+J3 GT2 3:1 stage (20T + 60T printed + owned 200 mm loop),upper,25.0,145.0,ESTIMATE
+J2 spring cable bracket on upper arm,upper,10.0,60.0,ESTIMATE
+J3 two-disc 25:1 cycloid at elbow,elbow,174.26159010062375,175.0,ESTIMATE printed 95 g + 4x6802 + 5 pins + screws + AS5600
+Forearm printed structure,fore,76.52486400000001,232.49999999999997,"ESTIMATE shell 46x40, 2.4 mm wall, +30 %"
+"J4 motor 17HS13-1334S, 48.5 mm behind wrist (owned 158 mm loop)",fore,220.0,241.5,VERIFIED mass
+"J4 GT2 2:1, owned 158 mm loop (C = 48.5 mm) + pulleys",fore,20.0,264.99999999999994,ESTIMATE
+J4 one-disc 25:1 cycloid at wrist,wrist,133.6451721399021,279.99999999999994,ESTIMATE printed 60 g + 6802 + 2x608 + 5 pins
+J5 motor 17HS13-1334S on J4 output,wrist,220.0,386.0,VERIFIED mass; 35.9 mm beyond J5 (owned 122 mm loop)
+J5 one-disc 25:1 cycloid + GT2 1.5:1 (owned 122 mm loop),wrist,145.64517213990212,350.0,ESTIMATE
+Wrist frame (link 4) + FM end caps,wrist,110.0,319.99999999999994,ESTIMATE
+"J6 MG996R (beside, at J5 height) + 44T gears + 6802 carrier bearing",tool,90.0,350.0,VERIFIED servo + ESTIMATE
+Gripper: MG996R + carrier + jaws + racks + pads,tool,175.0,410.0,VERIFIED servo + ESTIMATE
+LM2596 6 V servo buck (in forearm),fore,15.0,224.99999999999997,ESTIMATE
+Wiring in arm,fore,70.0,275.0,ESTIMATE
+Inserts/fasteners not counted above,fore,45.0,224.99999999999997,ESTIMATE
+PAYLOAD 2 lb (COM at grasp point),payload,907.18474,453.99999999999994,Finn's target

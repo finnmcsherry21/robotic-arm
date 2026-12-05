@@ -1,0 +1,15 @@
+{
+  "type": "process",
+  "name": "FM SOLID @A1",
+  "inherits": "0.20mm Standard @BBL A1",
+  "from": "User",
+  "instantiation": "true",
+  "seam_position": "aligned",
+  "xy_hole_compensation": "0",
+  "elefant_foot_compensation": "0",
+  "wall_loops": "4",
+  "sparse_infill_density": "100%",
+  "sparse_infill_pattern": "zig-zag",
+  "top_shell_layers": "5",
+  "bottom_shell_layers": "5"
+}
