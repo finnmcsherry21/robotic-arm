@@ -1,0 +1,11 @@
+part_file,axis,plane1,plane2
+FM_base_drum,FM_AXIS_Z,Top Plane,Right Plane
+FM_cycL_ring,FM_AXIS_Z,Top Plane,Right Plane
+FM_cycS_ring,FM_AXIS_Z,Top Plane,Right Plane
+FM_forearm,FM_AXIS_Y,Front Plane,Right Plane
+FM_j6_carrier,FM_AXIS_Z,Top Plane,Right Plane
+FM_turret_base,FM_AXIS_Z,Top Plane,Right Plane
+FM_upper_arm,FM_AXIS_Y,Front Plane,Right Plane
+FM_wrist_frame,FM_AXIS_Y,Front Plane,Right Plane
+FM_wrist_yaw_body,FM_AXIS_X,Front Plane,Top Plane
+FM_wrist_yaw_body,FM_AXIS_Z,Top Plane,Right Plane

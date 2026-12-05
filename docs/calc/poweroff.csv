@@ -1,0 +1,5 @@
+joint,detent_resist_Nm,gravity_loaded_Nm,holds_loaded,gravity_empty_Nm,holds_empty,note
+J2,3.4090909090909087,6.206667943984244,False,2.166302980056644,True,detent ASSUMED (not on datasheet); cycloid backdrive friction not counted -> conservative
+J3,2.0454545454545454,4.342890633027284,False,1.8599350714946832,True,detent ASSUMED (not on datasheet); cycloid backdrive friction not counted -> conservative
+J4,0.9090909090909091,2.0977410454231467,False,0.6382259483215464,True,detent ASSUMED (not on datasheet); cycloid backdrive friction not counted -> conservative
+J5,0.6818181818181818,1.0285511591375998,False,0.10300499999999957,True,detent ASSUMED (not on datasheet); cycloid backdrive friction not counted -> conservative

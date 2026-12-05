@@ -1,0 +1,15 @@
+{
+  "type": "process",
+  "name": "FM PULLEY @A1",
+  "inherits": "0.20mm Standard @BBL A1",
+  "from": "User",
+  "instantiation": "true",
+  "seam_position": "back",
+  "xy_hole_compensation": "0",
+  "elefant_foot_compensation": "0",
+  "wall_loops": "3",
+  "sparse_infill_density": "40%",
+  "sparse_infill_pattern": "gyroid",
+  "top_shell_layers": "5",
+  "bottom_shell_layers": "5"
+}

@@ -72,8 +72,10 @@ def test_names() -> None:
         "dowel_4mm",
         "steel rod",
         "pins",
+        "Magnet_J1",
+        "magnet_5x2_diametric",
     ]
-    no = ["link_a", "pinion", "gear", "arm", "housing", "printed_shell", "spin_plate"]
+    no = ["link_a", "pinion", "gear", "arm", "housing", "printed_shell", "spin_plate", "magnetic_mount"]
     for name in yes:
         if not check_steps.name_is_press_fit(name):
             print(f"FAIL name should be a press fit: {name}")
@@ -83,6 +85,23 @@ def test_names() -> None:
             print(f"FAIL name should not be a press fit: {name}")
             raise SystemExit(1)
     print("ok   press-fit names")
+
+
+def test_wall_exempt_names() -> None:
+    """Thin-wall check is skipped only for bought springs, owned metal pulleys, GT2 pulleys and calibration coupons."""
+    yes = ["Spring_ext_J2_0", "FM_Spring_ext_1.2x10x115", "Pulley_GT2_20T_owned_J1", "j1_pulley_120T",
+           "J2_pulley", "FM_pulley_60T_J3", "FM_calibration_coupon", "calibration_coupon_6807"]
+    no = ["spring_idler_bracket", "spring_anchor", "j2_spring_crank", "spring_yoke", "spring_idler",
+          "upper_arm", "turret_base", "gripper_pinion", "owner_plate", "base_drum"]
+    for name in yes:
+        if not check_steps.WALL_EXEMPT_RE.search(name):
+            print(f"FAIL name should skip the thin-wall check: {name}")
+            raise SystemExit(1)
+    for name in no:
+        if check_steps.WALL_EXEMPT_RE.search(name):
+            print(f"FAIL name should still get the thin-wall check: {name}")
+            raise SystemExit(1)
+    print("ok   thin-wall exempt names")
 
 
 def test_wall_rules() -> None:
@@ -208,6 +227,7 @@ def main() -> int:
         return 1
 
     test_names()
+    test_wall_exempt_names()
     test_wall_rules()
     expect(
         "overlap",
