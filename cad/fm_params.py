@@ -103,8 +103,9 @@ BELT_C = {j: gt2_center(*v) for j, v in BELTS.items()}
 
 # ---------------- purchased parts (VERIFIED unless marked) ----------------
 NEMA_W = 42.3
-NEMA_L = {"17HS16-2004S": 40.0, "17HS13-1334S": 34.0}
-NEMA_SHAFT = {"17HS16-2004S": 23.0, "17HS13-1334S": 24.0}   # 17HS13 shaft length ASSUMED (datasheet PDF refused download)
+IC_N = 21             # CP6 inline gearbox ring lobes (20:1); fm_inline_cycloid.IC["N"] must match (fm_inline_check asserts)
+NEMA_L = {"17HS16-2004S": 40.0, "17HS13-1334S": 34.0, "17HS08-1004S": 21.5}
+NEMA_SHAFT = {"17HS16-2004S": 23.0, "17HS13-1334S": 24.0, "17HS08-1004S": 20.0}   # 17HS13 shaft length ASSUMED (datasheet PDF refused download)
 NEMA_HOLE = 31.0
 NEMA_BOSS = (22.0, 2.0)
 B6802 = (24.0, 15.0, 5.0); B6807 = (47.0, 35.0, 7.0); B608 = (22.0, 8.0, 7.0)
@@ -127,7 +128,7 @@ V153 = (27.8, 10.3, 15.9, 22.2)  # Omron V size: L, W, H, hole pitch (VERIFIED, 
 
 # ---------------- J2 counterbalance (zero-free-length via cable) ----------------
 SPRING_K_EACH = 0.37     # N/mm DERIVED from wire/coil size, not on the listing: measure before fitting
-SPRING_N = 4
+SPRING_N = 6             # CP6: 4 -> 6 (third row) for the 20:1 J2; 2 spares left in the 8-pack
 SPRING_B = 39.0          # idler below J2 axis (mm)
 SPRING_A = 53.0          # cable pin on the arm tail crank (mm); slot 45-60 for tuning
 SPRING_Y = 43.0          # cable plane (+y side, outboard of the idle cheek). CP5: 39 -> 43 so the spring crank can be 8 mm thick (FEA: the 4 mm crank crept/failed)

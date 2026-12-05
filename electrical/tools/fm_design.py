@@ -149,8 +149,8 @@ for j, (a, b) in zip((1, 2, 3), ((1, 2), (3, 4), (5, 6))):
 # ---- on the arm -------------------------------------------------------------------------
 for n, j in zip(range(11, 15), (2, 3, 4, 5)):
     add(f"U{n}", "AS5600", f"AS5600 J{j}", "ARM", {"VCC": "+3V3", "GND": GND, "DIR": GND, "SDA": f"ENC{j}_SDA", "SCL": f"ENC{j}_SCL", "OUT": None, "GPO": None})
-add("M4", "STEPPER", "17HS13-1334S J4", "ARM", {"1": "J4_2B", "2": "J4_2A", "3": "J4_1A", "4": "J4_1B"})
-add("M5", "STEPPER", "17HS13-1334S J5", "ARM", {"1": "J5_2B", "2": "J5_2A", "3": "J5_1A", "4": "J5_1B"})
+add("M4", "STEPPER", "17HS08-1004S J4", "ARM", {"1": "J4_2B", "2": "J4_2A", "3": "J4_1A", "4": "J4_1B"})
+add("M5", "STEPPER", "17HS08-1004S J5", "ARM", {"1": "J5_2B", "2": "J5_2A", "3": "J5_1A", "4": "J5_1B"})
 # J4/J5 motor leads are extended with staggered solder splices (CP2) - splices are harness items, not parts
 add("U15", "BUCK", "LM2596 set 6.0 V", "ARM", {"IN+": "VMOT_SW", "IN-": GND, "OUT+": "+6V_SERVO", "OUT-": GND})
 add("C3", "C_POL", "1000uF 25V", "ARM", {"+": "+6V_SERVO", "-": GND})

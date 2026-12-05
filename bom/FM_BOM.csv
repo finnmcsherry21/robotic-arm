@@ -1,10 +1,11 @@
 status,item,spec,qty_required,qty_owned,qty_to_buy,unit_usd,cost_usd,supplier,url,note
-BUY,"Stepper motor (J4, J5)","StepperOnline 17HS13-1334S, 22 N·cm, 1.33 A",2,0,2,8.72,17.44,StepperOnline,https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-22ncm-31oz-in-1-33a-2-8v-42x42x34mm-4-wires-17hs13-1334s,short motors for the wrist; Finn's 3x 17HS16 run J1-J3
-BUY,"Bearing 6802-2RS 15x24x5, 10-pack",6802-2RS,17,8,10,0.944,9.44,Harfington,https://www.harfington.com/products/p-1456271,pack of 10 ($9.44)
+BUY,"Stepper motor (J4, J5)","StepperOnline 17HS08-1004S pancake, 16 N·cm, 1.0 A, 140 g",2,0,2,7.99,15.98,StepperOnline,https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-13ncm-18-4oz-in-1a-3-5v-42x42x20mm-4-wires-17hs08-1004s,CP6: light 21.5 mm motors for the wrist (was 17HS13); Finn's 3x 17HS16 run J1-J3
+BUY,"Bearing 6700ZZ 10x15x4, 10-pack",6700ZZ,16,0,20,0.832,16.64,Harfington,https://www.harfington.com/products/p-1837223,"CP6 gearbox cam bearings: 4 per gearbox, 2 packs ($16.64)"
+BUY,"Dowel pins 3 x 25 mm stainless, 50 pcs",3 mm x 25 mm,32,0,50,0.1632,8.16,shop.com,https://shop.com/products/8964227694841/50pcs-dowel-pins-m3-3mm-x-25mm-stainless-steel-shelf-support-peg-pin,CP6 gearbox output pins: 8 per gearbox ($8.16)
 BUY,"E-stop 22 mm latching, 1NO+1NC",22 mm mushroom,1,0,1,7.35,7.35,Harfington,https://www.harfington.com/products/p-1105166,
 BUY,GX16-8 aviation connector pair,"GX16-8, solder cups",1,0,1,6.8,6.8,Harfington,https://www.harfington.com/products/p-1375237,no crimper needed
-BUY,"Extension springs 1.2 x 10 x 115 mm, 8-pack",Harfington p-2034922,4,0,8,1.335,10.68,Harfington,https://www.harfington.com/products/p-2034922,"4 used, 4 spare (a 5th can raise J2 preload)"
-BUY,"M3x8 socket head screws, 100 pcs",Uxcell 12.9 alloy steel,51,20,100,0.0682,6.82,Harfington,https://www.harfington.com/products/p-1031341,you own 20; the design needs 51 ($6.82 pack)
+BUY,"Extension springs 1.2 x 10 x 115 mm, 8-pack",Harfington p-2034922,6,0,8,1.335,10.68,Harfington,https://www.harfington.com/products/p-2034922,"CP6: 6 used (J2 counterbalance), 2 spare"
+BUY,"M3x8 socket head screws, 100 pcs",Uxcell 12.9 alloy steel,45,20,100,0.0682,6.82,Harfington,https://www.harfington.com/products/p-1031341,you own 20; the design needs 45 ($6.82 pack)
 BUY,"AS5600 encoder, 2-pack",AS5600 + magnet,5,4,2,2.53,5.06,eBay,https://www.ebay.com/itm/114471842333,"5 joints, you own 4"
 BUY,TCA9548A I2C multiplexer,TCA9548A breakout,1,0,1,1.65,1.65,eBay,https://www.ebay.com/itm/254313983276,all AS5600s share one address
 BUY,"TTL-RS485 module, auto direction",MAX485-type auto-flow,2,0,2,1.9,3.8,esp32s.com,https://esp32s.com/product/ttl-turn-to-rs485-module-485-to-serial-uart-level-mutual-conversion-hardware-automatic-flow-control-3-3v-5v-power-supply-module/,
@@ -14,58 +15,48 @@ BUY,Pine board 1x12 x 3 ft,cut to 450 mm,1,0,1,6.39,6.39,Menards,https://www.men
 BUY,"DC panel jack 5.5 x 2.5 mm, 5-pack","E-outstanding DC-099, 30 V 10 A, 11 mm hole",1,0,5,1.598,7.99,Amazon,https://www.amazon.com/outstanding-5-Pack-Threaded-Connector-Adapter/dp/B07C4F7BP5,matches the Mean Well 5.5x2.5 plug; your pigtail is 2.1 mm with 5 in of wire
 OWNED,Stepper 17HS16-2004S (J1-J3),,3,3,0,0,0,owned,,
 OWNED,Bearing 6807 35x47x7,,2,2,0,0,0,owned,,turret
+OWNED,Bearing 6802 15x24x5,,3,8,0,0,0,owned,,J2/J3 idle sides + J6 (CP6: the gearboxes no longer use them)
 OWNED,Bearing 608 8x22x7,,2,5,0,0,0,owned,,J4/J5 idle
-OWNED,Steel pin 6x30,,20,25,0,0,0,owned,,4 per reducer + axle
-OWNED,GT2 20T pulley 5 mm bore,,5,8,0,0,0,owned,,
+OWNED,GT2 20T pulley 5 mm bore,,1,8,0,0,0,owned,,J1 only
 OWNED,MG996R servo,,2,8,0,0,0,owned,,J6 + gripper
-OWNED,GT2 closed belts 280/300/200/158/122 mm,,5,8,0,0,0,owned,,"J1 280, J2 300, J3 200, J4 158, J5 122"
+OWNED,GT2 closed belt 280 mm,,1,8,0,0,0,owned,,J1 only (CP6: J2-J5 have no belts)
 OWNED,V-153-1C25 limit switch,,2,10,0,0,0,owned,,J1 pair modelled; J2/J3 per wiring docs
 OWNED,AS5600 magnets 5x2,,5,4,0,0,0,owned,,come with the encoders (+2 with the new pack)
-BUY,M3x8 SHCS,Kwokker/VGBUY/INCLY kits,51,20,0,0,0,owned,,"motors 20, boss ring 3, clamp ring 3, Mega 5, top idler bracket 2 (CP3) + low 1, gripper pads 4 + J6 servo ears 2 (self-tap), CP4 shells 8 + drum band 3 (self-tap) (covered by the M3x8 pack)"
-OWNED,M3x12 SHCS,Kwokker/VGBUY/INCLY kits,20,20,0,0,0,owned,,"drum lugs 6, J4/J5 housing backs 8, control-box lid 4, J3 encoder bracket 2"
-OWNED,M3x16 SHCS,Kwokker/VGBUY/INCLY kits,19,20,0,0,0,owned,,"J1 120T pulley 6, motor brackets 8, J2 cheeks to deck 5"
-OWNED,M3x18 SHCS,Kwokker/VGBUY/INCLY kits,12,20,0,0,0,owned,,"spring anchor 2, CP5: J3 + J4 drive cheeks to their links 8, J5 cheek to the wrist frame 2"
-OWNED,M3x20 SHCS,Kwokker/VGBUY/INCLY kits,15,20,0,0,0,owned,,reducer flange to link hubs (4+4+4+3)
-OWNED,M3x30 SHCS,Kwokker/VGBUY/INCLY kits,8,20,0,0,0,owned,,J2/J3 housing lugs
+BUY,M3x8 SHCS,Kwokker/VGBUY/INCLY kits,45,20,0,0,0,owned,,"J1 motor 4, boss ring 3, clamp ring 3, Mega 5, idler brackets 3, gripper pads 4 + J6 servo ears 2 (self-tap), shells 8 + drum band 3 (self-tap), CP6: fan bracket 2 + LM2596 tray 2, LM2596s 4 + bay lid 2 (self-tap) (covered by the M3x8 pack)"
+OWNED,M3x12 SHCS,Kwokker/VGBUY/INCLY kits,20,20,0,0,0,owned,,"drum lugs 6, control-box lid 4, J3 encoder bracket 2, CP6 actuator covers 8"
+OWNED,M3x16 SHCS,Kwokker/VGBUY/INCLY kits,19,20,0,0,0,owned,,"J1 120T pulley 6, J2 cheeks to deck 5, CP6 motor to gearbox 8 (2 diagonal per motor; the boss pilot locates it. Fit all 4 if you have spares)"
+OWNED,M3x18 SHCS,Kwokker/VGBUY/INCLY kits,16,20,0,0,0,owned,,"spring anchor 2, J3 + J4 drive cheeks to their links 8, J5 cheek to the wrist frame 2, CP6 J5 flange 4"
+OWNED,M3x20 SHCS,Kwokker/VGBUY/INCLY kits,18,20,0,0,0,owned,,CP6 gearbox flange to link hub J2/J3/J4 (6 each)
+OWNED,M3x30 SHCS + M3 nut,Kwokker/VGBUY/INCLY kits,4,20,0,0,0,owned,,CP6 base fan
 OWNED,M4x30 SHCS,Kwokker/VGBUY/INCLY kits,6,35,0,0,0,owned,,base to plank
 OWNED,M4x35 SHCS + nut,Kwokker/VGBUY/INCLY kits,4,15,0,0,0,owned,,plank feet
 OWNED,M4x14 SHCS,Kwokker/VGBUY/INCLY kits,4,20,0,0,0,owned,,turret post
 OWNED,M4x20 SHCS + nut,Kwokker/VGBUY/INCLY kits,3,20,0,0,0,owned,,2 cable idlers + crank cable post
-OWNED,M3x4 insert (4.2 OD),Kwokker/VGBUY/INCLY kits,14,30,0,0,0,owned,,"deck 6 (CP3: top idler bracket now 2), J4/J5 housing back walls 8"
-OWNED,M3x6 insert,Kwokker/VGBUY/INCLY kits,25,30,0,0,0,owned,,"J2/J3 cheek lugs 8, flanges 15, J3 encoder 2"
+OWNED,M3x4 insert (4.2 OD),Kwokker/VGBUY/INCLY kits,30,30,0,0,0,owned,,"deck 6, CP6 gearbox flanges 24 (6 each)"
+OWNED,M3x6 insert,Kwokker/VGBUY/INCLY kits,14,30,0,0,0,owned,,"J3 encoder 2, CP6 actuator covers 8, floor pads 4"
 OWNED,M3x8 insert,Kwokker/VGBUY/INCLY kits,20,30,0,0,0,owned,,"floor 6, Mega 5, turret hub 6, post 3"
-OWNED,M3x10 insert,Kwokker/VGBUY/INCLY kits,29,30,0,0,0,owned,,"motor brackets 8, control box 4, anchor 2, J2 cheek edges 5, CP5: upper-arm 4 + forearm 4 bridges, J5 cheek edge 2"
+OWNED,M3x10 insert,Kwokker/VGBUY/INCLY kits,21,30,0,0,0,owned,,"control box 4, anchor 2, J2 cheek edges 5, upper-arm 4 + forearm 4 bridges, J5 cheek edge 2"
 OWNED,M4x10 insert,Kwokker/VGBUY/INCLY kits,10,22,0,0,0,owned,,"floor 6, drum post 4"
 BUY,"Blade fuse ATOF 3 A, 32 V",Littelfuse 0287003.PXCN,2,0,2,0.44,0.88,Digi-Key,https://www.digikey.com/en/products/result?keywords=0287003.PXCN,F2 (VMOT_SW) + 1 spare [electrical_additions.csv]
 BUY,"Blade fuse ATOF 1 A, 32 V",Littelfuse 0287001.PXCN,4,0,4,0.44,1.76,Digi-Key,https://www.digikey.com/en/products/result?keywords=0287001.PXCN,F3 (+24V_LOG) + 1 spare + 2 for the current-limited first power-up (F1/F2 = 1 A in commissioning steps 5-8) [electrical_additions.csv]
 BUY,"Female header 1x8, 2.54 mm, through-hole",Sullins PPTC081LFBN-RC,2,0,2,0.58,1.16,Digi-Key,https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC081LFBN-RC/810147,J5 A4988 socket on the Mega proto module [electrical_additions.csv]
 BUY,"Cat6 patch cable 5 ft, 24 AWG stranded copper",(generic),2,0,2,2.34,4.68,Bridge Wholesale,https://bridgewholesale.com/products/5ft-cat-6-patch-cable,ADDITIONAL to the 3 already in bom/FM_BOM.csv [electrical_additions.csv]
 PRINT,FM_J2_cheek_drive,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_J2_cheek_drive.step; as-is; support none
-PRINT,FM_J2_motor_bracket,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_J2_motor_bracket.step; as-is; support none
 PRINT,FM_J3_cheek_drive,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_J3_cheek_drive.step; as-is; support none
-PRINT,FM_J3_motor_bracket,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_J3_motor_bracket.step; as-is; support none
 PRINT,FM_J4_cheek_drive,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_J4_cheek_drive.step; as-is; support none
-PRINT,FM_J4_motor_bracket,"PETG, STRONG",1,0,0,0,0,print,,step/parts/FM_J4_motor_bracket.step; as-is; support none
 PRINT,FM_J5_cheek_drive,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_J5_cheek_drive.step; as-is; support none
-PRINT,FM_J5_motor_bracket,"PETG, STRONG",1,0,0,0,0,print,,step/parts/FM_J5_motor_bracket.step; as-is; support none
+PRINT,FM_act_cover_17HS08,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_act_cover_17HS08.step; as-is; support none
+PRINT,FM_act_cover_17HS08_bay,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_act_cover_17HS08_bay.step; as-is; support none
+PRINT,FM_act_cover_17HS16,"PLA, STD",2,0,0,0,0,print,,step/parts/FM_act_cover_17HS16.step; as-is; support none
 PRINT,FM_base_drum,"PETG, STRONG",1,0,0,0,0,print,,step/parts/FM_base_drum.step; flip; support build plate only
+PRINT,FM_base_fan_bracket,"PETG, STD",1,0,0,0,0,print,,step/parts/FM_base_fan_bracket.step; x-90; support none
 PRINT,FM_base_floor,"PETG, STRONG",1,0,0,0,0,print,,step/parts/FM_base_floor.step; as-is; support none
+PRINT,FM_base_lm2596_tray,"PETG, STD",1,0,0,0,0,print,,step/parts/FM_base_lm2596_tray.step; as-is; support none
 PRINT,FM_calibration_coupon,"PLA/PETG, STRONG",2,0,0,0,0,print,,step/parts/FM_calibration_coupon.step; as-is; support none
 PRINT,FM_calibration_coupon_6807,"PLA/PETG, STRONG",2,0,0,0,0,print,,step/parts/FM_calibration_coupon_6807.step; as-is; support none
-PRINT,FM_calibration_coupon_gearbox,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_calibration_coupon_gearbox.step; as-is; support none
-PRINT,FM_calibration_coupon_lobe_disc,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_calibration_coupon_lobe_disc.step; as-is; support none
+PRINT,FM_calibration_coupon_inline,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_calibration_coupon_inline.step; as-is; support none
 PRINT,FM_control_box_base,"PETG, STRONG",1,0,0,0,0,print,,step/parts/FM_control_box_base.step; as-is; support none
 PRINT,FM_control_box_lid,"PETG, STD",1,0,0,0,0,print,,step/parts/FM_control_box_lid.step; as-is; support none
-PRINT,FM_cycL_disc,"PLA, SOLID",4,0,0,0,0,print,,step/parts/FM_cycL_disc.step; as-is; support none
-PRINT,FM_cycL_flange,"PLA, STRONG",2,0,0,0,0,print,,step/parts/FM_cycL_flange.step; flip; support none
-PRINT,FM_cycL_input_front,"PLA, SOLID",2,0,0,0,0,print,,step/parts/FM_cycL_input_front.step; as-is; support none
-PRINT,FM_cycL_input_journal,"PLA, SOLID",2,0,0,0,0,print,,step/parts/FM_cycL_input_journal.step; as-is; support none
-PRINT,FM_cycL_ring,"PLA, STRONG",2,0,0,0,0,print,,step/parts/FM_cycL_ring.step; as-is; support none
-PRINT,FM_cycS_disc,"PLA, SOLID",2,0,0,0,0,print,,step/parts/FM_cycS_disc.step; as-is; support none
-PRINT,FM_cycS_flange,"PLA, STRONG",2,0,0,0,0,print,,step/parts/FM_cycS_flange.step; flip; support none
-PRINT,FM_cycS_input_front,"PLA, SOLID",2,0,0,0,0,print,,step/parts/FM_cycS_input_front.step; as-is; support none
-PRINT,FM_cycS_input_journal,"PLA, SOLID",2,0,0,0,0,print,,step/parts/FM_cycS_input_journal.step; as-is; support none
-PRINT,FM_cycS_ring,"PLA, STRONG",2,0,0,0,0,print,,step/parts/FM_cycS_ring.step; as-is; support none
 PRINT,FM_drum_band,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_drum_band.step; as-is; support none
 PRINT,FM_fm_cap_20,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_fm_cap_20.step; as-is; support none
 PRINT,FM_fm_cap_30,"PLA, STD",2,0,0,0,0,print,,step/parts/FM_fm_cap_30.step; as-is; support none
@@ -73,16 +64,19 @@ PRINT,FM_forearm,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_forearm.step; x+90
 PRINT,FM_gripper_jaw,"PETG, SOLID",2,0,0,0,0,print,,step/parts/FM_gripper_jaw.step; as-is; support none
 PRINT,FM_gripper_pad,"PETG, SOLID",2,0,0,0,0,print,,step/parts/FM_gripper_pad.step; x+90; support none
 PRINT,FM_gripper_pinion,"PETG, GEAR",1,0,0,0,0,print,,step/parts/FM_gripper_pinion.step; flip; support none
+PRINT,FM_ic_cam,"PETG, SOLID",4,0,0,0,0,print,,step/parts/FM_ic_cam.step; as-is; support none
+PRINT,FM_ic_disc,"PLA, SOLID",16,0,0,0,0,print,,step/parts/FM_ic_disc.step; as-is; support none
+PRINT,FM_ic_disc_snug,"PLA, SOLID",0,0,0,0,0,print,,step/parts/FM_ic_disc_snug.step; as-is; support none
+PRINT,FM_ic_flange,"PETG, STRONG",4,0,0,0,0,print,,step/parts/FM_ic_flange.step; flip; support none
+PRINT,FM_ic_housing,"PLA, STRONG",4,0,0,0,0,print,,step/parts/FM_ic_housing.step; as-is; support none
+PRINT,FM_ic_housing_6706,"PLA, STRONG",0,0,0,0,0,print,,step/parts/FM_ic_housing_6706.step; as-is; support none
 PRINT,FM_j1_pulley_120T,"PLA, PULLEY",1,0,0,0,0,print,,step/parts/FM_j1_pulley_120T.step; flip; support none
 PRINT,FM_j2_spring_crank,"PLA, SOLID",1,0,0,0,0,print,,step/parts/FM_j2_spring_crank.step; x-90; support none
 PRINT,FM_j3_encoder_bracket,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_j3_encoder_bracket.step; x+90; support none
 PRINT,FM_j6_carrier,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_j6_carrier.step; flip; support build plate only
 PRINT,FM_j6_gear_servo,"PLA, GEAR",1,0,0,0,0,print,,step/parts/FM_j6_gear_servo.step; as-is; support none
+PRINT,FM_lm2596_bay_lid,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_lm2596_bay_lid.step; as-is; support none
 PRINT,FM_plank_foot,"PETG, STRONG",4,0,0,0,0,print,,step/parts/FM_plank_foot.step; as-is; support none
-PRINT,FM_pulley_100T_J2,"PLA, PULLEY",1,0,0,0,0,print,,step/parts/FM_pulley_100T_J2.step; as-is; support none
-PRINT,FM_pulley_30T_J5,"PLA, PULLEY",1,0,0,0,0,print,,step/parts/FM_pulley_30T_J5.step; as-is; support none
-PRINT,FM_pulley_40T_J4,"PLA, PULLEY",1,0,0,0,0,print,,step/parts/FM_pulley_40T_J4.step; as-is; support none
-PRINT,FM_pulley_60T_J3,"PLA, PULLEY",1,0,0,0,0,print,,step/parts/FM_pulley_60T_J3.step; as-is; support none
 PRINT,FM_shell_forearm,"PLA, STD",2,0,0,0,0,print,,step/parts/FM_shell_forearm.step; y-90; support none
 PRINT,FM_shell_upper_arm,"PLA, STD",2,0,0,0,0,print,,step/parts/FM_shell_upper_arm.step; y-90; support none
 PRINT,FM_spring_anchor,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_spring_anchor.step; as-is; support none

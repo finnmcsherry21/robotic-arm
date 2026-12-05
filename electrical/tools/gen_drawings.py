@@ -119,7 +119,7 @@ def wiring_diagram():
     wire(ax, [(77, 40), (80, 40)], C["SIG"], "Dupont")
     # ---- arm
     box(ax, 117, 88, 15, 12, "M2 J2 / M3 J3", ["17HS16-2004S", "own 1 m leads ->", "shield Y / Z"])
-    box(ax, 135, 88, 15, 12, "M4 J4 / M5 J5", ["17HS13-1334S", "400 mm leads,", "staggered splices"])
+    box(ax, 135, 88, 15, 12, "M4 J4 / M5 J5", ["17HS08-1004S", "400 mm leads,", "staggered splices"])
     box(ax, 117, 66, 15, 14, "U11..U14 AS5600", ["J2..J5 joint outputs", "3.3 V, DIR->GND", "SDA+GND / SCL+3V3", "pairs"])
     box(ax, 135, 66, 15, 14, "Limit switches", ["2x NC in series per", "joint: J2 SW3/4,", "J3 SW5/6", "(J1 SW1/2 in base)"])
     box(ax, 117, 40, 15, 16, "U15 LM2596 (forearm)", ["set 6.0 V", "+ C3 1000 uF", "fed from VMOT_SW", "(E-stop cuts it)"])

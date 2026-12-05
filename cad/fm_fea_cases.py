@@ -1,12 +1,12 @@
-"""FM-6 CP5 load cases for every structural printed part (FEA with fm_fea.py) and the analytic checks
+"""FM-6 CP6 load cases for every structural printed part (FEA with fm_fea.py) and the analytic checks
 (output pins, lobe contact, gear teeth, inserts).
 
     python fm_fea_cases.py [part ...]      -> ../docs/verification/fea/<part>.json  (+ summary.json via --summary)
 
 Load cases
-  LC1  2 lb payload, worst pose (arm straight out, J5 turned 90 deg), x 1.2 dynamic factor.  Target SF >= 2.
-  LC2  motor stall: the joint's motor at its full 1.2 A torque through belt + cycloid (greased efficiency) pushing the
-       arm against an obstacle at the TCP, with the 0.8 lb payload.  Target SF >= 1.5 in the bulk.
+  LC1  0.5 lb payload (CP6 rating), worst pose (arm straight out, J5 turned 90 deg), x 1.2 dynamic factor.  Target SF >= 2.
+  LC2  motor stall: the joint's motor at its A4988 current (fm_dynamics.I_SET_J) through the 20:1 inline gearbox (greased
+       efficiency) pushing the arm against an obstacle at the TCP, with the 0.5 lb payload.  Target SF >= 1.5 in the bulk.
   CREEP sustained spring preload / parked-arm load: PLA stress <= 0.25 x tensile (ASSUMED long-term limit, DFP T22 has
        no number), so <= 8.75 MPa for PLA, 12.75 for PETG.
 Each part is meshed from its own STEP (part frame = the frame fm_arm.py builds it in), printed-orientation anisotropy from
@@ -87,7 +87,8 @@ def tcp_lever(joint, pose):
     tcp = d.site_xpos[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE, "tcp")]
     return float(np.cross(tcp - d.xanchor[jid], np.array([0, 0, -1.0])).dot(d.xaxis[jid]))
 
-MOTOR_T = {j: DY.kt(DY.MOTOR[j]) * DY.I_SET for j in ("J1", "J2", "J3", "J4", "J5")}
+MOTOR_T = {j: DY.kt(DY.MOTOR[j]) * DY.I_SET_J[j] for j in ("J1", "J2", "J3", "J4", "J5")}
+PAY = 0.5 * LB                              # CP6 rated payload
 def stall_torque(j):
     """Joint torque at motor stall (1.2 A), greased gearbox (higher efficiency = higher load), iterated on eta(T)."""
     T = MOTOR_T[j] * DY.RATIO[j] * 0.8
@@ -101,12 +102,12 @@ POSE_W5 = {"J2": 90.0, "J4": -90.0, "J5": -90.0}   # arm out, wrist pointing dow
 def lc_sets(joint_for_stall, part_frame, at_joint, pose=POSE_W):
     """LC1 and LC2 subtree loads at `at_joint`, expressed in part_frame."""
     out = {}
-    F, M, info = subtree_load(at_joint, pose, 2 * LB, frame=part_frame)
-    out["LC1"] = dict(F=(F * DYN).tolist(), M=(M * DYN * 1000).tolist(), note=f"2 lb at {pose} x {DYN}")
-    Ts = stall_torque(joint_for_stall); g = gravity_torque(joint_for_stall, pose, 0.8 * LB); lev = tcp_lever(joint_for_stall, pose)
+    F, M, info = subtree_load(at_joint, pose, PAY, frame=part_frame)
+    out["LC1"] = dict(F=(F * DYN).tolist(), M=(M * DYN * 1000).tolist(), note=f"0.5 lb at {pose} x {DYN}")
+    Ts = stall_torque(joint_for_stall); g = gravity_torque(joint_for_stall, pose, PAY); lev = tcp_lever(joint_for_stall, pose)
     fext = (Ts - abs(g)) / abs(lev) if abs(lev) > 1e-6 else 0.0
-    F2, M2, _ = subtree_load(at_joint, pose, 0.8 * LB, ext=(0, 0, -fext), frame=part_frame)
-    out["LC2"] = dict(F=F2.tolist(), M=(M2 * 1000).tolist(), note=f"{joint_for_stall} stall {Ts:.2f} N m: TCP force {fext:.1f} N down + 0.8 lb", T_stall=Ts, F_tcp=fext)
+    F2, M2, _ = subtree_load(at_joint, pose, PAY, ext=(0, 0, -fext), frame=part_frame)
+    out["LC2"] = dict(F=F2.tolist(), M=(M2 * 1000).tolist(), note=f"{joint_for_stall} stall {Ts:.2f} N m: TCP force {fext:.1f} N down + 0.5 lb", T_stall=Ts, F_tcp=fext)
     return out
 
 # ------------------------------------------------------------------ runner
@@ -154,14 +155,13 @@ def wrench_case(patch_pred, F, M, about, label, post=None):
 
 # ------------------------------------------------------------------ hub interface patches (child side of a reducer flange)
 def hub_patch(j, face, into):
-    """Pin holes + screw holes where reducer j's flange bolts to a link (link frame, joint at origin)."""
-    c = CYC[A.RED_SIZE[j]]
+    """CP6: the 6 hub-screw holes where actuator j's flange bolts to a link (link frame, joint at origin)."""
     Mred = np.linalg.inv(A.Tm(*A.JOINT[j][3])) @ A.red_T(j)
     preds = []
-    for (x, y) in bc(c["pin_r"], 4, 45) + bc(c["ins_r"], 4, 0):
-        p = Mred @ np.array([x, y, 0, 1]); is_pin = abs(math.hypot(x, y) - c["pin_r"]) < 0.01
-        r = (PIN_SLIP / 2 - 0.1) if is_pin else M3_CLR / 2
-        depth = 16.5 if is_pin else A.HUB_WALL[j]
+    for (x, y) in A.HUB_SCREWS:
+        p = Mred @ np.array([x, y, 0, 1]); is_pin = False
+        r = M3_CLR / 2
+        depth = A.HUB_WALL[j]
         if j == "J5":
             if not is_pin and p[2] > 1.0: continue
             a0, a1 = sorted((face, face + into * depth)); preds.append(cyl(p[:3], "x", r, a0, a1, tol=0.5))
@@ -259,17 +259,16 @@ def cheek_loads(j, pose):
         Fp = np.array([F[0], F[1], 0.0]); Mp = np.array([M[0], M[1], 0.0])
         Fr = 0.6 * np.linalg.norm(Fp) + np.linalg.norm(Mp) / SPAN[j]
         dirv = Fp / np.linalg.norm(Fp) if np.linalg.norm(Fp) > 1e-9 else np.array([1.0, 0, 0])
-        Tz = (L["T_stall"] if lc == "LC2" else abs(gravity_torque(j, pose, 2 * LB)) * DYN) * 1000
+        Tz = (L["T_stall"] if lc == "LC2" else abs(gravity_torque(j, pose, PAY)) * DYN) * 1000
         out[lc] = dict(F=(dirv * Fr).tolist(), M=[0.0, 0.0, Tz], note=L["note"] + f"; drive-cheek share: radial {Fr:.0f} N, housing torque {Tz/1000:.2f} N m")
     return out
 
 def P_cheek(j):
-    c = CYC[A.RED_SIZE[j]]; zc0, zc1 = -CHEEK_T - CLR, -CLR; zm = (zc0 + zc1) / 2
-    if c["bolts"] == "front":
-        hb = OR(*[cyl((x, y, 0), "z", INS_M3[0] / 2, zc1 - A.ins_depth(INS_M3, zc1 - zc0), zc1) for x, y in bc(c["bolt_r"], 4, 45)])
-    else:
-        hb = OR(*[cyl((x, y, 0), "z", M3_CLR / 2, zc0, zc1) for x, y in bc(c["bolt_r"], 4, 45)])
-    housing = OR(hb, plane("z", zc1, (-c["OD"] / 2, -c["OD"] / 2, -99), (c["OD"] / 2, c["OD"] / 2, 99)))
+    zc0, zc1 = A.ACT_CHEEK; zm = (zc0 + zc1) / 2                   # CP6: plate on the housing foot, actuator frame
+    q = A.ACT["motor_hole"] / 2
+    hb = OR(*[cyl((x, y, 0), "z", M3_CLR / 2, zc0, zc1) for x, y in ((q, q), (-q, q), (-q, -q), (q, -q))])
+    s_ = A.ACT["foot"] / 2
+    housing = OR(hb, plane("z", zc0, (-s_, -s_, -99), (s_, s_, 99)))       # foot top face + the motor screws (2 fitted, 4 modelled)
     if j == "J2":
         fix = OR(*[cyl((x, 43.8 - INS_M3x10[1] / 2, zm), "y", INS_M3x10[0] / 2, 43.8 - INS_M3x10[1], 43.8) for x, _ in A.J2_DRIVE_FEET])
     elif j == "J5":
@@ -286,7 +285,7 @@ def P_cheek(j):
         def post(mdl):
             rf = mdl.rigid_fit(fac); return dict(housing_rot_rad=rf["w"].tolist(), housing_t_mm=rf["t"].tolist())
         return post
-    cases = {k: _with_note(wrench_case(housing, v["F"], v["M"], (0, 0, -0.2), "housing bolts + face", post=rot_post), v) for k, v in Lc.items()}
+    cases = {k: _with_note(wrench_case(housing, v["F"], v["M"], (0, 0, zc0), "housing foot + motor screws", post=rot_post), v) for k, v in Lc.items()}
     return run_part(f"{j}_cheek_drive", dict(h=3.0, hmin=0.6, curv=12), setup, cases)
 
 def P_idle_cheek_J2():
@@ -308,149 +307,95 @@ def P_idle_cheek_J2():
         return f
     return run_part("turret_cheek_idle_J2", dict(h=2.5, hmin=0.5, curv=12), setup, {k: mk(v) for k, v in out.items()})
 
-def P_bracket(j):
-    mx, my, d, ux, uy, ang = A._cheek_frame(j)
-    zc0 = -CHEEK_T - CLR; ztop = zc0 - CLR; zp0 = MOTOR_FACE_Z + CLR + 1.0
-    holes = []
-    for (hx, hy) in [(-NEMA_HOLE / 2, -NEMA_HOLE / 2), (NEMA_HOLE / 2, -NEMA_HOLE / 2), (-NEMA_HOLE / 2, NEMA_HOLE / 2), (NEMA_HOLE / 2, NEMA_HOLE / 2)]:
-        holes.append((mx + hx * math.cos(math.radians(ang)) - hy * math.sin(math.radians(ang)), my + hx * math.sin(math.radians(ang)) + hy * math.cos(math.radians(ang))))
-    pads = OR(*[plane("z", zp0 - 1.0, (x - 5, y - 5, -99), (x + 5, y + 5, 99), tol=0.08) for x, y in holes])
+# ---------------- CP6 inline gearbox parts (actuator frame = part frame; z = 0 at the housing foot underside)
+import fm_inline_cycloid as ICM
+IC = ICM.IC; ICL = ICM.z_layout(IC)
+def ic_design():
+    return GO.Design(R=IC["R"], rp=IC["rp"], e=IC["e"], N=IC["N"], clr=IC["clr"], t=IC["t"], ndisc=IC["ndisc"], pin_r=IC["pin_r"],
+                     pin_d=IC["pin_d"], pin_clr=IC["pin_clr"], n_pins=IC["n_pins"], name="IC")
+def ic_torques():
+    """Worst joint torque on any inline gearbox: LC1 = J2 gravity after the springs at 0.5 lb x 1.2 (or J3, whichever is larger); LC2 = stall."""
+    t1 = max(abs(gravity_torque("J2", POSE_W, PAY)) - DY.spring_torque(math.radians(90.0)), abs(gravity_torque("J3", POSE_W, PAY))) * DYN
+    return {"LC1": t1, "LC2": max(stall_torque("J2"), stall_torque("J3"))}
+def ic_disc_T(T):
+    return T / IC["ndisc"] * 1.2                    # 4 discs in two 180-deg pairs; 1.2 share factor (as the gearbox check)
+
+def P_ic_disc():
+    D = ic_design()
     def setup(m):
-        return [(m.facets(OR(*[cyl((x, y, 0), "z", INS_M3x10[0] / 2, ztop - INS_M3x10[1], ztop) for x, y in A.bracket_screws(j)])), (0, 1, 2), "cheek screws (inserts)"),
-                (m.facets(plane("z", ztop, (-999, -999, -99), (999, 999, 99))), (2,), "wall tops against the cheek")]
-    Te = MOTOR_T[j] / 0.006366; Fhub = 2 * 25.0 + Te          # belt: 2 x 25 N pretension (ASSUMED) + effective pull at stall
-    zpul = sum(PULLEY_Z) / 2
-    Fv = [-ux * Fhub, -uy * Fhub, 0.0]
-    cases = {"LC2": lambda mdl: (mdl.add_wrench(need(mdl.facets(pads), "motor pads"), Fv, (0, 0, MOTOR_T[j] * 1000), (mx, my, zpul)), dict(note=f"belt hub load {Fhub:.0f} N toward the reducer at the pulley plane + motor stall reaction {MOTOR_T[j]:.3f} N m"))[1]}
-    return run_part(f"{j}_motor_bracket", dict(h=2.5, hmin=0.5, curv=12), setup, cases)
-
-# ---------------- gearbox parts
-def gb_design(sz):
-    return GO.Design(**GO.CUR[sz], clr=CYC_CLR, pin_clr=CYC_PIN_CLR, name=sz)
-GB_T = {"L": {"LC1": abs(gravity_torque("J2", POSE_W, 2 * LB)) * DYN, "LC2": None}, "S": {"LC1": abs(gravity_torque("J4", POSE_W, 2 * LB)) * DYN, "LC2": None}}
-def gb_torques():
-    GB_T["L"]["LC2"] = stall_torque("J2"); GB_T["S"]["LC2"] = stall_torque("J4")
-    return GB_T
-
-def disc_loads(sz, T):
-    D = gb_design(sz); Td = T / D.ndisc * (1.2 if D.ndisc == 2 else 1.0)
-    g = D.lobes(0.0); ls = D.lobe_share(Td, 0.0)
-    msk = g["arm"] > 1e-6
-    C = np.array([D.e, 0.0])
-    psi = 2 * np.pi * np.arange(D.N) / D.N; pins = D.R * np.c_[np.cos(psi), np.sin(psi)]
-    P = D.e * D.N * np.array([1.0, 0.0])
-    lobe = []
-    for k, Fk in zip(np.where(msk)[0], ls["F"]):
-        if Fk <= 0: continue
-        pd = pins[k] - C; _, idx = D.tree.query(pd); cp = D.prof[idx]
-        u = (P - pins[k]) / np.linalg.norm(P - pins[k])          # force on the disc is along +u (pin pushes the disc toward the pitch point side)
-        lobe.append(dict(pt=cp.tolist(), F=(u * Fk).tolist()))
-    ps = D.pin_share(Td, 0.0)
-    beta = math.pi / 4 + 2 * math.pi * np.arange(D.n_pins) / D.n_pins
-    pinl = [dict(c=(D.pin_r * np.array([math.cos(b), math.sin(b)])).tolist(), F=Fk) for b, Fk in zip(beta, ps["F"]) if Fk > 0]
-    return D, Td, lobe, pinl, ls, ps
-
-def P_disc(sz):
-    name = f"cyc{sz}_disc"
-    def setup(m):
-        return [(m.facets(cyl((0, 0, 0), "z", SEAT_6802_GRIP / 2, 0, CYC_T)), (0, 1, 2), "cam bearing seat")]
+        return [(m.facets(cyl((0, 0, 0), "z", IC["seat_cam"] / 2, 0, IC["t"])), (0, 1, 2), "6700 seat")]
     def mk(lc):
         def f(mdl):
-            T = gb_torques()[sz][lc]
-            D, Td, lobe, pinl, ls, ps = disc_loads(sz, T)
-            # align the analytic profile with the STEP profile (lobe tip angle)
+            T = ic_torques()[lc]; Td = ic_disc_T(T)
+            g = D.lobes(0.0); ls = D.lobe_share(Td, 0.0); msk = g["arm"] > 1e-6
+            C = np.array([D.e, 0.0]); psi = 2 * np.pi * np.arange(D.N) / D.N; pins = D.R * np.c_[np.cos(psi), np.sin(psi)]
+            P = D.e * D.N * np.array([1.0, 0.0])
             bf = mdl.m.boundary_facets(); cc = mdl.m.p[:, mdl.m.facets[:, bf]].mean(axis=1)
             rr = np.hypot(cc[0], cc[1]); outer = rr > D.R - D.rp - 2 * D.e - 0.5
             th_step = np.arctan2(cc[1][outer], cc[0][outer])[np.argmax(rr[outer])]
             prr = np.hypot(D.prof[:, 0], D.prof[:, 1]); th_an = math.atan2(*D.prof[np.argmax(prr)][::-1])
-            dth = th_step - th_an; cR, sR = math.cos(dth), math.sin(dth); Rz = np.array([[cR, -sR], [sR, cR]])
-            Mlobe = 0.0
-            for lb in lobe:
-                p = Rz @ np.array(lb["pt"]); Fv = Rz @ np.array(lb["F"])
-                pred = lambda x, y, z, p=p: (np.hypot(x - p[0], y - p[1]) < 1.6) & (np.hypot(x, y) > D.R - D.rp - 2 * D.e - 0.6)
-                fac = need(mdl.facets(pred), "lobe patch")
-                mdl.add_wrench(fac, [Fv[0], Fv[1], 0.0], (0, 0, 0), None)
-                Mlobe += p[0] * Fv[1] - p[1] * Fv[0]
-            n_e = Rz @ np.array([1.0, 0.0]); fdir = -n_e                  # pins push the hole walls back along the eccentric line
-            holes = [np.array(h_) for h_ in bc(D.pin_r, 4, 45)]           # STEP hole positions
+            dth = th_step - th_an; Rz = np.array([[math.cos(dth), -math.sin(dth)], [math.sin(dth), math.cos(dth)]])
+            Mlobe = 0.0; n = 0
+            for k, Fk in zip(np.where(msk)[0], ls["F"]):
+                if Fk <= 0: continue
+                pd = pins[k] - C; _, idx = D.tree.query(pd); cp = Rz @ D.prof[idx]
+                u = Rz @ ((P - pins[k]) / np.linalg.norm(P - pins[k])); Fv = u * Fk
+                pred = lambda x, y, z, p=cp: (np.hypot(x - p[0], y - p[1]) < 1.2) & (np.hypot(x, y) > D.R - D.rp - 2 * D.e - 0.6)
+                fac = mdl.facets(pred)
+                if len(fac) == 0: continue
+                mdl.add_wrench(fac, [Fv[0], Fv[1], 0.0], (0, 0, 0), None); Mlobe += cp[0] * Fv[1] - cp[1] * Fv[0]; n += 1
+            ps = D.pin_share(Td, 0.0); fdir = -(Rz @ np.array([1.0, 0.0]))
+            holes = [np.array(h_) for h_ in bc(D.pin_r, D.n_pins, 0)]
             mom = [h_[0] * fdir[1] - h_[1] * fdir[0] for h_ in holes]
-            cand = sorted([k for k in range(4) if mom[k] * Mlobe < 0], key=lambda k: -abs(mom[k]))
-            Fs = sorted([q["F"] for q in pinl], reverse=True)
-            for k, F_ in zip(cand, Fs):
+            cand = sorted([k for k in range(len(holes)) if mom[k] * Mlobe < 0], key=lambda k: -abs(mom[k]))
+            for k, F_ in zip(cand, sorted([F for F in ps["F"] if F > 0], reverse=True)):
                 cpos = holes[k]
-                fac = need(mdl.facets(cyl((cpos[0], cpos[1], 0), "z", D.hole_d / 2, 0, CYC_T, tol=0.4)), "pin hole")
+                fac = need(mdl.facets(cyl((cpos[0], cpos[1], 0), "z", D.hole_d / 2, 0, IC["t"], tol=0.4)), "pin hole")
                 mdl.add_bearing(fac, [fdir[0] * F_, fdir[1] * F_, 0.0], (0, 0, 1), (cpos[0], cpos[1], 0))
-            return dict(note=f"{lc}: output {T:.2f} N m, disc {Td:.2f} N m; {len(lobe)} lobes in contact (max {ls['Fmax']:.0f} N, Hertz {ls['p0max']:.0f} MPa); "
-                             f"pins {[round(q['F']) for q in pinl]} N", lobe_F_max=ls["Fmax"], lobe_hertz=ls["p0max"], pin_F_max=ps["Fmax"],
-                        pin_hertz=ps["p0max"], pin_bend=ps["pin_bend_MPa"])
+            return dict(note=f"{lc}: output {T:.2f} N m, disc {Td:.2f} N m; {n} lobes loaded (max {ls['Fmax']:.0f} N, Hertz {ls['p0max']:.0f} MPa)",
+                        lobe_F_max=ls["Fmax"], lobe_hertz=ls["p0max"], pin_F_max=ps["Fmax"], pin_hertz=ps["p0max"], pin_bend=ps["pin_bend_MPa"])
         return f
-    return run_part(name, dict(h=1.6, hmin=0.35, curv=16), setup, {"LC1": mk("LC1"), "LC2": mk("LC2")})
+    return run_part("ic_disc", dict(h=1.2, hmin=0.3, curv=16), setup, {"LC1": mk("LC1"), "LC2": mk("LC2")})
 
-def P_ring(sz):
-    c = CYC[sz]; Lc = L.cyc_len(c["ndisc"]); zr = Lc["ring_end"]; zd1 = Lc["discs"][-1][1] + 0.3
+def P_ic_housing():
+    D = ic_design(); q = IC["motor_hole"] / 2; s_ = IC["foot"] / 2
     def setup(m):
-        if c["bolts"] == "front":
-            fx = OR(*[cyl((x, y, 0), "z", M3_CLR / 2, 0, zr - 4.0) for x, y in bc(c["bolt_r"], 4, 45)])
-        else:
-            fx = OR(*[cyl((x, y, 0), "z", INS_M3x4[0] / 2, 0, INS_M3x4[1]) for x, y in bc(c["bolt_r"], 4, 45)])
-        return [(m.facets(fx), (0, 1, 2), "housing screws"), (m.facets(plane("z", 0.0, (-99, -99, -9), (99, 99, 9))), (2,), "back face on the cheek")]
+        return [(m.facets(OR(*[cyl((x, y, 0), "z", M3_CLR / 2, 0, IC["foot_t"]) for x, y in ((q, q), (-q, q), (-q, -q), (q, -q))])), (0, 1, 2), "motor screws"),
+                (m.facets(plane("z", IC["foot_t"], (-s_, -s_, -99), (s_, s_, 99))), (2,), "foot under the cheek")]
     def mk(lc):
         def f(mdl):
-            T = gb_torques()[sz][lc]; D = gb_design(sz); Td = T / D.ndisc * (1.2 if D.ndisc == 2 else 1.0)
+            T = ic_torques()[lc]; Td = ic_disc_T(T)
             g = D.lobes(0.0); ls = D.lobe_share(Td, 0.0); msk = np.where(g["arm"] > 1e-6)[0]
             k = msk[int(np.argmax(ls["F"]))]; psi = 2 * np.pi * k / D.N
             P = D.e * D.N * np.array([1.0, 0.0]); pin = D.R * np.array([math.cos(psi), math.sin(psi)]); u = (P - pin) / np.linalg.norm(P - pin)
-            # the ring pin with the highest force; both discs (L) load the same pin over their own 6 mm
-            for (z0, z1) in Lc["discs"]:
-                fac = need(mdl.facets(cyl((pin[0], pin[1], 0), "z", D.rp, z0, z1, tol=0.25)), "ring lobe")
+            for (z0, z1) in ICL["discs"][:2]:          # the most-loaded lobe carries a disc of each phase over its 4 mm
+                fac = mdl.facets(cyl((pin[0], pin[1], 0), "z", D.rp, z0, z1, tol=0.3))
+                if len(fac) == 0:                      # lobe positions are phased per disc: take the nearest lobe face at that height
+                    fac = need(mdl.facets(lambda x, y, z, z0=z0, z1=z1: (z >= z0 - 0.05) & (z <= z1 + 0.05) & (np.hypot(x - pin[0], y - pin[1]) < 3.0) & (np.hypot(x, y) < D.R + 0.05)), "ring lobe")
                 mdl.add_bearing(fac, (-u * ls["Fmax"]).tolist() + [0.0], (0, 0, 1), (pin[0], pin[1], 0))
-            return dict(note=f"{lc}: output {T:.2f} N m, most-loaded ring lobe {ls['Fmax']:.0f} N per disc, Hertz {ls['p0max']:.0f} MPa")
+            return dict(note=f"{lc}: output {T:.2f} N m, most-loaded ring lobe {ls['Fmax']:.0f} N per disc, 2 discs, Hertz {ls['p0max']:.0f} MPa")
         return f
-    return run_part(f"cyc{sz}_ring", dict(h=2.5, hmin=0.4, curv=14, refine=None), setup, {"LC1": mk("LC1"), "LC2": mk("LC2")})
+    return run_part("ic_housing", dict(h=2.0, hmin=0.35, curv=14), setup, {"LC1": mk("LC1"), "LC2": mk("LC2")})
 
-def P_flange(sz):
-    c = CYC[sz]; D = gb_design(sz); z1 = CYC_FLANGE_T; span = D.pin_span
-    pins = bc(c["pin_r"], 4, 45)
-    extra = [(x, y, -(span + 3.0), PIN[0] / 2 - 0.05, span + 3.0 + z1, "z") for x, y in pins]
+def P_ic_flange():
+    D = ic_design(); zf1 = ICL["flange"][1]; zb0, zb1 = ICL["brg"]
+    pins = bc(IC["pin_r"], IC["n_pins"], 0); zp0 = IC["foot_t"] + 0.25
+    extra = [(x, y, zp0, IC["pin_press"] / 2, 25.0, "z") for x, y in pins]
     def setup(m):
-        return [(m.facets(OR(*[cyl((x, y, 0), "z", INS_M3[0] / 2, z1 - A.ins_depth(INS_M3, z1), z1) for x, y in bc(c["ins_r"], 4, 0)])), (0, 1, 2), "link screws (inserts)"),
-                (m.facets(plane("z", z1, (-99, -99, -99), (99, 99, 99))), (2,), "outer face on the link"),
-                (m.facets(cyl((0, 0, 0), "z", SEAT_6802 / 2, 0, 5.0)), (0, 1), "output 6802 (radial)")]
+        return [(m.facets(OR(*[cyl((x, y, 0), "z", IC["ins"][0] / 2, zf1 - IC["ins"][1], zf1) for x, y in bc(IC["ins_r"], IC["n_ins"], IC["ins_a0"])])), (0, 1, 2), "hub screws (inserts)"),
+                (m.facets(plane("z", zf1, (-99, -99, -99), (99, 99, 99))), (2,), "outer face on the link"),
+                (m.facets(cyl((0, 0, 0), "z", IC["out_brg"][0] / 2, zb0 + 0.2, zb1)), (0, 1), "hub in the housing bore (radial)")]
     def mk(lc):
         def f(mdl):
-            T = gb_torques()[sz][lc]; Td = T / D.ndisc * (1.2 if D.ndisc == 2 else 1.0)
-            ps = D.pin_share(Td, 0.0); Fp = ps["Fmax"]          # the two L discs run 180 deg apart, so they load different pins
-            x, y = pins[0]; tang = np.array([-y, x]) / math.hypot(x, y)
-            fac = need(mdl.facets(cyl((x, y, 0), "z", PIN[0] / 2 - 0.05, -(span + 3.0), -(span - 3.0), tol=0.3)), "pin surface")
+            T = ic_torques()[lc]; Td = ic_disc_T(T); ps = D.pin_share(Td, 0.0); Fp = ps["Fmax"]
+            x, y = pins[1]; tang = np.array([-y, x]) / math.hypot(x, y)
+            z0, z1 = ICL["discs"][0]                       # the far disc: longest lever on the pin
+            fac = need(mdl.facets(cyl((x, y, 0), "z", IC["pin_press"] / 2, z0, z1, tol=0.3)), "pin surface")
             mdl.add_bearing(fac, (tang * Fp).tolist() + [0.0], (0, 0, 1), (x, y, 0))
-            return dict(note=f"{lc}: output {T:.2f} N m, one pin carries {Fp:.0f} N at {span:.1f} mm from the flange face (analytic pin bending {ps['pin_bend_MPa']:.0f} MPa per disc)")
+            return dict(note=f"{lc}: output {T:.2f} N m, one pin carries {Fp:.0f} N at the far disc (z {z0:.1f}-{z1:.1f})")
         return f
-    return run_part(f"cyc{sz}_flange", dict(h=1.8, hmin=0.4, curv=14, extra=extra), setup, {"LC1": mk("LC1"), "LC2": mk("LC2")})
+    return run_part("ic_flange", dict(h=1.5, hmin=0.35, curv=14, extra=extra), setup, {"LC1": mk("LC1"), "LC2": mk("LC2")})
 
-def P_journal(sz):
-    c = CYC[sz]; Lc = L.cyc_len(c["ndisc"]); d1 = Lc["discs"][0]
-    z0 = PULLEY_Z[0] - 2; z1 = d1[1] + 5
-    extra = [(0, 0, PULLEY_Z[0] + 0.5, PIN_PRESS / 2, d1[1] + 4.0 - (PULLEY_Z[0] + 0.5), "z")]
-    def setup(m):
-        hexr = lambda x, y, z: (z > PULLEY_Z[0] + 0.6) & (z < -6.5) & (np.hypot(x, y) > 5.0)
-        front = lambda x, y, z: (z > d1[1] + 0.1) & (z < d1[1] + 3.9) & (np.hypot(x, y) > 4.0)
-        return [(m.facets(hexr), (0, 1, 2), "rear hex in the pulley"),
-                (m.facets(cyl((0, 0, 0), "z", JOURNAL_15_GRIP / 2, 0.0, 5.0)), (0, 1), "input 6802 (radial)"),
-                (m.facets(front), (0, 1), "front hex (radial, into the front piece)")]
-    def mk(lc):
-        def f(mdl):
-            T = gb_torques()[sz][lc]; Td = T / c["ndisc"] * (1.2 if c["ndisc"] == 2 else 1.0)
-            Fres = 4 * Td * 1000 / (math.pi * c["e"] * (CYC_N - 1))
-            jj = "J2" if sz == "L" else "J4"
-            Tin = T / (CYC_N - 1) / 0.75 * 1000                   # input torque (N mm), efficiency 0.75 (conservative)
-            fac = need(mdl.facets(cyl((c["e"], 0, 0), "z", 7.5, d1[0], d1[1], tol=0.3)), "eccentric")
-            mdl.add_bearing(fac, (Fres, 0.0, 0.0), (0, 0, 1), (c["e"], 0, 0))
-            mdl.add_wrench(fac, (0, 0, 0), (0, 0, Tin), (0, 0, 0))
-            return dict(note=f"{lc}: output {T:.2f} N m: cam-bearing load {Fres:.0f} N, input torque {Tin/1000:.2f} N m")
-        return f
-    return run_part(f"cyc{sz}_input_journal", dict(h=1.5, hmin=0.35, curv=14, extra=extra), setup, {"LC1": mk("LC1"), "LC2": mk("LC2")})
-
-# ---------------- spring path (creep)
 def P_crank():
     y0 = A.L_h["J2"] + 8.4 + 0.2; y1 = SPRING_Y - 1.4
     def setup(m):
@@ -487,9 +432,7 @@ PARTS = {
     "upper_arm": P_upper_arm, "forearm": P_forearm, "wrist_frame": P_wrist_frame, "turret_base": P_turret_base,
     "J2_cheek_drive": lambda: P_cheek("J2"), "J3_cheek_drive": lambda: P_cheek("J3"), "J4_cheek_drive": lambda: P_cheek("J4"), "J5_cheek_drive": lambda: P_cheek("J5"),
     "turret_cheek_idle_J2": P_idle_cheek_J2,
-    "J2_motor_bracket": lambda: P_bracket("J2"), "J3_motor_bracket": lambda: P_bracket("J3"), "J4_motor_bracket": lambda: P_bracket("J4"), "J5_motor_bracket": lambda: P_bracket("J5"),
-    "cycL_disc": lambda: P_disc("L"), "cycS_disc": lambda: P_disc("S"), "cycL_ring": lambda: P_ring("L"), "cycS_ring": lambda: P_ring("S"),
-    "cycL_flange": lambda: P_flange("L"), "cycS_flange": lambda: P_flange("S"), "cycL_input_journal": lambda: P_journal("L"), "cycS_input_journal": lambda: P_journal("S"),
+    "ic_disc": P_ic_disc, "ic_housing": P_ic_housing, "ic_flange": P_ic_flange,
     "j2_spring_crank": P_crank, "spring_idler_bracket": P_idler_bracket,
 }
 

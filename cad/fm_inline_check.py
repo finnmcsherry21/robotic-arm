@@ -9,6 +9,7 @@ import fm_gearbox_opt as GO
 from fm_gearbox_check import cyc_analytic, curvature, sample_wire, bottom_face, fit_circle, hausdorff
 from OCP.BRepExtrema import BRepExtrema_DistShapeShape
 VARIANT = "IC3" if "--short" in sys.argv else "IC"
+import fm_params as _FP; assert IC.IC["N"] == _FP.IC_N, "fm_params.IC_N out of step with the generator"
 c = getattr(IC, VARIANT); R, rp, e, N, clr = c["R"], c["rp"], c["e"], c["N"], c["clr"]; Z = N - 1
 QUICK = "--quick" in sys.argv
 res = dict(variant=VARIANT, params={k: v for k, v in c.items()}, ratio=Z, layout=IC.z_layout(c))
@@ -101,15 +102,19 @@ res["clash"]["pass"] = bool(not res["clash"]["real"] and all(v >= 0.15 - 1e-3 fo
 res["fits"] = {
     "6700 in disc (grip, outer ring turns with disc)": dict(seat=c["seat_cam"], part=c["cam_brg"][1], fit=c["seat_cam"] - c["cam_brg"][1]),
     "6700 on cam (eccentric)": dict(seat=c["cam_brg"][0], part=c["cam_brg"][0], fit=0.0, note="line-to-line; PETG cam, coupon has no step: sand/ream if tight"),
-    "6706 in housing (snug)": dict(seat=c["seat_out"], part=c["out_brg"][1], fit=c["seat_out"] - c["out_brg"][1]),
-    "6706 on flange hub": dict(seat=c["out_brg"][0], part=c["out_brg"][0], fit=0.0),
+    "flange hub in plain bore (greased)": dict(seat=c["bush_d"], part=c["out_brg"][0], fit=c["bush_d"] - c["out_brg"][0]),
+    "option: 6706 in housing_6706 / on hub": dict(seat=c["seat_out"], part=c["out_brg"][1], fit=c["seat_out"] - c["out_brg"][1]),
     "3 mm pin in flange (press)": dict(seat=c["pin_press"], part=c["pin_d"], fit=c["pin_press"] - c["pin_d"], note="coupon 2.88/2.92/2.96"),
+    "snug disc option (lobe clearance)": dict(seat=0.10, part=0.0, fit=0.10, note="lost motion see snug_lost_motion"),
     "3 mm pin in disc hole": dict(seat=c["pin_d"] + 2 * e + 2 * c["pin_clr"], part=c["pin_d"] + 2 * e, fit=2 * c["pin_clr"]),
     "cam bore on 5 mm D shaft": dict(seat=c["cam_bore"], part=5.0, fit=c["cam_bore"] - 5.0, note="coupon 5.00/5.05/5.10"),
     "motor boss pilot": dict(seat=c["boss"][0], part=22.0, fit=c["boss"][0] - 22.0),
 }
 L = IC.z_layout(c)
 res["envelope"] = dict(OD=c["OD"], nema_square=42.3, height_above_motor_face=L["flange"][1], mass_g_printed=None)
+ds = D3(R=R, rp=rp, e=e, N=N, clr=0.10, t=c["t"], ndisc=c["ndisc"], pin_r=c["pin_r"], pin_d=c["pin_d"], pin_clr=c["pin_clr"],
+         n_pins=c["n_pins"], pin_span=dz.pin_span, name="snug")
+res["snug_lost_motion_arcmin_total"] = ds.lost_motion()["lobes"] + ds.lost_motion()["pins"]
 res["pass"] = bool(res["profile"]["pass"] and res["kinematics"]["pass_"] and res["clash"]["pass"])
 out = os.path.join(HERE, "..", "docs", "verification", "inline_gearbox%s.json" % ("_3disc" if VARIANT == "IC3" else ""))
 json.dump(res, open(out, "w"), indent=1, default=float)

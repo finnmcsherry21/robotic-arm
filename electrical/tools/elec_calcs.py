@@ -29,9 +29,9 @@ SRC = {
 }
 
 # ---------------------------------------------------------------- inputs
-ITRIP = 1.20                    # A peak per phase, chosen in CP2 (all five drivers)
-RATED = {"17HS16-2004S": 2.00, "17HS13-1334S": 1.33}   # A/phase, motor datasheets
-MOTOR = {"J1": "17HS16-2004S", "J2": "17HS16-2004S", "J3": "17HS16-2004S", "J4": "17HS13-1334S", "J5": "17HS13-1334S"}
+ITRIP = 1.20                    # A peak per phase, CP2 baseline. CP6 per joint: J1/J2 1.20, J3 1.50, J4/J5 1.00 (cad/fm_dynamics.I_SET_J; docs/commissioning.md step 7)
+RATED = {"17HS16-2004S": 2.00, "17HS13-1334S": 1.33, "17HS08-1004S": 1.00}   # A/phase, motor datasheets
+MOTOR = {"J1": "17HS16-2004S", "J2": "17HS16-2004S", "J3": "17HS16-2004S", "J4": "17HS08-1004S", "J5": "17HS08-1004S"}   # CP6: J4/J5 17HS08
 RS = {"R050": 0.050, "R068": 0.068, "R100": 0.100, "R200": 0.200}
 OHM_PER_M_24AWG = 0.08422       # AWG table, annealed copper at 20 C
 PSU_V, PSU_TOL = 24.0, 0.03     # GST120A24: 24 V, +/-3 % voltage tolerance

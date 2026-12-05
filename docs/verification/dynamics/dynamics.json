@@ -13,67 +13,75 @@
    "J3": 60.0,
    "J4": 90.0,
    "J5": 90.0
+  },
+  "steps_per_deg": {
+   "J1": 53.333333333333336,
+   "J2": 177.77777777777777,
+   "J3": 177.77777777777777,
+   "J4": 177.77777777777777,
+   "J5": 177.77777777777777
+  },
+  "i_set": {
+   "J1": 1.2,
+   "J2": 1.2,
+   "J3": 1.5,
+   "J4": 1.0,
+   "J5": 1.0
   }
  },
  "ratio": {
   "J1": 6.0,
-  "J2": 125.0,
-  "J3": 75.0,
-  "J4": 50.0,
-  "J5": 37.5
+  "J2": 20.0,
+  "J3": 20.0,
+  "J4": 20.0,
+  "J5": 20.0
  },
  "armature": {
   "J1": 0.00020048400000000001,
-  "J2": 0.09345187244846807,
-  "J3": 0.032377362669321466,
-  "J4": 0.009580867934680782,
-  "J5": 0.005459639854332591
+  "J2": 0.002208,
+  "J3": 0.002208,
+  "J4": 0.000848,
+  "J5": 0.000848
  },
  "margin_required": 1.5,
+ "payload_kg": 0.226796185,
+ "design_case": "grease (the build notes require greased gearboxes); dry shown for reference",
  "eta": {
   "J2": {
    "grease": [
     [
      0.5,
-     0.585
+     0.564
     ],
     [
      1.0,
-     0.662
+     0.657
     ],
     [
      2.0,
-     0.708
+     0.715
     ],
     [
-     4.0,
-     0.732
-    ],
-    [
-     8.0,
-     0.744
+     3.0,
+     0.735
     ]
    ],
    "dry": [
     [
      0.5,
-     0.483
+     0.47
     ],
     [
      1.0,
-     0.534
+     0.531
     ],
     [
      2.0,
-     0.563
+     0.566
     ],
     [
-     4.0,
+     3.0,
      0.578
-    ],
-    [
-     8.0,
-     0.583
     ]
    ]
   },
@@ -81,45 +89,37 @@
    "grease": [
     [
      0.5,
-     0.585
+     0.564
     ],
     [
      1.0,
-     0.662
+     0.657
     ],
     [
      2.0,
-     0.708
+     0.715
     ],
     [
-     4.0,
-     0.732
-    ],
-    [
-     8.0,
-     0.744
+     3.0,
+     0.735
     ]
    ],
    "dry": [
     [
      0.5,
-     0.483
+     0.47
     ],
     [
      1.0,
-     0.534
+     0.531
     ],
     [
      2.0,
-     0.563
+     0.566
     ],
     [
-     4.0,
+     3.0,
      0.578
-    ],
-    [
-     8.0,
-     0.583
     ]
    ]
   },
@@ -127,45 +127,37 @@
    "grease": [
     [
      0.5,
-     0.635
+     0.564
     ],
     [
      1.0,
-     0.693
+     0.657
     ],
     [
      2.0,
-     0.726
+     0.715
     ],
     [
-     4.0,
-     0.741
-    ],
-    [
-     8.0,
-     0.747
+     3.0,
+     0.735
     ]
    ],
    "dry": [
     [
      0.5,
-     0.519
+     0.47
     ],
     [
      1.0,
-     0.557
+     0.531
     ],
     [
      2.0,
-     0.576
+     0.566
     ],
     [
-     4.0,
-     0.584
-    ],
-    [
-     8.0,
-     0.586
+     3.0,
+     0.578
     ]
    ]
   },
@@ -173,216 +165,124 @@
    "grease": [
     [
      0.5,
-     0.635
+     0.564
     ],
     [
      1.0,
-     0.693
+     0.657
     ],
     [
      2.0,
-     0.726
+     0.715
     ],
     [
-     4.0,
-     0.741
-    ],
-    [
-     8.0,
-     0.747
+     3.0,
+     0.735
     ]
    ],
    "dry": [
     [
      0.5,
-     0.519
+     0.47
     ],
     [
      1.0,
-     0.557
+     0.531
     ],
     [
      2.0,
-     0.576
+     0.566
     ],
     [
-     4.0,
-     0.584
-    ],
-    [
-     8.0,
-     0.586
+     3.0,
+     0.578
     ]
    ]
   }
  },
  "cases": {
-  "2lb_dry": {
+  "0.5lb_grease": {
    "J1": {
-    "tau_max": 0.5344,
-    "demand_max": 0.0957,
-    "ratio_max": 0.5011,
+    "tau_max": 0.409,
+    "demand_max": 0.0732,
+    "ratio_max": 0.3835,
     "w_motor_max": 30.0,
     "step_rate_max": 1600.0,
-    "margin": 1.9955
+    "margin": 2.6077
    },
    "J2": {
-    "tau_max": 7.3553,
-    "demand_max": 0.1011,
-    "ratio_max": 0.5293,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 1.8892
+    "tau_max": 1.9087,
+    "demand_max": 0.1345,
+    "ratio_max": 0.7046,
+    "w_motor_max": 60.0,
+    "step_rate_max": 3200.0,
+    "margin": 1.4192
    },
    "J3": {
-    "tau_max": 4.72,
-    "demand_max": 0.1088,
-    "ratio_max": 0.5697,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 1.7554
+    "tau_max": 2.3408,
+    "demand_max": 0.1622,
+    "ratio_max": 0.6795,
+    "w_motor_max": 100.0,
+    "step_rate_max": 5333.3333,
+    "margin": 1.4717
    },
    "J4": {
-    "tau_max": 2.2227,
-    "demand_max": 0.077,
-    "ratio_max": 0.5486,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 1.8227
+    "tau_max": 0.8763,
+    "demand_max": 0.0691,
+    "ratio_max": 0.6106,
+    "w_motor_max": 150.0,
+    "step_rate_max": 8000.0,
+    "margin": 1.6378
    },
    "J5": {
-    "tau_max": 0.9654,
-    "demand_max": 0.0465,
-    "ratio_max": 0.331,
-    "w_motor_max": 281.25,
-    "step_rate_max": 7500.0,
-    "margin": 3.0214
+    "tau_max": 0.3442,
+    "demand_max": 0.0354,
+    "ratio_max": 0.3125,
+    "w_motor_max": 150.0,
+    "step_rate_max": 8000.0,
+    "margin": 3.2001
    }
   },
-  "2lb_grease": {
+  "0.5lb_dry": {
    "J1": {
-    "tau_max": 0.5344,
-    "demand_max": 0.0957,
-    "ratio_max": 0.5011,
+    "tau_max": 0.409,
+    "demand_max": 0.0732,
+    "ratio_max": 0.3835,
     "w_motor_max": 30.0,
     "step_rate_max": 1600.0,
-    "margin": 1.9955
+    "margin": 2.6077
    },
    "J2": {
-    "tau_max": 7.3553,
-    "demand_max": 0.0793,
-    "ratio_max": 0.4155,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 2.407
+    "tau_max": 1.9087,
+    "demand_max": 0.1695,
+    "ratio_max": 0.8877,
+    "w_motor_max": 60.0,
+    "step_rate_max": 3200.0,
+    "margin": 1.1265
    },
    "J3": {
-    "tau_max": 4.72,
-    "demand_max": 0.0857,
-    "ratio_max": 0.4488,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 2.2281
+    "tau_max": 2.3408,
+    "demand_max": 0.2052,
+    "ratio_max": 0.86,
+    "w_motor_max": 100.0,
+    "step_rate_max": 5333.3333,
+    "margin": 1.1628
    },
    "J4": {
-    "tau_max": 2.2227,
-    "demand_max": 0.0611,
-    "ratio_max": 0.4352,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 2.2976
+    "tau_max": 0.8763,
+    "demand_max": 0.0849,
+    "ratio_max": 0.7504,
+    "w_motor_max": 150.0,
+    "step_rate_max": 8000.0,
+    "margin": 1.3327
    },
    "J5": {
-    "tau_max": 0.9654,
-    "demand_max": 0.0374,
-    "ratio_max": 0.2661,
-    "w_motor_max": 281.25,
-    "step_rate_max": 7500.0,
-    "margin": 3.7574
-   }
-  },
-  "0.8lb_dry": {
-   "J1": {
-    "tau_max": 0.4484,
-    "demand_max": 0.0803,
-    "ratio_max": 0.4205,
-    "w_motor_max": 30.0,
-    "step_rate_max": 1600.0,
-    "margin": 2.3784
-   },
-   "J2": {
-    "tau_max": 4.8605,
-    "demand_max": 0.0672,
-    "ratio_max": 0.3519,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 2.842
-   },
-   "J3": {
-    "tau_max": 3.1869,
-    "demand_max": 0.0743,
-    "ratio_max": 0.3892,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 2.5695
-   },
-   "J4": {
-    "tau_max": 1.3345,
-    "demand_max": 0.0474,
-    "ratio_max": 0.3376,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 2.9622
-   },
-   "J5": {
-    "tau_max": 0.4745,
-    "demand_max": 0.0247,
-    "ratio_max": 0.1759,
-    "w_motor_max": 281.25,
-    "step_rate_max": 7500.0,
-    "margin": 5.6835
-   }
-  },
-  "0.8lb_grease": {
-   "J1": {
-    "tau_max": 0.4484,
-    "demand_max": 0.0803,
-    "ratio_max": 0.4205,
-    "w_motor_max": 30.0,
-    "step_rate_max": 1600.0,
-    "margin": 2.3784
-   },
-   "J2": {
-    "tau_max": 4.8605,
-    "demand_max": 0.0529,
-    "ratio_max": 0.2772,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 3.608
-   },
-   "J3": {
-    "tau_max": 3.1869,
-    "demand_max": 0.0588,
-    "ratio_max": 0.3081,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 3.2459
-   },
-   "J4": {
-    "tau_max": 1.3345,
-    "demand_max": 0.0379,
-    "ratio_max": 0.2701,
-    "w_motor_max": 375.0,
-    "step_rate_max": 10000.0,
-    "margin": 3.7025
-   },
-   "J5": {
-    "tau_max": 0.4745,
-    "demand_max": 0.0202,
-    "ratio_max": 0.1442,
-    "w_motor_max": 281.25,
-    "step_rate_max": 7500.0,
-    "margin": 6.9355
+    "tau_max": 0.3442,
+    "demand_max": 0.0415,
+    "ratio_max": 0.3672,
+    "w_motor_max": 150.0,
+    "step_rate_max": 8000.0,
+    "margin": 2.7236
    }
   }
  },
@@ -391,65 +291,55 @@
    "vmax_step_rate": 187.5,
    "fw_vmax": 30.0,
    "fw_accel": 30.0,
-   "safe_accel_2lb_dry": 61.5,
-   "safe_accel_08lb_dry": 86.9,
-   "static_margin_2lb_dry": 1000000.0,
-   "static_margin_08lb_dry": 1000000.0,
-   "static_margin_2lb_grease": 1000000.0,
-   "margin_at_fw_2lb_dry": 2.13,
-   "margin_at_fw_08lb_dry": 2.41
+   "safe_accel_grease": 117.5,
+   "static_margin_grease": 1000000.0,
+   "static_margin_dry": 1000000.0,
+   "margin_at_fw_grease": 2.63,
+   "margin_at_fw_dry": 2.63
   },
   "J2": {
-   "vmax_step_rate": 18.0,
+   "vmax_step_rate": 56.2,
    "fw_vmax": 18.0,
    "fw_accel": 36.0,
-   "safe_accel_2lb_dry": 276.8,
-   "safe_accel_08lb_dry": 765.3,
-   "static_margin_2lb_dry": 1.97,
-   "static_margin_08lb_dry": 2.97,
-   "static_margin_2lb_grease": 2.5,
-   "margin_at_fw_2lb_dry": 1.89,
-   "margin_at_fw_08lb_dry": 2.84
+   "safe_accel_grease": 87.6,
+   "static_margin_grease": 1.75,
+   "static_margin_dry": 1.4,
+   "margin_at_fw_grease": 1.64,
+   "margin_at_fw_dry": 1.31
   },
   "J3": {
-   "vmax_step_rate": 30.0,
+   "vmax_step_rate": 56.2,
    "fw_vmax": 30.0,
    "fw_accel": 60.0,
-   "safe_accel_2lb_dry": 370.7,
-   "safe_accel_08lb_dry": 1357.9,
-   "static_margin_2lb_dry": 1.8,
-   "static_margin_08lb_dry": 2.63,
-   "static_margin_2lb_grease": 2.29,
-   "margin_at_fw_2lb_dry": 1.74,
-   "margin_at_fw_08lb_dry": 2.55
+   "safe_accel_grease": 10.0,
+   "static_margin_grease": 1.51,
+   "static_margin_dry": 1.19,
+   "margin_at_fw_grease": 1.47,
+   "margin_at_fw_dry": 1.16
   },
   "J4": {
-   "vmax_step_rate": 45.0,
+   "vmax_step_rate": 56.2,
    "fw_vmax": 45.0,
    "fw_accel": 90.0,
-   "safe_accel_2lb_dry": 737.6,
-   "safe_accel_08lb_dry": 2822.7,
-   "static_margin_2lb_dry": 1.89,
-   "static_margin_08lb_dry": 3.1,
-   "static_margin_2lb_grease": 2.38,
-   "margin_at_fw_2lb_dry": 1.83,
-   "margin_at_fw_08lb_dry": 3.0
+   "safe_accel_grease": 589.0,
+   "static_margin_grease": 1.67,
+   "static_margin_dry": 1.36,
+   "margin_at_fw_grease": 1.64,
+   "margin_at_fw_dry": 1.34
   },
   "J5": {
-   "vmax_step_rate": 60.0,
+   "vmax_step_rate": 56.2,
    "fw_vmax": 45.0,
    "fw_accel": 90.0,
-   "safe_accel_2lb_dry": 3300.5,
-   "safe_accel_08lb_dry": 5000.0,
-   "static_margin_2lb_dry": 2.73,
-   "static_margin_08lb_dry": 5.27,
-   "static_margin_2lb_grease": 3.41,
-   "margin_at_fw_2lb_dry": 2.67,
-   "margin_at_fw_08lb_dry": 5.12
+   "safe_accel_grease": 5000.0,
+   "static_margin_grease": 3.0,
+   "static_margin_dry": 2.54,
+   "margin_at_fw_grease": 2.97,
+   "margin_at_fw_dry": 2.51
   }
  },
  "pullout": {
-  "owned_nema17": [
+  "J1": [
    [
     0,
     0.1909
@@ -473,48 +363,110 @@
    [
     900,
     0.1909
-   ],
-   [
-    1200,
-    0.1074
-   ],
-   [
-    1500,
-    0.0
    ]
   ],
-  "17HS13-1334S": [
+  "J2": [
    [
     0,
-    0.1404
+    0.1909
    ],
    [
     100,
-    0.1404
+    0.1909
    ],
    [
     200,
-    0.1404
+    0.1909
    ],
    [
     375,
-    0.1404
+    0.1909
    ],
    [
     600,
-    0.1404
+    0.1909
    ],
    [
     900,
-    0.1404
+    0.1909
+   ]
+  ],
+  "J3": [
+   [
+    0,
+    0.2386
    ],
    [
-    1200,
-    0.1203
+    100,
+    0.2386
    ],
    [
-    1500,
-    0.0762
+    200,
+    0.2386
+   ],
+   [
+    375,
+    0.2386
+   ],
+   [
+    600,
+    0.2386
+   ],
+   [
+    900,
+    0.2118
+   ]
+  ],
+  "J4": [
+   [
+    0,
+    0.1131
+   ],
+   [
+    100,
+    0.1131
+   ],
+   [
+    200,
+    0.1131
+   ],
+   [
+    375,
+    0.1131
+   ],
+   [
+    600,
+    0.1131
+   ],
+   [
+    900,
+    0.1011
+   ]
+  ],
+  "J5": [
+   [
+    0,
+    0.1131
+   ],
+   [
+    100,
+    0.1131
+   ],
+   [
+    200,
+    0.1131
+   ],
+   [
+    375,
+    0.1131
+   ],
+   [
+    600,
+    0.1131
+   ],
+   [
+    900,
+    0.1011
    ]
   ]
  }

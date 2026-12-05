@@ -69,6 +69,11 @@ MOTORS = {
     "17HS13-1334S": dict(T_hold=0.22, T_hold_tag="VERIFIED", I_rated=1.33, I_tag="VERIFIED", mass=0.22,
                          mass_tag="VERIFIED", T_detent=0.010, J_rotor=35e-7, price=8.72,
                          R_phase=2.1, L_mH=2.5, length_mm=34),
+    # CP6 J4/J5 motor: StepperOnline 17HS08-1004S pancake, product page read 2026-12-05 (16 N*cm, 1.0 A, 3.7 ohm, 4.5 mH,
+    # 140 g, body 21.5 mm, shaft 20 mm with a 16.5 mm D cut, $7.99). Rotor inertia not read: ASSUMED 20 g*cm^2 (size class).
+    "17HS08-1004S": dict(T_hold=0.16, T_hold_tag="VERIFIED (product page)", I_rated=1.0, I_tag="VERIFIED", mass=0.14,
+                         mass_tag="VERIFIED", T_detent=0.008, J_rotor=20e-7, price=7.99,
+                         R_phase=3.7, L_mH=4.5, length_mm=21.5, shaft_mm=20.0),
     # Alternative stronger motor (for J2 if Finn's motors turn out weaker): 17HS19-2004S1, VERIFIED 17hs19
     "17HS19-2004S1": dict(T_hold=0.59, T_hold_tag="VERIFIED", I_rated=2.0, I_tag="VERIFIED", mass=0.39,
                           mass_tag="VERIFIED", T_detent=0.020, J_rotor=82e-7, price=9.62,

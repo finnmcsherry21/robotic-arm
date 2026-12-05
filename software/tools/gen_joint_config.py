@@ -1,7 +1,7 @@
 """Generate the joint table used by the firmware and the Python package.
 
 Single source of truth for geometry = the CAD worker's files:
-  release/cad/fm_params.py   (LIMITS, VEL, BELTS, GRIP_LIMITS)
+  release/cad/fm_params.py   (LIMITS, VEL, BELTS (J1), IC_N (inline gearbox J2-J5), GRIP_LIMITS)
   release/cad/fm_model.json  (joint axes / parents = URDF convention)
 Electrical choices (microstepping, accelerations, driver slot, pins) live in ELEC below.
 
@@ -20,20 +20,20 @@ REL = pathlib.Path(__file__).resolve().parents[2]          # release/
 CAD = REL / "cad"
 
 # ---- electrical choices (CP2, approved) -------------------------------------------
-FULL_STEPS = 200                     # 1.8 deg motors (17HS16-2004S, 17HS13-1334S datasheets)
+FULL_STEPS = 200                     # 1.8 deg motors (17HS16-2004S, 17HS08-1004S datasheets)
 ELEC = {
     #      microstep  accel deg/s^2  motor            driver slot          follow-error deg
     "J1": dict(microstep=16, accel=30.0, motor="17HS16-2004S", slot="shield X", follow_err=3.0),
-    "J2": dict(microstep=8, accel=36.0, motor="17HS16-2004S", slot="shield Y", follow_err=3.0),
-    "J3": dict(microstep=8, accel=60.0, motor="17HS16-2004S", slot="shield Z", follow_err=3.0),
-    "J4": dict(microstep=8, accel=90.0, motor="17HS13-1334S", slot="shield A (D12/D13)", follow_err=4.0),
-    "J5": dict(microstep=8, accel=90.0, motor="17HS13-1334S", slot="proto A4988 #5", follow_err=4.0),
+    "J2": dict(microstep=16, accel=36.0, motor="17HS16-2004S", slot="shield Y", follow_err=3.0),
+    "J3": dict(microstep=16, accel=60.0, motor="17HS16-2004S", slot="shield Z", follow_err=3.0),
+    "J4": dict(microstep=16, accel=90.0, motor="17HS08-1004S", slot="shield A (D12/D13)", follow_err=4.0),
+    "J5": dict(microstep=16, accel=90.0, motor="17HS08-1004S", slot="proto A4988 #5", follow_err=4.0),
 }
 SERVO = {
     "J6": dict(accel=180.0, us_center=1500, us_per_deg=500.0 / 60.0),   # MG996R ~120 deg over 1000-2000 us (doc)
     "GRIP": dict(us_closed=1000, us_open=2000),                       # calibrate with `fmarm diag servo`
 }
-CYCLOID_RATIO = 25.0   # 26-lobe ring / 25-lobe disc (fm_params CYC_N = 26)
+CYCLOID_RATIO = 20.0   # CP6 inline gearbox: 21-lobe printed ring / 20-lobe disc (fm_params IC_N = 21), on the motor shaft
 
 
 def load_params():
@@ -47,12 +47,13 @@ def build():
     P = load_params()
     model = json.loads((CAD / "fm_model.json").read_text())
     jdef = {j["name"]: j for j in model["joints"]}
-    assert P.CYC_N - 1 == CYCLOID_RATIO, "cycloid ratio changed in CAD; update CYCLOID_RATIO"
+    assert P.IC_N - 1 == CYCLOID_RATIO, "inline gearbox ratio changed in CAD; update CYCLOID_RATIO"
     joints = []
     for name in ["J1", "J2", "J3", "J4", "J5"]:
-        L, z1, z2 = P.BELTS[name]
-        belt = z2 / z1
-        ratio = belt * (1.0 if name == "J1" else CYCLOID_RATIO)   # J1: belt only (CP2)
+        if name == "J1":
+            L, z1, z2 = P.BELTS[name]; ratio = z2 / z1; belt = f"GT2 {z1}T->{z2}T, {L} mm loop"   # J1: belt only (CP2)
+        else:
+            ratio = CYCLOID_RATIO; belt = "none (20:1 inline cycloid on the motor face)"
         e = ELEC[name]
         spd = FULL_STEPS * e["microstep"] * ratio / 360.0           # motor microsteps per output degree
         vmax = float(P.VEL[name])
@@ -60,7 +61,7 @@ def build():
             name=name, kind="stepper", axis=jdef[name]["axis"], parent=jdef[name]["parent"],
             child=jdef[name]["child"], lower_deg=float(P.LIMITS[name][0]), upper_deg=float(P.LIMITS[name][1]),
             zero="CAD zero pose (arm straight up)", positive="right-hand rule about 'axis' (URDF)",
-            belt=f"GT2 {z1}T->{z2}T, {L} mm loop", ratio=ratio, microstep=e["microstep"],
+            belt=belt, ratio=ratio, microstep=e["microstep"],
             steps_per_deg=spd, vmax_deg_s=vmax, accel_deg_s2=e["accel"],
             step_rate_max_hz=spd * vmax, motor_rpm_max=vmax * ratio / 6.0,
             motor=e["motor"], driver_slot=e["slot"], follow_err_deg=e["follow_err"],

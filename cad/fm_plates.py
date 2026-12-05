@@ -7,7 +7,7 @@ BED, GAP = 256.0 - 10.0, 5.0          # 5 mm edge margin each side
 rows = json.load(open(os.path.join(PR, "print_table.json")))
 items = []
 for r in rows:
-    if r["part"].startswith("calibration_coupon") or r["part"] == "pulley_30T_J5": continue   # own first plates
+    if r["part"].startswith("calibration_coupon"): continue   # own first plates
     mats = ["PLA", "PETG"] if r["material"] == "PLA/PETG" else [r["material"]]
     for m in mats:
         for k in range(int(r["qty"])):
@@ -31,9 +31,9 @@ for key in sorted({(i["mat"], i["prof"]) for i in items}):
     plates += open_plates
 md = ["# Plate list\n", "Plates are 256 x 256 mm (P2S and A1). Each plate is one material and one profile, so one preset per plate. The packing is a simple estimate; Bambu Studio's Arrange (A key) usually fits more.\n",
       "| Plate | Material | Profile (preset) | Parts |", "|---|---|---|---|",
-      "| 1 | PLA | STRONG (FM_STRONG) | FM_calibration_coupon + FM_calibration_coupon_6807 (print first) |",
-      "| 2 | PETG | STRONG (FM_STRONG) | FM_calibration_coupon + FM_calibration_coupon_6807 (print first) |",
-      "| 3 | PLA | PULLEY (FM_PULLEY) | FM_pulley_30T_J5 alone: belt-fit test before the other pulleys |"]
+      "| 1 | PLA | STRONG (FM_STRONG) | FM_calibration_coupon_inline (print first: gearbox fits) + FM_calibration_coupon + FM_calibration_coupon_6807 |",
+      "| 2 | PETG | STRONG (FM_STRONG) | FM_calibration_coupon + FM_calibration_coupon_6807 (PETG fits: cam bore, flange) |",
+      "| 3 | PLA + PETG | SOLID | one test gearbox: 1 FM_ic_housing, 4 FM_ic_disc, 1 FM_ic_cam (PETG), 1 FM_ic_flange (PETG); build it on a motor before printing the other three |"]
 n = 4
 for p in plates:
     from collections import Counter

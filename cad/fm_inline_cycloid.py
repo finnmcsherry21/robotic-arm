@@ -5,9 +5,10 @@ motor square), 20:1. Parts (motor face at z = 0, output toward +z):
   ic_housing   printed, PLA: square foot that matches the motor face + round housing with 21 printed ring lobes
   ic_cam       printed, PETG: four eccentrics (0/180/180/0 deg) on the motor's 5 mm D shaft (press + D flat)
   ic_disc x4   printed, PLA, 100 % infill: cycloid discs (20 lobes), each on a 6700ZZ (10x15x4); discs 2 and 3 go on turned 45 deg
-  ic_flange    printed, PLA: output flange, 8 steel 3x25 output pins pressed in, rides in a 6706 (30x37x4) thin bearing,
+  ic_flange    printed, PETG: output flange, 8 steel 3x25 output pins pressed in; its hub runs in a greased printed bore
+               (or a 6706 30x37x4 thin bearing with ic_housing_6706),
                6 M3x4 inserts on top for the next part (the six screws on top, as in the reference)
-Bought: 4x 6700ZZ, 1x 6706-2RS, 8x 3x25 dowel pins per gearbox (pins stand 1 mm proud of the flange as dowels into the next part); 4x M3x8 motor screws (owned).
+Bought: 4x 6700ZZ, 8x 3x25 dowel pins per gearbox (pins stand 1 mm proud of the flange as dowels into the next part); 4x M3x8 motor screws (owned).
 Design choices (CP6 sizing, docs/verification/INLINE_GEARBOX.md): printed ring lobes, not steel rollers, because a steel roller
 on a printed disc raises the contact stress (stiffer pair) and halves the lobe capacity in the Hertz model; steel only where
 bending matters (output pins)."""
@@ -23,12 +24,16 @@ IC = dict(
     mount_t=7.7, neck_r=18.8,                         # link plate (7.3 + 2x0.2 gaps) clamped on the foot by the 4 motor screws (owned M3x16: 4.1 mm into the motor); housing necks to r 18.8 there
     ndisc=4, phases=(0.0, 180.0, 180.0, 0.0), t=4.0, gap=0.3, z_disc0=4.4,   # 4 discs a-b-b-a (balanced, no rocking couple); one disc part
     cam_brg=(10.0, 15.0, 4.0), seat_cam=14.95,         # 6700ZZ, grip seat in the disc (outer ring turns with the disc)
-    out_brg=(30.0, 37.0, 4.0), seat_out=37.05,         # 6706 thin section, snug seat in the housing
+    out_brg=(30.0, 37.0, 4.0), seat_out=37.05,         # output support zone 30 x 37 x 4 (6706 envelope)
+    plain=True, bush_d=30.3,                           # CP6 cost cut: flange hub (PETG) runs in a 30.3 printed bore, greased (0.15 gap).
+                                                       # plain=False: drop-in 6706 in a 37.05 seat (+$16.14 for 4), same flange
     pin_d=3.0, pin_len=25.0, pin_r=11.0, n_pins=8, pin_clr=0.05, pin_press=2.92,
     shaft=5.0, shaft_flat=4.5, cam_bore=5.05,
     motor_hole=31.0, m3_clr=3.4, slot_r=18.0, slot_w=6.4,
-    ins=(4.0, 5.0), n_ins=6, ins_r=16.0,
+    ins=(4.0, 5.0), n_ins=6, ins_a0=30.0, ins_r=16.0,
 )
+IC_6706 = dict(IC, plain=False)                             # upgrade: ball-bearing output
+IC_SNUG = dict(IC, clr=0.10)                                # selective fit: disc 0.06 mm fuller (use only if it turns freely in the coupon sector)
 IC3 = dict(IC, ndisc=3, phases=(0.0, 120.0, 240.0))   # short variant: 3 discs at 120 deg (3 different disc parts), 4.3 mm lower, 18 % less torque
 RATIO = IC["N"] - 1
 
@@ -43,14 +48,16 @@ def housing(c=IC):
     L = z_layout(c); zt = L["housing_top"]; s = c["foot"] / 2
     foot = box(-s, s, -s, s, 0, c["foot_t"]).edges("|Z").chamfer(3.0)
     zn = c["foot_t"] + c["mount_t"]
-    h = foot.union(cylz(c["neck_r"], 0, zn + 0.01)).union(cylz(c["OD"] / 2, zn, zt))
+    cone = cq.Solid.makeCone(c["neck_r"], c["OD"] / 2, c["OD"] / 2 - c["neck_r"], cq.Vector(0, 0, zn), cq.Vector(0, 0, 1))
+    h = foot.union(cylz(c["neck_r"], 0, zn + 0.01)).union(cq.Workplane("XY").add(cone))      # 45 deg step from the neck: no overhang
+    h = h.union(cylz(c["OD"] / 2, zn + c["OD"] / 2 - c["neck_r"] - 0.01, zt))
     h = h.cut(cylz(c["boss"][0] / 2, -0.1, c["boss"][1]))                       # motor pilot
     h = h.cut(cylz(6.2, -0.1, c["foot_t"] + 0.1))                               # cam passes the floor
     h = h.cut(cylz(c["R"], c["foot_t"], L["brg"][0] + 0.01))                    # lobe chamber
     for k in range(c["N"]):
         a = 2 * math.pi * k / c["N"]
         h = h.union(cylz(c["rp"], c["foot_t"], L["brg"][0], c["R"] * math.cos(a), c["R"] * math.sin(a)))
-    h = h.cut(cylz(c["seat_out"] / 2, L["brg"][0], zt + 0.1))                  # 6706 seat
+    h = h.cut(cylz((c["bush_d"] if c["plain"] else c["seat_out"]) / 2, L["brg"][0], zt + 0.1))   # plain bore or 6706 seat
     p = c["motor_hole"] / 2
     for (x, y) in ((p, p), (-p, p), (-p, -p), (p, -p)):
         h = h.cut(cylz(c["m3_clr"] / 2, -0.1, c["foot_t"] + 0.1, x, y))
@@ -92,11 +99,12 @@ def cam(c=IC):
 def flange(c=IC):
     L = z_layout(c); zb0, zb1 = L["brg"]; zf1 = L["flange"][1]
     f = cylz(c["out_brg"][0] / 2, zb0 + 0.2, zb1)                                # hub in the 6706 bore (0.2 above the ring lobes' ends)
-    f = f.union(cylz(16.0, zb1, zb1 + GAP_TOP)).union(cylz(c["OD"] / 2 - 0.75, zb1 + GAP_TOP, zf1))   # step on the inner race + plate
+    step_r = c["out_brg"][0] / 2 if c["plain"] else 16.0                        # 6706 option: step on the inner race; plain bore: none
+    f = f.union(cylz(step_r, zb1, zb1 + GAP_TOP)).union(cylz(c["OD"] / 2 - 0.75, zb1 + GAP_TOP, zf1))   # (+ plate)
     f = f.cut(cylz(3.5, zb0 - 1, zf1 + 1))                                       # motor shaft tip clearance
     for (x, y) in bolt_circle(c["pin_r"], c["n_pins"], 0):
         f = f.cut(cylz(c["pin_press"] / 2, zb0 - 1, zf1 + 1, x, y))
-    for (x, y) in bolt_circle(c["ins_r"], c["n_ins"], 30):
+    for (x, y) in bolt_circle(c["ins_r"], c["n_ins"], c["ins_a0"]):
         f = f.cut(cylz(c["ins"][0] / 2, zf1 - c["ins"][1], zf1 + 1, x, y))
     return f
 
@@ -114,7 +122,8 @@ def assembly(theta_deg=0.0, c=IC):
         out[f"ic_disc_{i}"] = disc(i, c).rotate((0, 0, 0), (0, 0, 1), rot_out).translate((cx, cy, a0))
         out[f"Bearing_6700_{i}"] = bearing(*c["cam_brg"], a0).translate((cx, cy, 0))
     out["ic_flange"] = flange(c).rotate((0, 0, 0), (0, 0, 1), rot_out)
-    out["Bearing_6706"] = bearing(*c["out_brg"], L["brg"][0])
+    if not c["plain"]:
+        out["Bearing_6706"] = bearing(*c["out_brg"], L["brg"][0])
     for k, (x, y) in enumerate(bolt_circle(c["pin_r"], c["n_pins"], 0)):
         p = cylz(c["pin_d"] / 2, c["foot_t"] + 0.25, c["foot_t"] + 0.25 + c["pin_len"], x, y)   # 3x25: 1 mm proud of the flange = dowels into the next part
         out[f"Pin_3x25_{k}"] = p.rotate((0, 0, 0), (0, 0, 1), rot_out)
@@ -162,7 +171,8 @@ def export_actuator(path, model="17HS16-2004S"):
     a.save(path, exportType="STEP")
 
 # disc b (cam at 180 deg) is disc a turned 45 deg: lobes move 45 = 2.5 lobes = -9 deg mod 18, the 8 pin holes land on themselves.
-PARTS = {"ic_housing": housing, "ic_cam": cam, "ic_disc": lambda: disc(0), "ic_flange": flange, "ic_coupon": coupon}
+PARTS = {"ic_housing": housing, "ic_cam": cam, "ic_disc": lambda: disc(0), "ic_flange": flange, "ic_coupon": coupon,
+         "ic_housing_6706": lambda: housing(IC_6706), "ic_disc_snug": lambda: disc(0, IC_SNUG)}
 
 if __name__ == "__main__":
     import fm_build as B

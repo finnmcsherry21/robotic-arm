@@ -1,7 +1,7 @@
-"""FM-6 CP5 dynamics: MuJoCo model built from urdf/fm6.urdf (masses, inertias, joints) plus
+"""FM-6 CP6 dynamics (inline 20:1 cycloid on every J2-J5 motor face, no belts on J2-J5): MuJoCo model built from urdf/fm6.urdf (masses, inertias, joints) plus
   - reflected motor-rotor and pulley inertia through each reduction (MuJoCo 'armature'),
   - payload at the TCP, J2 counterbalance spring torque,
-  - stepper pull-out torque vs speed (24 V, A4988 at 1.2 A peak, sqrt(2) convention),
+  - stepper pull-out torque vs speed (24 V, A4988 peak current per joint I_SET, sqrt(2) convention),
   - gearbox friction/efficiency (from fm_gearbox_friction.py),
 and static joint wrenches for the FEA load cases.
     python fm_dynamics.py   -> ../docs/verification/dynamics/*.json + plots
@@ -18,13 +18,15 @@ from fm_params import BELTS, CYC, SPRING_K_EACH, SPRING_N, SPRING_B, SPRING_A, J
 G = 9.81
 LB = 0.45359237
 JOINTS = ("J1", "J2", "J3", "J4", "J5", "J6")
-CYC_RATIO = 25.0
-RATIO = {"J1": BELTS["J1"][2] / BELTS["J1"][1]}
+import fm_inline_cycloid as ICM
+CYC_RATIO = float(ICM.IC["N"] - 1)                               # 20:1 inline gearbox, motor shaft straight into the cam
+RATIO = {"J1": BELTS["J1"][2] / BELTS["J1"][1]}                  # J1 keeps its 20T->120T belt (motor in the base drum, turret on 6807s)
 for j in ("J2", "J3", "J4", "J5"):
-    RATIO[j] = BELTS[j][2] / BELTS[j][1] * CYC_RATIO
-MOTOR = {"J1": "owned_nema17", "J2": "owned_nema17", "J3": "owned_nema17", "J4": "17HS13-1334S", "J5": "17HS13-1334S"}
-MICROSTEP = {"J1": 16, "J2": 8, "J3": 8, "J4": 8, "J5": 8}     # from firmware joint_config.h steps/deg
+    RATIO[j] = CYC_RATIO
+MOTOR = {"J1": "owned_nema17", "J2": "owned_nema17", "J3": "owned_nema17", "J4": "17HS08-1004S", "J5": "17HS08-1004S"}
+MICROSTEP = {"J1": 16, "J2": 16, "J3": 16, "J4": 16, "J5": 16}  # firmware joint_config.h
 STEP_RATE_MAX = 10000.0                                          # JC_MAX_STEP_RATE_HZ
+I_SET_J = {"J1": 1.2, "J2": 1.2, "J3": 1.5, "J4": 1.0, "J5": 1.0}   # A4988 peak. J3 1.5 A (Tj ~113 C with heat sink + base fan; stall output 3.44 < 3.47 lobe rating); J2 rides on 6 springs
 I_SET = 1.2
 V_BUS = 24.0
 NP = 50                                                          # rotor pole pairs (1.8 deg hybrid stepper)
@@ -37,24 +39,25 @@ def printed_pulley_J(z):                        # printed GT2 pulley, PLA ~40 % 
     r = z / math.pi * 1e-3; m = 1240 * math.pi * r * r * 0.009 * 0.55
     return disc_J(m, r)
 J_JOURNAL = 4e-7                                 # input journal + eccentric + steel axle (small)
+J_CAM = 1.2e-7                                    # PETG cam + 4 x 6700 inner rings on the motor shaft (ESTIMATE from the CAD)
 def armature(j):
-    """Joint-side reflected inertia of rotor + input-side parts: (J_rotor + J_20T) N^2 + J_driven_pulley (N/25)^2..."""
+    """Joint-side reflected inertia: J1 (J_rotor + J_20T) N^2; J2-J5 (J_rotor + J_cam) 20^2."""
     m = P.MOTORS[MOTOR[j]] if j in MOTOR else None
     if j == "J1":
         return (m["J_rotor"] + J_PULLEY20) * RATIO[j] ** 2 + 0.0          # the 120T pulley turns with the joint (in link1 mass)
     if j in ("J2", "J3", "J4", "J5"):
-        zb = BELTS[j][2]
-        return (m["J_rotor"] + J_PULLEY20) * RATIO[j] ** 2 + (printed_pulley_J(zb) + J_JOURNAL) * CYC_RATIO ** 2
+        return (m["J_rotor"] + J_CAM) * RATIO[j] ** 2
     return 1e-5   # J6 servo (geared servo internals unknown; small)
 
 # ---------------------------------------------------------------- stepper torque
 def kt(mname):
     m = P.MOTORS[mname]; return m["T_hold"] / (math.sqrt(2) * m["I_rated"])
 
-def pullout(mname, w_motor, i_set=I_SET, v=V_BUS):
+def pullout(mname, w_motor, i_set=None, v=V_BUS, j=None):
     """Max torque (N m) at motor speed w (rad/s): current limited by the chopper setting or by the bus voltage against
     back-EMF + inductive reactance (current in phase with back-EMF). Steady-state phasor model; ignores resonance and decay-mode
     limits, so the design uses it with a margin (MARGIN_DYN)."""
+    if i_set is None: i_set = I_SET_J.get(j, I_SET)
     m = P.MOTORS[mname]; K = kt(mname); R = m["R_phase"] + RDS; L = m["L_mH"] * 1e-3
     we = NP * abs(w_motor); E = K * abs(w_motor)
     a = R * R + (we * L) ** 2; b = 2 * R * E; c = E * E - v * v
@@ -153,25 +156,25 @@ def is_desc(m, b, root):
 # ================================================================ CP5 dynamic check
 FW_VMAX = {"J1": 30.0, "J2": 18.0, "J3": 30.0, "J4": 45.0, "J5": 45.0}     # firmware/fm_mega/joint_config.h
 FW_ACC = {"J1": 30.0, "J2": 36.0, "J3": 60.0, "J4": 90.0, "J5": 90.0}
-STEPS_PER_DEG = {"J1": 53.333333, "J2": 555.555556, "J3": 333.333333, "J4": 222.222222, "J5": 166.666667}
+STEPS_PER_DEG = {j: 200 * MICROSTEP[j] * RATIO[j] / 360.0 for j in MICROSTEP}   # J1 53.33, J2-J5 177.78
 ETA_BELT = 0.95
-CYC_SIZE = {"J2": "L", "J3": "L", "J4": "S", "J5": "S"}
 _ETA_TAB = {}
 def eta_table():
-    """Cycloid efficiency vs output torque (fm_gearbox_opt, current CP5 geometry) for grease and dry, interpolated."""
+    """Inline cycloid efficiency vs output torque (fm_gearbox_opt model, the IC geometry) for grease and dry, interpolated."""
     if _ETA_TAB: return _ETA_TAB
     import fm_gearbox_opt as GO
-    from fm_params import CYC_CLR, CYC_PIN_CLR
-    for sz, Ts in (("L", (0.5, 1.0, 2.0, 4.0, 8.5, 14.0, 20.0)), ("S", (0.25, 0.5, 1.0, 2.0, 3.5, 6.0))):
-        d = GO.Design(**GO.CUR[sz], clr=CYC_CLR, pin_clr=CYC_PIN_CLR, name=sz)
-        for lub in ("grease", "dry"):
-            _ETA_TAB[(sz, lub)] = (np.array(Ts), np.array([d.evaluate(T, lub, nth=4)["eta"] for T in Ts]))
+    c = ICM.IC
+    d = GO.Design(R=c["R"], rp=c["rp"], e=c["e"], N=c["N"], clr=c["clr"], t=c["t"], ndisc=c["ndisc"], pin_r=c["pin_r"],
+                  pin_d=c["pin_d"], pin_clr=c["pin_clr"], n_pins=c["n_pins"], name="IC")
+    Ts = (0.25, 0.5, 1.0, 2.0, 3.0, 4.0)
+    for lub in ("grease", "dry"):
+        _ETA_TAB[("IC", lub)] = (np.array(Ts), np.array([d.evaluate(T, lub, nth=4)["eta"] for T in Ts]))
     return _ETA_TAB
 
 def eta_joint(j, T_out, lub):
     if j == "J1": return ETA_BELT * 0.98            # belt + turret 6807 pair (ASSUMED 2 %)
-    Ts, es = eta_table()[(CYC_SIZE[j], lub)]
-    return ETA_BELT * float(np.interp(abs(T_out), Ts, es))
+    Ts, es = eta_table()[("IC", lub)]
+    return float(np.interp(abs(T_out), Ts, es))                 # no belt on J2-J5
 
 def motor_demand(j, tau_joint, lub="dry"):
     """Motor torque to produce joint torque tau (driving case: the gearbox losses add). Conservative for braking too."""
@@ -219,7 +222,7 @@ def run_moves(moves, payload_kg, vmax=FW_VMAX, acc=FW_ACC, lub="dry", dt=0.002):
                 if j == "J2": tau -= sg * spring_torque(float(d.qpos[qidx(m, "J2")]))
                 if j in J_FRICTION and (d.qvel[didx(m, j)] != 0 or d.qacc[didx(m, j)] != 0): tau = abs(tau) + J_FRICTION[j]
                 w = abs(d.qvel[didx(m, j)]) * RATIO[j]
-                dem = motor_demand(j, tau, lub); avail = pullout(MOTOR[j], w)[0]
+                dem = motor_demand(j, tau, lub); avail = pullout(MOTOR[j], w, j=j)[0]
                 st = stats[j]; st["tau_max"] = max(st["tau_max"], abs(tau)); st["demand_max"] = max(st["demand_max"], dem)
                 st["ratio_max"] = max(st["ratio_max"], dem / avail); st["w_motor_max"] = max(st["w_motor_max"], w * 60 / (2 * math.pi))
                 st["step_rate_max"] = max(st["step_rate_max"], math.degrees(abs(d.qvel[didx(m, j)])) * STEPS_PER_DEG[j])
@@ -244,7 +247,7 @@ def worst_single(j, payload_kg, a, v, lub="dry"):
         if j == "J2": tau -= sg * spring_torque(math.radians(90.0))
         if j in J_FRICTION and (a or v): tau = abs(tau) + J_FRICTION[j]
         w = math.radians(v) * RATIO[j]
-        worst = max(worst, motor_demand(j, tau, lub) / pullout(MOTOR[j], w)[0])
+        worst = max(worst, motor_demand(j, tau, lub) / pullout(MOTOR[j], w, j=j)[0])
     return worst, tau
 
 def safe_accel(j, payload_kg, v, lub="dry", margin=MARGIN_DYN):
@@ -259,7 +262,7 @@ def safe_accel(j, payload_kg, v, lub="dry", margin=MARGIN_DYN):
 def main():
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     outd = os.path.join(REL, "docs", "verification", "dynamics"); os.makedirs(outd, exist_ok=True)
-    LB2, LB08 = 2 * LB, 0.8 * LB
+    PL = 0.5 * LB                                    # CP6 rated payload, 0.5 lb at full reach
     home = {"J2": 0, "J3": 0, "J4": 0, "J5": 0}
     reach = {"J2": 90, "J3": 0, "J4": 0, "J5": 0}
     pick = {"J1": -60, "J2": 60, "J3": 60, "J4": -30, "J5": 0}
@@ -267,35 +270,33 @@ def main():
     side = {"J1": 0, "J2": 90, "J3": 0, "J4": 0, "J5": -90}
     back = {"J1": -150, "J2": -60, "J3": -90, "J4": 60, "J5": 60}
     moves = [(home, reach), (reach, pick), (pick, place), (place, side), (side, back), (back, home), (home, {"J1": 150, "J2": 110, "J3": 0, "J4": 0, "J5": 0})]
-    res = dict(firmware=dict(vmax=FW_VMAX, accel=FW_ACC), ratio=RATIO, armature={j: armature(j) for j in FW_VMAX}, margin_required=MARGIN_DYN,
-               eta={}, cases={}, safe={}, pullout={})
+    res = dict(firmware=dict(vmax=FW_VMAX, accel=FW_ACC, steps_per_deg=STEPS_PER_DEG, i_set=I_SET_J), ratio=RATIO,
+               armature={j: armature(j) for j in FW_VMAX}, margin_required=MARGIN_DYN, payload_kg=PL,
+               design_case="grease (the build notes require greased gearboxes); dry shown for reference", eta={}, cases={}, safe={}, pullout={})
     for j in ("J2", "J3", "J4", "J5"):
-        res["eta"][j] = {lub: [[float(T), round(eta_joint(j, T, lub), 3)] for T in (0.5, 1, 2, 4, 8)] for lub in ("grease", "dry")}
-    for mn in ("owned_nema17", "17HS13-1334S"):
-        res["pullout"][mn] = [[rpm, round(pullout(mn, rpm * 2 * math.pi / 60)[0], 4)] for rpm in (0, 100, 200, 375, 600, 900, 1200, 1500)]
-    for name, pl in (("2lb", LB2), ("0.8lb", LB08)):
-        for lub in ("dry", "grease"):
-            st, ser = run_moves(moves, pl, lub=lub)
-            res["cases"][f"{name}_{lub}"] = {j: {k: round(v, 4) for k, v in s.items()} for j, s in st.items()}
-            if lub == "dry":
-                fig, ax = plt.subplots(5, 1, figsize=(10, 12), sharex=True)
-                t = [r["t"] for r in ser]
-                for i, j in enumerate(FW_VMAX):
-                    ax[i].plot(t, [r[j][1] for r in ser], label="motor torque needed (dry gearbox)")
-                    ax[i].plot(t, [r[j][2] / MARGIN_DYN for r in ser], "--", label="pull-out / 1.5")
-                    ax[i].set_ylabel(f"{j} N m"); ax[i].grid(alpha=.3)
-                ax[0].legend(); ax[-1].set_xlabel("s"); ax[0].set_title(f"Pick-and-place sequence at the firmware speeds, payload {name}")
-                fig.tight_layout(); fig.savefig(os.path.join(outd, f"demand_{name}.png"), dpi=90); plt.close(fig)
+        res["eta"][j] = {lub: [[float(T), round(eta_joint(j, T, lub), 3)] for T in (0.5, 1, 2, 3)] for lub in ("grease", "dry")}
+    for j in FW_VMAX:
+        res["pullout"][j] = [[rpm, round(pullout(MOTOR[j], rpm * 2 * math.pi / 60, j=j)[0], 4)] for rpm in (0, 100, 200, 375, 600, 900)]
+    for lub in ("grease", "dry"):
+        st, ser = run_moves(moves, PL, lub=lub)
+        res["cases"][f"0.5lb_{lub}"] = {j: {k: round(v, 4) for k, v in s_.items()} for j, s_ in st.items()}
+        if lub == "grease":
+            fig, ax = plt.subplots(5, 1, figsize=(10, 12), sharex=True)
+            t = [r["t"] for r in ser]
+            for i, j in enumerate(FW_VMAX):
+                ax[i].plot(t, [r[j][1] for r in ser], label="motor torque needed (greased gearbox)")
+                ax[i].plot(t, [r[j][2] / MARGIN_DYN for r in ser], "--", label="pull-out / 1.5")
+                ax[i].set_ylabel(f"{j} N m"); ax[i].grid(alpha=.3)
+            ax[0].legend(); ax[-1].set_xlabel("s"); ax[0].set_title("Pick-and-place sequence at the firmware speeds, 0.5 lb payload")
+            fig.tight_layout(); fig.savefig(os.path.join(outd, "demand_0.5lb.png"), dpi=90); plt.close(fig)
     for j in FW_VMAX:
         v_step = 10000.0 / STEPS_PER_DEG[j]
         res["safe"][j] = dict(vmax_step_rate=round(v_step, 1), fw_vmax=FW_VMAX[j], fw_accel=FW_ACC[j],
-                              safe_accel_2lb_dry=round(safe_accel(j, LB2, FW_VMAX[j], "dry"), 1),
-                              safe_accel_08lb_dry=round(safe_accel(j, LB08, FW_VMAX[j], "dry"), 1),
-                              static_margin_2lb_dry=round(1 / max(1e-6, worst_single(j, LB2, 0.0, 0.0, "dry")[0]), 2),
-                              static_margin_08lb_dry=round(1 / max(1e-6, worst_single(j, LB08, 0.0, 0.0, "dry")[0]), 2),
-                              static_margin_2lb_grease=round(1 / max(1e-6, worst_single(j, LB2, 0.0, 0.0, "grease")[0]), 2),
-                              margin_at_fw_2lb_dry=round(1 / max(1e-6, worst_single(j, LB2, FW_ACC[j], FW_VMAX[j], "dry")[0]), 2),
-                              margin_at_fw_08lb_dry=round(1 / max(1e-6, worst_single(j, LB08, FW_ACC[j], FW_VMAX[j], "dry")[0]), 2))
+                              safe_accel_grease=round(safe_accel(j, PL, FW_VMAX[j], "grease"), 1),
+                              static_margin_grease=round(1 / max(1e-6, worst_single(j, PL, 0.0, 0.0, "grease")[0]), 2),
+                              static_margin_dry=round(1 / max(1e-6, worst_single(j, PL, 0.0, 0.0, "dry")[0]), 2),
+                              margin_at_fw_grease=round(1 / max(1e-6, worst_single(j, PL, FW_ACC[j], FW_VMAX[j], "grease")[0]), 2),
+                              margin_at_fw_dry=round(1 / max(1e-6, worst_single(j, PL, FW_ACC[j], FW_VMAX[j], "dry")[0]), 2))
     json.dump(res, open(os.path.join(outd, "dynamics.json"), "w"), indent=1)
     print(json.dumps(res["safe"], indent=1)); print(json.dumps(res["cases"], indent=1))
 

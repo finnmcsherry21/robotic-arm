@@ -2,7 +2,7 @@
 // Do not edit by hand. Order: J1..J5 steppers.
 #pragma once
 #define N_STEPPERS 5
-static const float JC_STEPS_PER_DEG[N_STEPPERS] = {53.333333f, 555.555556f, 333.333333f, 222.222222f, 166.666667f};
+static const float JC_STEPS_PER_DEG[N_STEPPERS] = {53.333333f, 177.777778f, 177.777778f, 177.777778f, 177.777778f};
 static const float JC_LOWER_DEG[N_STEPPERS] = {-150.00f, -80.00f, -110.00f, -70.00f, -95.00f};
 static const float JC_UPPER_DEG[N_STEPPERS] = {150.00f, 110.00f, 110.00f, 85.00f, 70.00f};
 static const float JC_VMAX_DEG_S[N_STEPPERS] = {30.00f, 18.00f, 30.00f, 45.00f, 45.00f};
@@ -18,4 +18,4 @@ static const float JC_FOLLOW_ERR_DEG[N_STEPPERS] = {3.00f, 3.00f, 3.00f, 4.00f, 
 #define JC_GRIP_MAX_MM 90.00f
 #define JC_GRIP_US_CLOSED 1000
 #define JC_GRIP_US_OPEN 2000
-#define JC_MAX_STEP_RATE_HZ 10000.0f
+#define JC_MAX_STEP_RATE_HZ 8000.0f

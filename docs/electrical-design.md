@@ -62,7 +62,9 @@ ITripMAX is the **peak** current in one coil. In microstep mode the coils follow
 - the RMS current per coil is ITrip / sqrt(2);
 - the current **vector** stays at ITrip: sqrt(I1^2 + I2^2) = ITrip (Pololu product page 1182).
 
-Chosen setting (CP2): **ITrip = 1.20 A peak per coil = 0.85 A RMS** on all five drivers.
+Chosen setting (CP6, inline 20:1 gearboxes): **J1, J2 1.20 A peak; J3 1.50 A peak; J4, J5 1.00 A peak** (17HS08-1004S, rated 1.0 A).
+J3 at 1.50 A runs the driver at about 113 °C junction with the stick-on heat sink and the base fan (table below), inside the
+150 °C limit; the base fan must run whenever the motors are powered. (CP2 had 1.20 A on all five.)
 
 | sense resistor marking on the board | Rs | Vref for 1.20 A |
 |---|---|---|

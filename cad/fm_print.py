@@ -78,14 +78,15 @@ The presets only change walls, infill, top/bottom layers and seam. They also set
 
 ## Before anything else
 1. **Dry the PETG** (about 65 °C for 4-6 h in a filament dryer or the oven's lowest setting with the door ajar). Wet PETG strings and gives undersized holes.
-2. **Print the calibration coupons** (FM_calibration_coupon and FM_calibration_coupon_6807), one set in PLA and one in PETG, STRONG profile. Then check:
+2. **Print FM_calibration_coupon_inline first** (PLA, 4 mm, about 12 g). Check: a 6700 presses into the grip seat by hand and does not spin loose; the motor boss enters the pilot; the cam bore (print one in PETG too) slides onto the 5 mm D shaft with a firm push; a 3 mm pin presses in with a vice; the printed disc sector turns in the 5-lobe ring sector with no binding. If the sector turns freely with almost no play, print FM_ic_disc_snug instead of FM_ic_disc (about 50 instead of 71 arcmin of play).
+3. **Print the other calibration coupons** (FM_calibration_coupon and FM_calibration_coupon_6807), one set in PLA and one in PETG, STRONG profile. Then check:
    - which 6802 / 608 / 6807 seat holds a bearing by hand-press without rocking (the CAD uses 24.05 for a snug 6802 and 23.95 for the grip seats);
-   - which pin hole (5.8-6.3) a 6 mm pin pushes into with a vice; which hex socket (+0.05 / +0.10 / +0.15) the printed hex peg slides into with no wobble (this sets the motor-pulley-to-journal hex);
+   - which hex socket (+0.05 / +0.10 / +0.15) the printed hex peg slides into with no wobble (this sets the J2 spring-crank hex);
    - insert holes: press an M3 insert into each, using **225 °C for PLA and 245 °C for PETG** on the soldering iron. The CAD uses 4.0 mm.
    - teardrop vs round vs flat-top holes in the 14 mm wall: the horizontal holes in the arm use teardrops.
    - elephant-foot gauge: the first layer should not flare more than 0.2 mm.
    If a different size wins, tell me which, and I change one number in cad/fm_params.py and regenerate every STEP.
-3. **Print FM_pulley_30T_J5 first** and loop the 122 mm belt over it and a 20T pulley by hand. If the belt feels tight or loose, the pulley tooth size needs tuning before the big pulleys are printed.
+4. **Build one gearbox on a motor first** (plate 3), grease the lobes and pins, and turn it by hand: it should turn smoothly all the way round with no tight spot. Then print the other three.
 
 ## Parts
 | Part | Qty | Material | Profile | Orientation (from the STEP) | Support | Size on bed (mm) | Notes |

@@ -1,11 +1,23 @@
 a,b,overlap_mm3,min_gap_mm,status
 base_floor,base_drum,0.0,0.2,ok
+base_floor,base_fan_bracket,0.0,0.2,ok
+base_floor,base_lm2596_tray,0.0,0.2,ok
+base_floor,Fan_base,0.0,5.28,ok
+base_floor,LM2596_U7,0.0,3.523,ok
+base_drum,base_fan_bracket,0.0,1.8,ok
+base_drum,base_lm2596_tray,0.0,11.941,ok
+base_drum,Fan_base,0.0,1.8,ok
+base_drum,LM2596_U7,0.0,12.165,ok
 base_drum,drum_band,0.0,0.2,ok
 base_drum,turret_post,0.0,0.2,ok
 base_drum,Motor_J1,0.0,0.2,ok
 base_drum,Pulley_GT2_20T_owned_J1,0.0,4.031,ok
 base_drum,Switch_V153_J1_0,0.0,0.2,ok
 base_drum,Switch_V153_J1_1,0.0,0.2,ok
+base_fan_bracket,Fan_base,0.0,0.2,ok
+base_fan_bracket,drum_band,0.0,29.744,ok
+base_lm2596_tray,LM2596_U7,0.0,0.2,ok
+Fan_base,drum_band,0.0,32.354,ok
 drum_band,Motor_J1,0.0,15.51,ok
 turret_post,turret_clamp_ring,0.0,0.2,ok
 turret_post,Bearing_6807_lower,30.823,0.0,press-fit overlap
@@ -26,6 +38,7 @@ Motor_J1,turret_base,0.0,23.464,ok
 Motor_J1,Belt_GT2_280mm_J1,0.0,3.812,ok
 Pulley_GT2_20T_owned_J1,Belt_GT2_280mm_J1,0.0,0.2,ok
 Switch_V153_J1_0,turret_base,0.0,20.009,ok
+Switch_V153_J1_0,spring_yoke,0.0,3.858,ok
 Switch_V153_J1_1,turret_base,0.0,18.9,ok
 Bearing_6807_lower,turret_bearing_spacer,0.0,0.2,ok
 Bearing_6807_lower,j1_pulley_120T,0.0,0.5,ok
@@ -47,12 +60,13 @@ turret_base,Spring_ext_J2_0,0.0,12.5,ok
 turret_base,Spring_ext_J2_1,0.0,12.5,ok
 turret_base,Spring_ext_J2_2,0.0,1.0,ok
 turret_base,Spring_ext_J2_3,0.0,1.0,ok
+turret_base,Spring_ext_J2_4,0.0,24.0,ok
+turret_base,Spring_ext_J2_5,0.0,24.0,ok
 turret_base,spring_yoke,0.0,1.0,ok
 turret_base,J2_cheek_drive,0.0,0.2,ok
 turret_base,j2_spring_crank,0.0,0.4,ok
 turret_boss_ring,Magnet_J1,0.0,0.0,press/contact (exempt)
 turret_boss_ring,turret_cheek_idle_J2,0.0,0.7,ok
-turret_boss_ring,J2_ring,0.0,1.0,ok
 turret_cheek_idle_J2,Bearing_6802_J2_idle,0.0,0.025,press/contact (exempt)
 turret_cheek_idle_J2,Encoder_AS5600_J2,0.0,0.2,ok
 turret_cheek_idle_J2,spring_idler_top,0.0,8.6,ok
@@ -69,413 +83,697 @@ spring_idler_top,j2_spring_crank,0.0,0.2,ok
 spring_idler_low,spring_idler_bracket_low,0.0,0.4,ok
 spring_idler_low,j2_spring_crank,0.0,2.174,ok
 spring_idler_bracket,fm_cap_J2,0.0,0.3,ok
-spring_idler_bracket,upper_arm,0.0,20.8,ok
-fm_cap_J2,upper_arm,0.0,11.81,ok
-J2_cheek_drive,J2_motor_bracket,0.0,0.2,ok
-J2_cheek_drive,J2_ring,0.0,0.2,ok
-J2_cheek_drive,Bearing_6802_J2_input,0.0,0.2,ok
-J2_cheek_drive,J2_input_journal,0.0,2.96,ok
-J2_cheek_drive,J2_pulley,0.0,0.296,ok
-J2_cheek_drive,Pin_6x30_J2_axle,0.0,7.5,ok
-J2_cheek_drive,Motor_J2,0.0,9.035,ok
-J2_cheek_drive,Pulley_GT2_20T_owned_J2,0.0,3.543,ok
-J2_motor_bracket,Motor_J2,0.0,0.2,ok
-J2_motor_bracket,Pulley_GT2_20T_owned_J2,0.0,3.97,ok
-J2_motor_bracket,Belt_J2,0.0,10.131,ok
-J2_ring,Bearing_6802_J2_input,0.0,0.025,press/contact (exempt)
-J2_ring,J2_input_journal,0.0,3.758,ok
-J2_ring,J2_input_front,0.0,7.666,ok
-J2_ring,Pin_6x30_J2_axle,0.0,9.025,ok
-J2_ring,J2_disc1,0.0,0.16,ok
-J2_ring,Bearing_6802_J2_cam1,0.0,1.0,ok
-J2_ring,J2_disc2,0.0,0.16,ok
-J2_ring,Bearing_6802_J2_cam2,0.0,7.5,ok
-J2_ring,J2_flange,0.0,0.3,ok
-J2_ring,Bearing_6802_J2_flange,0.0,13.3,ok
-J2_ring,Pin_6x30_J2_0,0.0,1.5,ok
-J2_ring,Pin_6x30_J2_1,0.0,1.5,ok
-J2_ring,Pin_6x30_J2_2,0.0,1.5,ok
-J2_ring,Pin_6x30_J2_3,0.0,1.5,ok
-J2_ring,upper_arm,0.0,0.5,ok
-Bearing_6802_J2_input,J2_input_journal,9.45,0.0,press-fit overlap
-Bearing_6802_J2_input,Pin_6x30_J2_axle,0.0,4.5,ok
-J2_input_journal,J2_input_front,0.0,0.2,ok
-J2_input_journal,J2_pulley,0.0,0.199,ok
-J2_input_journal,Pin_6x30_J2_axle,26.169,0.0,press-fit overlap
-J2_input_journal,J2_disc1,0.0,3.636,ok
-J2_input_journal,Bearing_6802_J2_cam1,0.0,0.0,press/contact (exempt)
-J2_input_journal,J2_disc2,0.0,2.918,ok
-J2_input_journal,Bearing_6802_J2_cam2,0.0,1.0,ok
-J2_input_journal,Belt_J2,0.0,24.58,ok
-J2_input_front,Pin_6x30_J2_axle,1.495,0.0,press-fit overlap
-J2_input_front,J2_disc1,0.0,2.882,ok
-J2_input_front,Bearing_6802_J2_cam1,0.0,0.7,ok
-J2_input_front,J2_disc2,0.0,3.675,ok
-J2_input_front,Bearing_6802_J2_cam2,0.0,0.0,press/contact (exempt)
-J2_input_front,J2_flange,0.0,2.5,ok
-J2_input_front,Bearing_6802_J2_flange,0.0,0.0,press/contact (exempt)
-J2_input_front,upper_arm,0.0,3.2,ok
-J2_pulley,Pin_6x30_J2_axle,0.0,2.196,ok
-J2_pulley,Belt_J2,0.0,0.2,ok
-Pin_6x30_J2_axle,J2_disc1,0.0,8.175,ok
-Pin_6x30_J2_axle,Bearing_6802_J2_cam1,0.0,3.7,ok
-Pin_6x30_J2_axle,J2_disc2,0.0,8.175,ok
-Pin_6x30_J2_axle,Bearing_6802_J2_cam2,0.0,3.7,ok
-Pin_6x30_J2_axle,J2_flange,0.0,9.06,ok
-Pin_6x30_J2_axle,Bearing_6802_J2_flange,0.0,4.571,ok
-Pin_6x30_J2_axle,Belt_J2,0.0,28.777,ok
-J2_disc1,Bearing_6802_J2_cam1,9.415,0.0,press-fit overlap
-J2_disc1,J2_disc2,0.0,0.5,ok
-J2_disc1,Bearing_6802_J2_cam2,0.0,1.0,ok
-J2_disc1,Pin_6x30_J2_0,0.0,0.1,press/contact (exempt)
-J2_disc1,Pin_6x30_J2_1,0.0,0.1,press/contact (exempt)
-J2_disc1,Pin_6x30_J2_2,0.0,0.1,press/contact (exempt)
-J2_disc1,Pin_6x30_J2_3,0.0,0.1,press/contact (exempt)
-Bearing_6802_J2_cam1,J2_disc2,0.0,1.0,ok
-Bearing_6802_J2_cam1,Pin_6x30_J2_0,0.0,2.643,ok
-Bearing_6802_J2_cam1,Pin_6x30_J2_1,0.0,3.774,ok
-Bearing_6802_J2_cam1,Pin_6x30_J2_2,0.0,3.774,ok
-Bearing_6802_J2_cam1,Pin_6x30_J2_3,0.0,2.643,ok
-J2_disc2,Bearing_6802_J2_cam2,9.415,0.0,press-fit overlap
-J2_disc2,J2_flange,0.0,0.3,ok
-J2_disc2,Bearing_6802_J2_flange,0.0,0.3,ok
-J2_disc2,Pin_6x30_J2_0,0.0,0.1,press/contact (exempt)
-J2_disc2,Pin_6x30_J2_1,0.0,0.1,press/contact (exempt)
-J2_disc2,Pin_6x30_J2_2,0.0,0.1,press/contact (exempt)
-J2_disc2,Pin_6x30_J2_3,0.0,0.1,press/contact (exempt)
-Bearing_6802_J2_cam2,J2_flange,0.0,0.8,ok
-Bearing_6802_J2_cam2,Bearing_6802_J2_flange,0.0,0.8,ok
-Bearing_6802_J2_cam2,Pin_6x30_J2_0,0.0,3.774,ok
-Bearing_6802_J2_cam2,Pin_6x30_J2_1,0.0,2.643,ok
-Bearing_6802_J2_cam2,Pin_6x30_J2_2,0.0,2.643,ok
-Bearing_6802_J2_cam2,Pin_6x30_J2_3,0.0,3.774,ok
-J2_flange,Bearing_6802_J2_flange,0.0,0.0,press/contact (exempt)
-J2_flange,Pin_6x30_J2_0,7.127,0.0,press-fit overlap
-J2_flange,Pin_6x30_J2_1,7.127,0.0,press-fit overlap
-J2_flange,Pin_6x30_J2_2,7.127,0.0,press-fit overlap
-J2_flange,Pin_6x30_J2_3,7.127,0.0,press-fit overlap
-J2_flange,upper_arm,0.0,0.2,ok
-Bearing_6802_J2_flange,Pin_6x30_J2_0,0.0,3.2,ok
-Bearing_6802_J2_flange,Pin_6x30_J2_1,0.0,3.2,ok
-Bearing_6802_J2_flange,Pin_6x30_J2_2,0.0,3.2,ok
-Bearing_6802_J2_flange,Pin_6x30_J2_3,0.0,3.2,ok
-Bearing_6802_J2_flange,upper_arm,0.0,3.2,ok
-Pin_6x30_J2_0,upper_arm,0.0,0.05,press/contact (exempt)
-Pin_6x30_J2_1,upper_arm,0.0,0.05,press/contact (exempt)
-Pin_6x30_J2_2,upper_arm,0.0,0.05,press/contact (exempt)
-Pin_6x30_J2_3,upper_arm,0.0,0.05,press/contact (exempt)
-Motor_J2,Pulley_GT2_20T_owned_J2,0.0,0.2,ok
-Motor_J2,Belt_J2,0.0,3.812,ok
-Pulley_GT2_20T_owned_J2,Belt_J2,0.0,0.2,ok
-J3_cheek_drive,J3_motor_bracket,0.0,0.2,ok
-J3_cheek_drive,J3_ring,0.0,0.2,ok
-J3_cheek_drive,Bearing_6802_J3_input,0.0,0.2,ok
-J3_cheek_drive,J3_input_journal,0.0,2.96,ok
-J3_cheek_drive,J3_pulley,0.0,0.296,ok
-J3_cheek_drive,Pin_6x30_J3_axle,0.0,7.5,ok
-J3_cheek_drive,Motor_J3,0.0,9.035,ok
-J3_cheek_drive,Pulley_GT2_20T_owned_J3,0.0,3.543,ok
+J2_cheek_drive,J2_ic_housing,0.0,0.2,ok
+J2_cheek_drive,J2_ic_cam,0.0,13.5,ok
+J2_cheek_drive,J2_ic_disc1,0.0,3.166,ok
+J2_cheek_drive,Bearing_6700_J2_1,0.0,11.0,ok
+J2_cheek_drive,J2_ic_disc2,0.0,3.16,ok
+J2_cheek_drive,Bearing_6700_J2_2,0.0,11.0,ok
+J2_cheek_drive,Pin_3x25_J2_0,0.0,6.5,ok
+J2_cheek_drive,Pin_3x25_J2_1,0.0,6.5,ok
+J2_cheek_drive,Pin_3x25_J2_2,0.0,6.5,ok
+J2_cheek_drive,Pin_3x25_J2_3,0.0,6.5,ok
+J2_cheek_drive,Pin_3x25_J2_4,0.0,6.5,ok
+J2_cheek_drive,Pin_3x25_J2_5,0.0,6.5,ok
+J2_cheek_drive,Pin_3x25_J2_6,0.0,6.5,ok
+J2_cheek_drive,Pin_3x25_J2_7,0.0,6.5,ok
+J2_cheek_drive,Motor_J2,0.0,4.4,ok
+J2_cheek_drive,J2_act_cover,0.0,0.2,ok
+J2_ic_housing,J2_ic_cam,0.0,0.762,ok
+J2_ic_housing,J2_ic_disc1,0.0,0.16,ok
+J2_ic_housing,Bearing_6700_J2_1,0.0,0.4,ok
+J2_ic_housing,J2_ic_disc2,0.0,0.16,ok
+J2_ic_housing,Bearing_6700_J2_2,0.0,4.7,ok
+J2_ic_housing,J2_ic_disc3,0.0,0.16,ok
+J2_ic_housing,Bearing_6700_J2_3,0.0,7.006,ok
+J2_ic_housing,J2_ic_disc4,0.0,0.16,ok
+J2_ic_housing,Bearing_6700_J2_4,0.0,7.0,ok
+J2_ic_housing,J2_ic_flange,0.0,0.15,ok
+J2_ic_housing,Pin_3x25_J2_0,0.0,0.25,ok
+J2_ic_housing,Pin_3x25_J2_1,0.0,0.25,ok
+J2_ic_housing,Pin_3x25_J2_2,0.0,0.25,ok
+J2_ic_housing,Pin_3x25_J2_3,0.0,0.25,ok
+J2_ic_housing,Pin_3x25_J2_4,0.0,0.25,ok
+J2_ic_housing,Pin_3x25_J2_5,0.0,0.25,ok
+J2_ic_housing,Pin_3x25_J2_6,0.0,0.25,ok
+J2_ic_housing,Pin_3x25_J2_7,0.0,0.25,ok
+J2_ic_housing,Motor_J2,0.0,0.175,ok
+J2_ic_housing,J2_act_cover,0.0,0.577,ok
+J2_ic_cam,J2_ic_disc1,0.0,1.483,ok
+J2_ic_cam,Bearing_6700_J2_1,0.0,0.0,press/contact (exempt)
+J2_ic_cam,J2_ic_disc2,0.0,1.483,ok
+J2_ic_cam,Bearing_6700_J2_2,0.0,0.0,press/contact (exempt)
+J2_ic_cam,J2_ic_disc3,0.0,1.483,ok
+J2_ic_cam,Bearing_6700_J2_3,0.0,0.0,press/contact (exempt)
+J2_ic_cam,J2_ic_disc4,0.0,1.483,ok
+J2_ic_cam,Bearing_6700_J2_4,0.0,0.0,press/contact (exempt)
+J2_ic_cam,J2_ic_flange,0.0,0.7,ok
+J2_ic_cam,Motor_J2,0.0,0.0,press/contact (exempt)
+J2_ic_cam,J2_act_cover,0.0,16.253,ok
+J2_ic_disc1,Bearing_6700_J2_1,4.705,0.0,press-fit overlap
+J2_ic_disc1,J2_ic_disc2,0.0,0.3,ok
+J2_ic_disc1,Bearing_6700_J2_2,0.0,0.3,ok
+J2_ic_disc1,Pin_3x25_J2_0,0.0,0.05,press/contact (exempt)
+J2_ic_disc1,Pin_3x25_J2_1,0.0,0.05,press/contact (exempt)
+J2_ic_disc1,Pin_3x25_J2_2,0.0,0.05,press/contact (exempt)
+J2_ic_disc1,Pin_3x25_J2_3,0.0,0.05,press/contact (exempt)
+J2_ic_disc1,Pin_3x25_J2_4,0.0,0.05,press/contact (exempt)
+J2_ic_disc1,Pin_3x25_J2_5,0.0,0.05,press/contact (exempt)
+J2_ic_disc1,Pin_3x25_J2_6,0.0,0.05,press/contact (exempt)
+J2_ic_disc1,Pin_3x25_J2_7,0.0,0.05,press/contact (exempt)
+J2_ic_disc1,Motor_J2,0.0,2.6,ok
+J2_ic_disc1,J2_act_cover,0.0,6.097,ok
+Bearing_6700_J2_1,J2_ic_disc2,0.0,0.3,ok
+Bearing_6700_J2_1,Bearing_6700_J2_2,0.0,0.3,ok
+Bearing_6700_J2_1,Pin_3x25_J2_1,0.0,1.652,ok
+Bearing_6700_J2_1,Pin_3x25_J2_3,0.0,2.359,ok
+Bearing_6700_J2_1,Pin_3x25_J2_5,0.0,2.359,ok
+Bearing_6700_J2_1,Pin_3x25_J2_7,0.0,1.652,ok
+Bearing_6700_J2_1,Motor_J2,0.0,2.0,ok
+Bearing_6700_J2_1,J2_act_cover,0.0,13.756,ok
+J2_ic_disc2,Bearing_6700_J2_2,4.705,0.0,press-fit overlap
+J2_ic_disc2,J2_ic_disc3,0.0,0.3,ok
+J2_ic_disc2,Bearing_6700_J2_3,0.0,0.3,ok
+J2_ic_disc2,Pin_3x25_J2_0,13.906,0.0,press-fit overlap
+J2_ic_disc2,Pin_3x25_J2_1,9.38,0.0,press-fit overlap
+J2_ic_disc2,Pin_3x25_J2_2,6.699,0.0,press-fit overlap
+J2_ic_disc2,Pin_3x25_J2_3,8.569,0.0,press-fit overlap
+J2_ic_disc2,Pin_3x25_J2_4,13.027,0.0,press-fit overlap
+J2_ic_disc2,Pin_3x25_J2_5,16.761,0.0,press-fit overlap
+J2_ic_disc2,Pin_3x25_J2_6,18.279,0.0,press-fit overlap
+J2_ic_disc2,Pin_3x25_J2_7,17.262,0.0,press-fit overlap
+J2_ic_disc2,Motor_J2,0.0,4.56,ok
+Bearing_6700_J2_2,J2_ic_disc3,0.0,0.3,ok
+Bearing_6700_J2_2,Bearing_6700_J2_3,0.0,0.3,ok
+Bearing_6700_J2_2,Pin_3x25_J2_1,0.0,2.359,ok
+Bearing_6700_J2_2,Pin_3x25_J2_3,0.0,1.652,ok
+Bearing_6700_J2_2,Pin_3x25_J2_5,0.0,1.652,ok
+Bearing_6700_J2_2,Pin_3x25_J2_7,0.0,2.359,ok
+Bearing_6700_J2_2,Motor_J2,0.0,2.085,ok
+J2_ic_disc3,Bearing_6700_J2_3,4.705,0.0,press-fit overlap
+J2_ic_disc3,J2_ic_disc4,0.0,0.3,ok
+J2_ic_disc3,Bearing_6700_J2_4,0.0,0.3,ok
+J2_ic_disc3,Pin_3x25_J2_0,13.906,0.0,press-fit overlap
+J2_ic_disc3,Pin_3x25_J2_1,9.38,0.0,press-fit overlap
+J2_ic_disc3,Pin_3x25_J2_2,6.699,0.0,press-fit overlap
+J2_ic_disc3,Pin_3x25_J2_3,8.569,0.0,press-fit overlap
+J2_ic_disc3,Pin_3x25_J2_4,13.027,0.0,press-fit overlap
+J2_ic_disc3,Pin_3x25_J2_5,16.761,0.0,press-fit overlap
+J2_ic_disc3,Pin_3x25_J2_6,18.279,0.0,press-fit overlap
+J2_ic_disc3,Pin_3x25_J2_7,17.262,0.0,press-fit overlap
+J2_ic_disc3,Motor_J2,0.0,4.56,ok
+Bearing_6700_J2_3,J2_ic_disc4,0.0,0.3,ok
+Bearing_6700_J2_3,Bearing_6700_J2_4,0.0,0.3,ok
+Bearing_6700_J2_3,Pin_3x25_J2_1,0.0,2.359,ok
+Bearing_6700_J2_3,Pin_3x25_J2_3,0.0,1.652,ok
+Bearing_6700_J2_3,Pin_3x25_J2_5,0.0,1.652,ok
+Bearing_6700_J2_3,Pin_3x25_J2_7,0.0,2.359,ok
+Bearing_6700_J2_3,Motor_J2,0.0,2.085,ok
+J2_ic_disc4,Bearing_6700_J2_4,4.705,0.0,press-fit overlap
+J2_ic_disc4,J2_ic_flange,0.0,0.7,ok
+J2_ic_disc4,Pin_3x25_J2_0,0.0,0.05,press/contact (exempt)
+J2_ic_disc4,Pin_3x25_J2_1,0.0,0.05,press/contact (exempt)
+J2_ic_disc4,Pin_3x25_J2_2,0.0,0.05,press/contact (exempt)
+J2_ic_disc4,Pin_3x25_J2_3,0.0,0.05,press/contact (exempt)
+J2_ic_disc4,Pin_3x25_J2_4,0.0,0.05,press/contact (exempt)
+J2_ic_disc4,Pin_3x25_J2_5,0.0,0.05,press/contact (exempt)
+J2_ic_disc4,Pin_3x25_J2_6,0.0,0.05,press/contact (exempt)
+J2_ic_disc4,Pin_3x25_J2_7,0.0,0.05,press/contact (exempt)
+J2_ic_disc4,Motor_J2,0.0,4.475,ok
+Bearing_6700_J2_4,J2_ic_flange,0.0,0.7,ok
+Bearing_6700_J2_4,Pin_3x25_J2_1,0.0,1.652,ok
+Bearing_6700_J2_4,Pin_3x25_J2_3,0.0,2.359,ok
+Bearing_6700_J2_4,Pin_3x25_J2_5,0.0,2.359,ok
+Bearing_6700_J2_4,Pin_3x25_J2_7,0.0,1.652,ok
+Bearing_6700_J2_4,Motor_J2,0.0,2.0,ok
+J2_ic_flange,Pin_3x25_J2_0,2.697,0.0,press-fit overlap
+J2_ic_flange,Pin_3x25_J2_1,2.697,0.0,press-fit overlap
+J2_ic_flange,Pin_3x25_J2_2,2.697,0.0,press-fit overlap
+J2_ic_flange,Pin_3x25_J2_3,2.697,0.0,press-fit overlap
+J2_ic_flange,Pin_3x25_J2_4,2.697,0.0,press-fit overlap
+J2_ic_flange,Pin_3x25_J2_5,2.697,0.0,press-fit overlap
+J2_ic_flange,Pin_3x25_J2_6,2.697,0.0,press-fit overlap
+J2_ic_flange,Pin_3x25_J2_7,2.697,0.0,press-fit overlap
+J2_ic_flange,Motor_J2,0.0,1.0,ok
+J2_ic_flange,upper_arm,0.0,0.2,ok
+Pin_3x25_J2_0,Motor_J2,0.0,2.45,ok
+Pin_3x25_J2_0,J2_act_cover,0.0,9.253,ok
+Pin_3x25_J2_0,upper_arm,0.0,3.5,ok
+Pin_3x25_J2_1,Motor_J2,0.0,2.45,ok
+Pin_3x25_J2_1,J2_act_cover,0.0,12.474,ok
+Pin_3x25_J2_1,upper_arm,0.0,3.5,ok
+Pin_3x25_J2_2,Motor_J2,0.0,2.45,ok
+Pin_3x25_J2_2,J2_act_cover,0.0,10.484,ok
+Pin_3x25_J2_2,upper_arm,0.0,3.5,ok
+Pin_3x25_J2_3,Motor_J2,0.0,2.45,ok
+Pin_3x25_J2_3,J2_act_cover,0.0,12.474,ok
+Pin_3x25_J2_3,upper_arm,0.0,3.5,ok
+Pin_3x25_J2_4,Motor_J2,0.0,2.45,ok
+Pin_3x25_J2_4,J2_act_cover,0.0,9.253,ok
+Pin_3x25_J2_4,upper_arm,0.0,3.5,ok
+Pin_3x25_J2_5,Motor_J2,0.0,2.45,ok
+Pin_3x25_J2_5,J2_act_cover,0.0,12.474,ok
+Pin_3x25_J2_5,upper_arm,0.0,3.5,ok
+Pin_3x25_J2_6,Motor_J2,0.0,2.45,ok
+Pin_3x25_J2_6,J2_act_cover,0.0,9.253,ok
+Pin_3x25_J2_6,upper_arm,0.0,3.5,ok
+Pin_3x25_J2_7,Motor_J2,0.0,2.45,ok
+Pin_3x25_J2_7,J2_act_cover,0.0,12.474,ok
+Pin_3x25_J2_7,upper_arm,0.0,3.5,ok
+Motor_J2,J2_act_cover,0.0,0.577,ok
+J3_cheek_drive,J3_ic_housing,0.0,0.2,ok
+J3_cheek_drive,J3_ic_cam,0.0,13.5,ok
+J3_cheek_drive,J3_ic_disc1,0.0,3.166,ok
+J3_cheek_drive,Bearing_6700_J3_1,0.0,11.0,ok
+J3_cheek_drive,J3_ic_disc2,0.0,3.16,ok
+J3_cheek_drive,Bearing_6700_J3_2,0.0,11.0,ok
+J3_cheek_drive,Pin_3x25_J3_0,0.0,6.5,ok
+J3_cheek_drive,Pin_3x25_J3_1,0.0,6.5,ok
+J3_cheek_drive,Pin_3x25_J3_2,0.0,6.5,ok
+J3_cheek_drive,Pin_3x25_J3_3,0.0,6.5,ok
+J3_cheek_drive,Pin_3x25_J3_4,0.0,6.5,ok
+J3_cheek_drive,Pin_3x25_J3_5,0.0,6.5,ok
+J3_cheek_drive,Pin_3x25_J3_6,0.0,6.5,ok
+J3_cheek_drive,Pin_3x25_J3_7,0.0,6.5,ok
+J3_cheek_drive,Motor_J3,0.0,4.4,ok
+J3_cheek_drive,J3_act_cover,0.0,0.2,ok
 J3_cheek_drive,upper_arm,0.0,0.2,ok
-J3_cheek_drive,forearm,0.0,9.0,ok
-J3_motor_bracket,Motor_J3,0.0,0.2,ok
-J3_motor_bracket,Pulley_GT2_20T_owned_J3,0.0,3.97,ok
-J3_motor_bracket,Belt_J3,0.0,10.288,ok
-J3_motor_bracket,forearm,0.0,41.517,ok
-J3_ring,Bearing_6802_J3_input,0.0,0.025,press/contact (exempt)
-J3_ring,J3_input_journal,0.0,3.758,ok
-J3_ring,J3_input_front,0.0,7.666,ok
-J3_ring,Pin_6x30_J3_axle,0.0,9.025,ok
-J3_ring,J3_disc1,0.0,0.16,ok
-J3_ring,Bearing_6802_J3_cam1,0.0,1.0,ok
-J3_ring,J3_disc2,0.0,0.16,ok
-J3_ring,Bearing_6802_J3_cam2,0.0,7.5,ok
-J3_ring,J3_flange,0.0,0.3,ok
-J3_ring,Bearing_6802_J3_flange,0.0,13.3,ok
-J3_ring,Pin_6x30_J3_0,0.0,1.5,ok
-J3_ring,Pin_6x30_J3_1,0.0,1.5,ok
-J3_ring,Pin_6x30_J3_2,0.0,1.5,ok
-J3_ring,Pin_6x30_J3_3,0.0,1.5,ok
-J3_ring,upper_arm,0.0,0.5,ok
-J3_ring,forearm,0.0,0.5,ok
-Bearing_6802_J3_input,J3_input_journal,9.45,0.0,press-fit overlap
-Bearing_6802_J3_input,Pin_6x30_J3_axle,0.0,4.5,ok
-Bearing_6802_J3_input,upper_arm,0.0,30.5,ok
-Bearing_6802_J3_input,forearm,0.0,22.5,ok
-J3_input_journal,J3_input_front,0.0,0.2,ok
-J3_input_journal,J3_pulley,0.0,0.199,ok
-J3_input_journal,Pin_6x30_J3_axle,26.169,0.0,press-fit overlap
-J3_input_journal,J3_disc1,0.0,3.636,ok
-J3_input_journal,Bearing_6802_J3_cam1,0.0,0.0,press/contact (exempt)
-J3_input_journal,J3_disc2,0.0,2.918,ok
-J3_input_journal,Bearing_6802_J3_cam2,0.0,1.0,ok
-J3_input_journal,Belt_J3,0.0,12.17,ok
-J3_input_journal,upper_arm,0.0,31.325,ok
-J3_input_journal,forearm,0.0,11.0,ok
-J3_input_front,Pin_6x30_J3_axle,1.495,0.0,press-fit overlap
-J3_input_front,J3_disc1,0.0,2.882,ok
-J3_input_front,Bearing_6802_J3_cam1,0.0,0.7,ok
-J3_input_front,J3_disc2,0.0,3.675,ok
-J3_input_front,Bearing_6802_J3_cam2,0.0,0.0,press/contact (exempt)
-J3_input_front,J3_flange,0.0,2.5,ok
-J3_input_front,Bearing_6802_J3_flange,0.0,0.0,press/contact (exempt)
-J3_input_front,upper_arm,0.0,27.686,ok
-J3_input_front,forearm,0.0,3.2,ok
-J3_pulley,Pin_6x30_J3_axle,0.0,2.196,ok
-J3_pulley,Belt_J3,0.0,0.2,ok
-J3_pulley,forearm,0.0,33.883,ok
-Pin_6x30_J3_axle,J3_disc1,0.0,8.175,ok
-Pin_6x30_J3_axle,Bearing_6802_J3_cam1,0.0,3.7,ok
-Pin_6x30_J3_axle,J3_disc2,0.0,8.175,ok
-Pin_6x30_J3_axle,Bearing_6802_J3_cam2,0.0,3.7,ok
-Pin_6x30_J3_axle,J3_flange,0.0,9.06,ok
-Pin_6x30_J3_axle,Bearing_6802_J3_flange,0.0,4.571,ok
-Pin_6x30_J3_axle,Belt_J3,0.0,16.045,ok
-Pin_6x30_J3_axle,upper_arm,0.0,33.242,ok
-Pin_6x30_J3_axle,forearm,0.0,9.0,ok
-J3_disc1,Bearing_6802_J3_cam1,9.415,0.0,press-fit overlap
-J3_disc1,J3_disc2,0.0,0.5,ok
-J3_disc1,Bearing_6802_J3_cam2,0.0,1.0,ok
-J3_disc1,Pin_6x30_J3_0,0.0,0.1,press/contact (exempt)
-J3_disc1,Pin_6x30_J3_1,0.0,0.1,press/contact (exempt)
-J3_disc1,Pin_6x30_J3_2,0.0,0.1,press/contact (exempt)
-J3_disc1,Pin_6x30_J3_3,0.0,0.1,press/contact (exempt)
-J3_disc1,upper_arm,0.0,16.159,ok
-J3_disc1,forearm,0.0,15.0,ok
-Bearing_6802_J3_cam1,J3_disc2,0.0,1.0,ok
-Bearing_6802_J3_cam1,Pin_6x30_J3_0,0.0,2.643,ok
-Bearing_6802_J3_cam1,Pin_6x30_J3_1,0.0,3.774,ok
-Bearing_6802_J3_cam1,Pin_6x30_J3_2,0.0,3.774,ok
-Bearing_6802_J3_cam1,Pin_6x30_J3_3,0.0,2.643,ok
-Bearing_6802_J3_cam1,upper_arm,0.0,27.735,ok
-Bearing_6802_J3_cam1,forearm,0.0,15.5,ok
-J3_disc2,Bearing_6802_J3_cam2,9.415,0.0,press-fit overlap
-J3_disc2,J3_flange,0.0,0.3,ok
-J3_disc2,Bearing_6802_J3_flange,0.0,0.3,ok
-J3_disc2,Pin_6x30_J3_0,0.0,0.1,press/contact (exempt)
-J3_disc2,Pin_6x30_J3_1,0.0,0.1,press/contact (exempt)
-J3_disc2,Pin_6x30_J3_2,0.0,0.1,press/contact (exempt)
-J3_disc2,Pin_6x30_J3_3,0.0,0.1,press/contact (exempt)
-J3_disc2,upper_arm,0.0,12.133,ok
-J3_disc2,forearm,0.0,8.5,ok
-Bearing_6802_J3_cam2,J3_flange,0.0,0.8,ok
-Bearing_6802_J3_cam2,Bearing_6802_J3_flange,0.0,0.8,ok
-Bearing_6802_J3_cam2,Pin_6x30_J3_0,0.0,3.774,ok
-Bearing_6802_J3_cam2,Pin_6x30_J3_1,0.0,2.643,ok
-Bearing_6802_J3_cam2,Pin_6x30_J3_2,0.0,2.643,ok
-Bearing_6802_J3_cam2,Pin_6x30_J3_3,0.0,3.774,ok
-Bearing_6802_J3_cam2,upper_arm,0.0,24.698,ok
-Bearing_6802_J3_cam2,forearm,0.0,9.0,ok
-J3_flange,Bearing_6802_J3_flange,0.0,0.0,press/contact (exempt)
-J3_flange,Pin_6x30_J3_0,7.127,0.0,press-fit overlap
-J3_flange,Pin_6x30_J3_1,7.127,0.0,press-fit overlap
-J3_flange,Pin_6x30_J3_2,7.127,0.0,press-fit overlap
-J3_flange,Pin_6x30_J3_3,7.127,0.0,press-fit overlap
-J3_flange,upper_arm,0.0,0.566,ok
-J3_flange,forearm,0.0,0.2,ok
-Bearing_6802_J3_flange,Pin_6x30_J3_0,0.0,3.2,ok
-Bearing_6802_J3_flange,Pin_6x30_J3_1,0.0,3.2,ok
-Bearing_6802_J3_flange,Pin_6x30_J3_2,0.0,3.2,ok
-Bearing_6802_J3_flange,Pin_6x30_J3_3,0.0,3.2,ok
-Bearing_6802_J3_flange,upper_arm,0.0,23.222,ok
-Bearing_6802_J3_flange,forearm,0.0,3.2,ok
-Pin_6x30_J3_0,upper_arm,0.0,35.2,ok
-Pin_6x30_J3_0,forearm,0.0,0.05,press/contact (exempt)
-Pin_6x30_J3_1,upper_arm,0.0,35.2,ok
-Pin_6x30_J3_1,forearm,0.0,0.05,press/contact (exempt)
-Pin_6x30_J3_2,upper_arm,0.0,19.131,ok
-Pin_6x30_J3_2,forearm,0.0,0.05,press/contact (exempt)
-Pin_6x30_J3_3,upper_arm,0.0,19.131,ok
-Pin_6x30_J3_3,forearm,0.0,0.05,press/contact (exempt)
-Motor_J3,Pulley_GT2_20T_owned_J3,0.0,0.2,ok
-Motor_J3,Belt_J3,0.0,3.812,ok
-Pulley_GT2_20T_owned_J3,Belt_J3,0.0,0.2,ok
-J4_cheek_drive,J4_motor_bracket,0.0,0.2,ok
-J4_cheek_drive,J4_ring,0.0,0.2,ok
-J4_cheek_drive,Bearing_6802_J4_input,0.0,0.2,ok
-J4_cheek_drive,J4_input_journal,0.0,2.96,ok
-J4_cheek_drive,J4_pulley,0.0,0.296,ok
-J4_cheek_drive,Pin_6x30_J4_axle,0.0,7.5,ok
-J4_cheek_drive,Motor_J4,0.0,9.0,ok
-J4_cheek_drive,Pulley_GT2_20T_owned_J4,0.0,3.543,ok
+J3_cheek_drive,forearm,0.0,21.25,ok
+J3_ic_housing,J3_ic_cam,0.0,0.762,ok
+J3_ic_housing,J3_ic_disc1,0.0,0.16,ok
+J3_ic_housing,Bearing_6700_J3_1,0.0,0.4,ok
+J3_ic_housing,J3_ic_disc2,0.0,0.16,ok
+J3_ic_housing,Bearing_6700_J3_2,0.0,4.7,ok
+J3_ic_housing,J3_ic_disc3,0.0,0.16,ok
+J3_ic_housing,Bearing_6700_J3_3,0.0,7.006,ok
+J3_ic_housing,J3_ic_disc4,0.0,0.16,ok
+J3_ic_housing,Bearing_6700_J3_4,0.0,7.0,ok
+J3_ic_housing,J3_ic_flange,0.0,0.15,ok
+J3_ic_housing,Pin_3x25_J3_0,0.0,0.25,ok
+J3_ic_housing,Pin_3x25_J3_1,0.0,0.25,ok
+J3_ic_housing,Pin_3x25_J3_2,0.0,0.25,ok
+J3_ic_housing,Pin_3x25_J3_3,0.0,0.25,ok
+J3_ic_housing,Pin_3x25_J3_4,0.0,0.25,ok
+J3_ic_housing,Pin_3x25_J3_5,0.0,0.25,ok
+J3_ic_housing,Pin_3x25_J3_6,0.0,0.25,ok
+J3_ic_housing,Pin_3x25_J3_7,0.0,0.25,ok
+J3_ic_housing,Motor_J3,0.0,0.175,ok
+J3_ic_housing,J3_act_cover,0.0,0.577,ok
+J3_ic_housing,upper_arm,0.0,16.08,ok
+J3_ic_housing,forearm,0.0,6.95,ok
+J3_ic_cam,J3_ic_disc1,0.0,1.483,ok
+J3_ic_cam,Bearing_6700_J3_1,0.0,0.0,press/contact (exempt)
+J3_ic_cam,J3_ic_disc2,0.0,1.483,ok
+J3_ic_cam,Bearing_6700_J3_2,0.0,0.0,press/contact (exempt)
+J3_ic_cam,J3_ic_disc3,0.0,1.483,ok
+J3_ic_cam,Bearing_6700_J3_3,0.0,0.0,press/contact (exempt)
+J3_ic_cam,J3_ic_disc4,0.0,1.483,ok
+J3_ic_cam,Bearing_6700_J3_4,0.0,0.0,press/contact (exempt)
+J3_ic_cam,J3_ic_flange,0.0,0.7,ok
+J3_ic_cam,Motor_J3,0.0,0.0,press/contact (exempt)
+J3_ic_cam,J3_act_cover,0.0,16.253,ok
+J3_ic_cam,upper_arm,0.0,32.111,ok
+J3_ic_cam,forearm,0.0,11.45,ok
+J3_ic_disc1,Bearing_6700_J3_1,4.705,0.0,press-fit overlap
+J3_ic_disc1,J3_ic_disc2,0.0,0.3,ok
+J3_ic_disc1,Bearing_6700_J3_2,0.0,0.3,ok
+J3_ic_disc1,Pin_3x25_J3_0,0.0,0.05,press/contact (exempt)
+J3_ic_disc1,Pin_3x25_J3_1,0.0,0.05,press/contact (exempt)
+J3_ic_disc1,Pin_3x25_J3_2,0.0,0.05,press/contact (exempt)
+J3_ic_disc1,Pin_3x25_J3_3,0.0,0.05,press/contact (exempt)
+J3_ic_disc1,Pin_3x25_J3_4,0.0,0.05,press/contact (exempt)
+J3_ic_disc1,Pin_3x25_J3_5,0.0,0.05,press/contact (exempt)
+J3_ic_disc1,Pin_3x25_J3_6,0.0,0.05,press/contact (exempt)
+J3_ic_disc1,Pin_3x25_J3_7,0.0,0.05,press/contact (exempt)
+J3_ic_disc1,Motor_J3,0.0,2.6,ok
+J3_ic_disc1,J3_act_cover,0.0,6.097,ok
+J3_ic_disc1,forearm,0.0,24.35,ok
+Bearing_6700_J3_1,J3_ic_disc2,0.0,0.3,ok
+Bearing_6700_J3_1,Bearing_6700_J3_2,0.0,0.3,ok
+Bearing_6700_J3_1,Pin_3x25_J3_1,0.0,1.652,ok
+Bearing_6700_J3_1,Pin_3x25_J3_3,0.0,2.359,ok
+Bearing_6700_J3_1,Pin_3x25_J3_5,0.0,2.359,ok
+Bearing_6700_J3_1,Pin_3x25_J3_7,0.0,1.652,ok
+Bearing_6700_J3_1,Motor_J3,0.0,2.0,ok
+Bearing_6700_J3_1,J3_act_cover,0.0,13.756,ok
+Bearing_6700_J3_1,forearm,0.0,24.35,ok
+J3_ic_disc2,Bearing_6700_J3_2,4.705,0.0,press-fit overlap
+J3_ic_disc2,J3_ic_disc3,0.0,0.3,ok
+J3_ic_disc2,Bearing_6700_J3_3,0.0,0.3,ok
+J3_ic_disc2,Pin_3x25_J3_0,13.906,0.0,press-fit overlap
+J3_ic_disc2,Pin_3x25_J3_1,9.38,0.0,press-fit overlap
+J3_ic_disc2,Pin_3x25_J3_2,6.699,0.0,press-fit overlap
+J3_ic_disc2,Pin_3x25_J3_3,8.569,0.0,press-fit overlap
+J3_ic_disc2,Pin_3x25_J3_4,13.027,0.0,press-fit overlap
+J3_ic_disc2,Pin_3x25_J3_5,16.761,0.0,press-fit overlap
+J3_ic_disc2,Pin_3x25_J3_6,18.279,0.0,press-fit overlap
+J3_ic_disc2,Pin_3x25_J3_7,17.262,0.0,press-fit overlap
+J3_ic_disc2,Motor_J3,0.0,4.56,ok
+J3_ic_disc2,upper_arm,0.0,27.16,ok
+J3_ic_disc2,forearm,0.0,20.05,ok
+Bearing_6700_J3_2,J3_ic_disc3,0.0,0.3,ok
+Bearing_6700_J3_2,Bearing_6700_J3_3,0.0,0.3,ok
+Bearing_6700_J3_2,Pin_3x25_J3_1,0.0,2.359,ok
+Bearing_6700_J3_2,Pin_3x25_J3_3,0.0,1.652,ok
+Bearing_6700_J3_2,Pin_3x25_J3_5,0.0,1.652,ok
+Bearing_6700_J3_2,Pin_3x25_J3_7,0.0,2.359,ok
+Bearing_6700_J3_2,Motor_J3,0.0,2.085,ok
+Bearing_6700_J3_2,upper_arm,0.0,34.033,ok
+Bearing_6700_J3_2,forearm,0.0,20.05,ok
+J3_ic_disc3,Bearing_6700_J3_3,4.705,0.0,press-fit overlap
+J3_ic_disc3,J3_ic_disc4,0.0,0.3,ok
+J3_ic_disc3,Bearing_6700_J3_4,0.0,0.3,ok
+J3_ic_disc3,Pin_3x25_J3_0,13.906,0.0,press-fit overlap
+J3_ic_disc3,Pin_3x25_J3_1,9.38,0.0,press-fit overlap
+J3_ic_disc3,Pin_3x25_J3_2,6.699,0.0,press-fit overlap
+J3_ic_disc3,Pin_3x25_J3_3,8.569,0.0,press-fit overlap
+J3_ic_disc3,Pin_3x25_J3_4,13.027,0.0,press-fit overlap
+J3_ic_disc3,Pin_3x25_J3_5,16.761,0.0,press-fit overlap
+J3_ic_disc3,Pin_3x25_J3_6,18.279,0.0,press-fit overlap
+J3_ic_disc3,Pin_3x25_J3_7,17.262,0.0,press-fit overlap
+J3_ic_disc3,Motor_J3,0.0,4.56,ok
+J3_ic_disc3,upper_arm,0.0,25.191,ok
+J3_ic_disc3,forearm,0.0,15.75,ok
+Bearing_6700_J3_3,J3_ic_disc4,0.0,0.3,ok
+Bearing_6700_J3_3,Bearing_6700_J3_4,0.0,0.3,ok
+Bearing_6700_J3_3,Pin_3x25_J3_1,0.0,2.359,ok
+Bearing_6700_J3_3,Pin_3x25_J3_3,0.0,1.652,ok
+Bearing_6700_J3_3,Pin_3x25_J3_5,0.0,1.652,ok
+Bearing_6700_J3_3,Pin_3x25_J3_7,0.0,2.359,ok
+Bearing_6700_J3_3,Motor_J3,0.0,2.085,ok
+Bearing_6700_J3_3,upper_arm,0.0,31.691,ok
+Bearing_6700_J3_3,forearm,0.0,15.75,ok
+J3_ic_disc4,Bearing_6700_J3_4,4.705,0.0,press-fit overlap
+J3_ic_disc4,J3_ic_flange,0.0,0.7,ok
+J3_ic_disc4,Pin_3x25_J3_0,0.0,0.05,press/contact (exempt)
+J3_ic_disc4,Pin_3x25_J3_1,0.0,0.05,press/contact (exempt)
+J3_ic_disc4,Pin_3x25_J3_2,0.0,0.05,press/contact (exempt)
+J3_ic_disc4,Pin_3x25_J3_3,0.0,0.05,press/contact (exempt)
+J3_ic_disc4,Pin_3x25_J3_4,0.0,0.05,press/contact (exempt)
+J3_ic_disc4,Pin_3x25_J3_5,0.0,0.05,press/contact (exempt)
+J3_ic_disc4,Pin_3x25_J3_6,0.0,0.05,press/contact (exempt)
+J3_ic_disc4,Pin_3x25_J3_7,0.0,0.05,press/contact (exempt)
+J3_ic_disc4,Motor_J3,0.0,4.475,ok
+J3_ic_disc4,upper_arm,0.0,22.902,ok
+J3_ic_disc4,forearm,0.0,11.45,ok
+Bearing_6700_J3_4,J3_ic_flange,0.0,0.7,ok
+Bearing_6700_J3_4,Pin_3x25_J3_1,0.0,1.652,ok
+Bearing_6700_J3_4,Pin_3x25_J3_3,0.0,2.359,ok
+Bearing_6700_J3_4,Pin_3x25_J3_5,0.0,2.359,ok
+Bearing_6700_J3_4,Pin_3x25_J3_7,0.0,1.652,ok
+Bearing_6700_J3_4,Motor_J3,0.0,2.0,ok
+Bearing_6700_J3_4,upper_arm,0.0,29.788,ok
+Bearing_6700_J3_4,forearm,0.0,11.45,ok
+J3_ic_flange,Pin_3x25_J3_0,2.697,0.0,press-fit overlap
+J3_ic_flange,Pin_3x25_J3_1,2.697,0.0,press-fit overlap
+J3_ic_flange,Pin_3x25_J3_2,2.697,0.0,press-fit overlap
+J3_ic_flange,Pin_3x25_J3_3,2.697,0.0,press-fit overlap
+J3_ic_flange,Pin_3x25_J3_4,2.697,0.0,press-fit overlap
+J3_ic_flange,Pin_3x25_J3_5,2.697,0.0,press-fit overlap
+J3_ic_flange,Pin_3x25_J3_6,2.697,0.0,press-fit overlap
+J3_ic_flange,Pin_3x25_J3_7,2.697,0.0,press-fit overlap
+J3_ic_flange,Motor_J3,0.0,1.0,ok
+J3_ic_flange,upper_arm,0.0,15.251,ok
+J3_ic_flange,forearm,0.0,0.2,ok
+Pin_3x25_J3_0,Motor_J3,0.0,2.45,ok
+Pin_3x25_J3_0,J3_act_cover,0.0,9.253,ok
+Pin_3x25_J3_0,upper_arm,0.0,33.682,ok
+Pin_3x25_J3_0,forearm,0.0,3.5,ok
+Pin_3x25_J3_1,Motor_J3,0.0,2.45,ok
+Pin_3x25_J3_1,J3_act_cover,0.0,12.474,ok
+Pin_3x25_J3_1,upper_arm,0.0,41.426,ok
+Pin_3x25_J3_1,forearm,0.0,3.5,ok
+Pin_3x25_J3_2,Motor_J3,0.0,2.45,ok
+Pin_3x25_J3_2,J3_act_cover,0.0,9.253,ok
+Pin_3x25_J3_2,upper_arm,0.0,44.637,ok
+Pin_3x25_J3_2,forearm,0.0,3.5,ok
+Pin_3x25_J3_3,Motor_J3,0.0,2.45,ok
+Pin_3x25_J3_3,J3_act_cover,0.0,12.474,ok
+Pin_3x25_J3_3,upper_arm,0.0,41.426,ok
+Pin_3x25_J3_3,forearm,0.0,3.5,ok
+Pin_3x25_J3_4,Motor_J3,0.0,2.45,ok
+Pin_3x25_J3_4,J3_act_cover,0.0,9.253,ok
+Pin_3x25_J3_4,upper_arm,0.0,33.682,ok
+Pin_3x25_J3_4,forearm,0.0,3.5,ok
+Pin_3x25_J3_5,Motor_J3,0.0,2.45,ok
+Pin_3x25_J3_5,J3_act_cover,0.0,12.474,ok
+Pin_3x25_J3_5,upper_arm,0.0,25.959,ok
+Pin_3x25_J3_5,forearm,0.0,3.5,ok
+Pin_3x25_J3_6,Motor_J3,0.0,2.45,ok
+Pin_3x25_J3_6,J3_act_cover,0.0,10.484,ok
+Pin_3x25_J3_6,upper_arm,0.0,22.771,ok
+Pin_3x25_J3_6,forearm,0.0,3.5,ok
+Pin_3x25_J3_7,Motor_J3,0.0,2.45,ok
+Pin_3x25_J3_7,J3_act_cover,0.0,12.474,ok
+Pin_3x25_J3_7,upper_arm,0.0,25.959,ok
+Pin_3x25_J3_7,forearm,0.0,3.5,ok
+Motor_J3,J3_act_cover,0.0,0.577,ok
+Motor_J3,upper_arm,0.0,24.442,ok
+Motor_J3,forearm,0.0,9.95,ok
+J3_act_cover,forearm,0.0,26.266,ok
+J4_cheek_drive,J4_ic_housing,0.0,0.2,ok
+J4_cheek_drive,J4_ic_cam,0.0,13.5,ok
+J4_cheek_drive,J4_ic_disc1,0.0,3.166,ok
+J4_cheek_drive,Bearing_6700_J4_1,0.0,11.0,ok
+J4_cheek_drive,J4_ic_disc2,0.0,3.16,ok
+J4_cheek_drive,Bearing_6700_J4_2,0.0,11.0,ok
+J4_cheek_drive,Pin_3x25_J4_0,0.0,6.5,ok
+J4_cheek_drive,Pin_3x25_J4_1,0.0,6.5,ok
+J4_cheek_drive,Pin_3x25_J4_2,0.0,6.5,ok
+J4_cheek_drive,Pin_3x25_J4_3,0.0,6.5,ok
+J4_cheek_drive,Pin_3x25_J4_4,0.0,6.5,ok
+J4_cheek_drive,Pin_3x25_J4_5,0.0,6.5,ok
+J4_cheek_drive,Pin_3x25_J4_6,0.0,6.5,ok
+J4_cheek_drive,Pin_3x25_J4_7,0.0,6.5,ok
+J4_cheek_drive,Motor_J4,0.0,4.4,ok
+J4_cheek_drive,J4_act_cover,0.0,0.2,ok
 J4_cheek_drive,forearm,0.0,0.2,ok
-J4_motor_bracket,Motor_J4,0.0,0.2,ok
-J4_motor_bracket,Pulley_GT2_20T_owned_J4,0.0,3.97,ok
-J4_motor_bracket,Belt_J4,0.0,10.288,ok
-J4_ring,Bearing_6802_J4_input,0.0,0.025,press/contact (exempt)
-J4_ring,J4_input_journal,0.0,3.808,ok
-J4_ring,J4_input_front,0.0,8.085,ok
-J4_ring,Pin_6x30_J4_axle,0.0,9.025,ok
-J4_ring,J4_disc1,0.0,0.16,ok
-J4_ring,Bearing_6802_J4_cam1,0.0,1.0,ok
-J4_ring,J4_flange,0.0,0.3,ok
-J4_ring,Bearing_6802_J4_flange,0.0,6.8,ok
-J4_ring,Pin_6x30_J4_0,0.0,1.37,ok
-J4_ring,Pin_6x30_J4_1,0.0,1.37,ok
-J4_ring,Pin_6x30_J4_2,0.0,1.37,ok
-J4_ring,Pin_6x30_J4_3,0.0,1.37,ok
-J4_ring,forearm,0.0,7.0,ok
-J4_ring,wrist_frame,0.0,0.5,ok
-Bearing_6802_J4_input,J4_input_journal,9.45,0.0,press-fit overlap
-Bearing_6802_J4_input,Pin_6x30_J4_axle,0.0,4.5,ok
-Bearing_6802_J4_input,forearm,0.0,28.0,ok
-J4_input_journal,J4_input_front,0.0,0.2,ok
-J4_input_journal,J4_pulley,0.0,0.199,ok
-J4_input_journal,Pin_6x30_J4_axle,26.169,0.0,press-fit overlap
-J4_input_journal,J4_disc1,0.0,3.686,ok
-J4_input_journal,Bearing_6802_J4_cam1,0.0,0.0,press/contact (exempt)
-J4_input_journal,J4_flange,0.0,3.787,ok
-J4_input_journal,Bearing_6802_J4_flange,0.0,0.3,ok
-J4_input_journal,Belt_J4,0.0,6.453,ok
-J4_input_journal,forearm,0.0,32.46,ok
-J4_input_front,Pin_6x30_J4_axle,0.841,0.0,press-fit overlap
-J4_input_front,J4_disc1,0.0,3.73,ok
-J4_input_front,Bearing_6802_J4_cam1,0.0,0.7,ok
-J4_input_front,J4_flange,0.0,2.5,ok
-J4_input_front,Bearing_6802_J4_flange,0.0,0.0,press/contact (exempt)
-J4_input_front,forearm,0.0,32.5,ok
-J4_pulley,Pin_6x30_J4_axle,0.0,2.196,ok
-J4_pulley,Belt_J4,0.0,0.2,ok
-Pin_6x30_J4_axle,J4_disc1,0.0,8.225,ok
-Pin_6x30_J4_axle,Bearing_6802_J4_cam1,0.0,3.75,ok
-Pin_6x30_J4_axle,J4_flange,0.0,7.0,ok
-Pin_6x30_J4_axle,Bearing_6802_J4_flange,0.0,4.5,ok
-Pin_6x30_J4_axle,Belt_J4,0.0,9.678,ok
-Pin_6x30_J4_axle,forearm,0.0,37.0,ok
-J4_disc1,Bearing_6802_J4_cam1,9.415,0.0,press-fit overlap
-J4_disc1,J4_flange,0.0,0.3,ok
-J4_disc1,Bearing_6802_J4_flange,0.0,0.3,ok
-J4_disc1,Pin_6x30_J4_0,0.0,0.1,press/contact (exempt)
-J4_disc1,Pin_6x30_J4_1,0.0,0.1,press/contact (exempt)
-J4_disc1,Pin_6x30_J4_2,0.0,0.1,press/contact (exempt)
-J4_disc1,Pin_6x30_J4_3,0.0,0.1,press/contact (exempt)
-J4_disc1,forearm,0.0,15.455,ok
-Bearing_6802_J4_cam1,J4_flange,0.0,0.8,ok
-Bearing_6802_J4_cam1,Bearing_6802_J4_flange,0.0,0.8,ok
-Bearing_6802_J4_cam1,Pin_6x30_J4_0,0.0,2.078,ok
-Bearing_6802_J4_cam1,Pin_6x30_J4_1,0.0,3.138,ok
-Bearing_6802_J4_cam1,Pin_6x30_J4_2,0.0,3.138,ok
-Bearing_6802_J4_cam1,Pin_6x30_J4_3,0.0,2.078,ok
-Bearing_6802_J4_cam1,forearm,0.0,28.0,ok
-J4_flange,Bearing_6802_J4_flange,0.0,0.0,press/contact (exempt)
-J4_flange,Pin_6x30_J4_0,7.127,0.0,press-fit overlap
-J4_flange,Pin_6x30_J4_1,7.127,0.0,press-fit overlap
-J4_flange,Pin_6x30_J4_2,7.127,0.0,press-fit overlap
-J4_flange,Pin_6x30_J4_3,7.127,0.0,press-fit overlap
-J4_flange,forearm,0.0,16.0,ok
-J4_flange,wrist_frame,0.0,0.2,ok
-Bearing_6802_J4_flange,Pin_6x30_J4_0,0.0,2.6,ok
-Bearing_6802_J4_flange,Pin_6x30_J4_1,0.0,2.6,ok
-Bearing_6802_J4_flange,Pin_6x30_J4_2,0.0,2.6,ok
-Bearing_6802_J4_flange,Pin_6x30_J4_3,0.0,2.6,ok
-Bearing_6802_J4_flange,forearm,0.0,28.0,ok
-Pin_6x30_J4_0,forearm,0.0,24.555,ok
-Pin_6x30_J4_0,wrist_frame,0.0,0.05,press/contact (exempt)
-Pin_6x30_J4_1,forearm,0.0,24.555,ok
-Pin_6x30_J4_1,wrist_frame,0.0,0.05,press/contact (exempt)
-Pin_6x30_J4_2,forearm,0.0,49.445,ok
-Pin_6x30_J4_2,wrist_frame,0.0,0.05,press/contact (exempt)
-Pin_6x30_J4_3,forearm,0.0,49.445,ok
-Pin_6x30_J4_3,wrist_frame,0.0,0.05,press/contact (exempt)
-Motor_J4,Pulley_GT2_20T_owned_J4,0.0,0.2,ok
-Motor_J4,Belt_J4,0.0,3.812,ok
-Pulley_GT2_20T_owned_J4,Belt_J4,0.0,0.2,ok
-J5_cheek_drive,J5_motor_bracket,0.0,0.2,ok
-J5_cheek_drive,J5_ring,0.0,0.2,ok
-J5_cheek_drive,Bearing_6802_J5_input,0.0,0.2,ok
-J5_cheek_drive,J5_input_journal,0.0,2.96,ok
-J5_cheek_drive,J5_pulley,0.0,0.296,ok
-J5_cheek_drive,Pin_6x30_J5_axle,0.0,7.5,ok
-J5_cheek_drive,Motor_J5,0.0,9.0,ok
-J5_cheek_drive,Pulley_GT2_20T_owned_J5,0.0,3.543,ok
+J4_ic_housing,J4_ic_cam,0.0,0.762,ok
+J4_ic_housing,J4_ic_disc1,0.0,0.16,ok
+J4_ic_housing,Bearing_6700_J4_1,0.0,0.4,ok
+J4_ic_housing,J4_ic_disc2,0.0,0.16,ok
+J4_ic_housing,Bearing_6700_J4_2,0.0,4.7,ok
+J4_ic_housing,J4_ic_disc3,0.0,0.16,ok
+J4_ic_housing,Bearing_6700_J4_3,0.0,7.006,ok
+J4_ic_housing,J4_ic_disc4,0.0,0.16,ok
+J4_ic_housing,Bearing_6700_J4_4,0.0,7.0,ok
+J4_ic_housing,J4_ic_flange,0.0,0.15,ok
+J4_ic_housing,Pin_3x25_J4_0,0.0,0.25,ok
+J4_ic_housing,Pin_3x25_J4_1,0.0,0.25,ok
+J4_ic_housing,Pin_3x25_J4_2,0.0,0.25,ok
+J4_ic_housing,Pin_3x25_J4_3,0.0,0.25,ok
+J4_ic_housing,Pin_3x25_J4_4,0.0,0.25,ok
+J4_ic_housing,Pin_3x25_J4_5,0.0,0.25,ok
+J4_ic_housing,Pin_3x25_J4_6,0.0,0.25,ok
+J4_ic_housing,Pin_3x25_J4_7,0.0,0.25,ok
+J4_ic_housing,Motor_J4,0.0,0.175,ok
+J4_ic_housing,J4_act_cover,0.0,0.577,ok
+J4_ic_housing,forearm,0.0,19.5,ok
+J4_ic_cam,J4_ic_disc1,0.0,1.483,ok
+J4_ic_cam,Bearing_6700_J4_1,0.0,0.0,press/contact (exempt)
+J4_ic_cam,J4_ic_disc2,0.0,1.483,ok
+J4_ic_cam,Bearing_6700_J4_2,0.0,0.0,press/contact (exempt)
+J4_ic_cam,J4_ic_disc3,0.0,1.483,ok
+J4_ic_cam,Bearing_6700_J4_3,0.0,0.0,press/contact (exempt)
+J4_ic_cam,J4_ic_disc4,0.0,1.483,ok
+J4_ic_cam,Bearing_6700_J4_4,0.0,0.0,press/contact (exempt)
+J4_ic_cam,J4_ic_flange,0.0,0.7,ok
+J4_ic_cam,Motor_J4,0.0,0.0,press/contact (exempt)
+J4_ic_cam,J4_act_cover,0.0,16.253,ok
+J4_ic_cam,forearm,0.0,35.0,ok
+J4_ic_disc1,Bearing_6700_J4_1,4.705,0.0,press-fit overlap
+J4_ic_disc1,J4_ic_disc2,0.0,0.3,ok
+J4_ic_disc1,Bearing_6700_J4_2,0.0,0.3,ok
+J4_ic_disc1,Pin_3x25_J4_0,0.0,0.05,press/contact (exempt)
+J4_ic_disc1,Pin_3x25_J4_1,0.0,0.05,press/contact (exempt)
+J4_ic_disc1,Pin_3x25_J4_2,0.0,0.05,press/contact (exempt)
+J4_ic_disc1,Pin_3x25_J4_3,0.0,0.05,press/contact (exempt)
+J4_ic_disc1,Pin_3x25_J4_4,0.0,0.05,press/contact (exempt)
+J4_ic_disc1,Pin_3x25_J4_5,0.0,0.05,press/contact (exempt)
+J4_ic_disc1,Pin_3x25_J4_6,0.0,0.05,press/contact (exempt)
+J4_ic_disc1,Pin_3x25_J4_7,0.0,0.05,press/contact (exempt)
+J4_ic_disc1,Motor_J4,0.0,2.6,ok
+J4_ic_disc1,J4_act_cover,0.0,6.097,ok
+Bearing_6700_J4_1,J4_ic_disc2,0.0,0.3,ok
+Bearing_6700_J4_1,Bearing_6700_J4_2,0.0,0.3,ok
+Bearing_6700_J4_1,Pin_3x25_J4_1,0.0,1.652,ok
+Bearing_6700_J4_1,Pin_3x25_J4_3,0.0,2.359,ok
+Bearing_6700_J4_1,Pin_3x25_J4_5,0.0,2.359,ok
+Bearing_6700_J4_1,Pin_3x25_J4_7,0.0,1.652,ok
+Bearing_6700_J4_1,Motor_J4,0.0,2.0,ok
+Bearing_6700_J4_1,J4_act_cover,0.0,13.756,ok
+J4_ic_disc2,Bearing_6700_J4_2,4.705,0.0,press-fit overlap
+J4_ic_disc2,J4_ic_disc3,0.0,0.3,ok
+J4_ic_disc2,Bearing_6700_J4_3,0.0,0.3,ok
+J4_ic_disc2,Pin_3x25_J4_0,13.906,0.0,press-fit overlap
+J4_ic_disc2,Pin_3x25_J4_1,9.38,0.0,press-fit overlap
+J4_ic_disc2,Pin_3x25_J4_2,6.699,0.0,press-fit overlap
+J4_ic_disc2,Pin_3x25_J4_3,8.569,0.0,press-fit overlap
+J4_ic_disc2,Pin_3x25_J4_4,13.027,0.0,press-fit overlap
+J4_ic_disc2,Pin_3x25_J4_5,16.761,0.0,press-fit overlap
+J4_ic_disc2,Pin_3x25_J4_6,18.279,0.0,press-fit overlap
+J4_ic_disc2,Pin_3x25_J4_7,17.262,0.0,press-fit overlap
+J4_ic_disc2,Motor_J4,0.0,4.56,ok
+J4_ic_disc2,forearm,0.0,24.66,ok
+Bearing_6700_J4_2,J4_ic_disc3,0.0,0.3,ok
+Bearing_6700_J4_2,Bearing_6700_J4_3,0.0,0.3,ok
+Bearing_6700_J4_2,Pin_3x25_J4_1,0.0,2.359,ok
+Bearing_6700_J4_2,Pin_3x25_J4_3,0.0,1.652,ok
+Bearing_6700_J4_2,Pin_3x25_J4_5,0.0,1.652,ok
+Bearing_6700_J4_2,Pin_3x25_J4_7,0.0,2.359,ok
+Bearing_6700_J4_2,Motor_J4,0.0,2.085,ok
+Bearing_6700_J4_2,forearm,0.0,32.5,ok
+J4_ic_disc3,Bearing_6700_J4_3,4.705,0.0,press-fit overlap
+J4_ic_disc3,J4_ic_disc4,0.0,0.3,ok
+J4_ic_disc3,Bearing_6700_J4_4,0.0,0.3,ok
+J4_ic_disc3,Pin_3x25_J4_0,13.906,0.0,press-fit overlap
+J4_ic_disc3,Pin_3x25_J4_1,9.38,0.0,press-fit overlap
+J4_ic_disc3,Pin_3x25_J4_2,6.699,0.0,press-fit overlap
+J4_ic_disc3,Pin_3x25_J4_3,8.569,0.0,press-fit overlap
+J4_ic_disc3,Pin_3x25_J4_4,13.027,0.0,press-fit overlap
+J4_ic_disc3,Pin_3x25_J4_5,16.761,0.0,press-fit overlap
+J4_ic_disc3,Pin_3x25_J4_6,18.279,0.0,press-fit overlap
+J4_ic_disc3,Pin_3x25_J4_7,17.262,0.0,press-fit overlap
+J4_ic_disc3,Motor_J4,0.0,4.56,ok
+J4_ic_disc3,forearm,0.0,24.66,ok
+Bearing_6700_J4_3,J4_ic_disc4,0.0,0.3,ok
+Bearing_6700_J4_3,Bearing_6700_J4_4,0.0,0.3,ok
+Bearing_6700_J4_3,Pin_3x25_J4_1,0.0,2.359,ok
+Bearing_6700_J4_3,Pin_3x25_J4_3,0.0,1.652,ok
+Bearing_6700_J4_3,Pin_3x25_J4_5,0.0,1.652,ok
+Bearing_6700_J4_3,Pin_3x25_J4_7,0.0,2.359,ok
+Bearing_6700_J4_3,Motor_J4,0.0,2.085,ok
+Bearing_6700_J4_3,forearm,0.0,32.5,ok
+J4_ic_disc4,Bearing_6700_J4_4,4.705,0.0,press-fit overlap
+J4_ic_disc4,J4_ic_flange,0.0,0.7,ok
+J4_ic_disc4,Pin_3x25_J4_0,0.0,0.05,press/contact (exempt)
+J4_ic_disc4,Pin_3x25_J4_1,0.0,0.05,press/contact (exempt)
+J4_ic_disc4,Pin_3x25_J4_2,0.0,0.05,press/contact (exempt)
+J4_ic_disc4,Pin_3x25_J4_3,0.0,0.05,press/contact (exempt)
+J4_ic_disc4,Pin_3x25_J4_4,0.0,0.05,press/contact (exempt)
+J4_ic_disc4,Pin_3x25_J4_5,0.0,0.05,press/contact (exempt)
+J4_ic_disc4,Pin_3x25_J4_6,0.0,0.05,press/contact (exempt)
+J4_ic_disc4,Pin_3x25_J4_7,0.0,0.05,press/contact (exempt)
+J4_ic_disc4,Motor_J4,0.0,4.475,ok
+J4_ic_disc4,forearm,0.0,24.834,ok
+Bearing_6700_J4_4,J4_ic_flange,0.0,0.7,ok
+Bearing_6700_J4_4,Pin_3x25_J4_1,0.0,1.652,ok
+Bearing_6700_J4_4,Pin_3x25_J4_3,0.0,2.359,ok
+Bearing_6700_J4_4,Pin_3x25_J4_5,0.0,2.359,ok
+Bearing_6700_J4_4,Pin_3x25_J4_7,0.0,1.652,ok
+Bearing_6700_J4_4,Motor_J4,0.0,2.0,ok
+Bearing_6700_J4_4,forearm,0.0,32.5,ok
+J4_ic_flange,Pin_3x25_J4_0,2.697,0.0,press-fit overlap
+J4_ic_flange,Pin_3x25_J4_1,2.697,0.0,press-fit overlap
+J4_ic_flange,Pin_3x25_J4_2,2.697,0.0,press-fit overlap
+J4_ic_flange,Pin_3x25_J4_3,2.697,0.0,press-fit overlap
+J4_ic_flange,Pin_3x25_J4_4,2.697,0.0,press-fit overlap
+J4_ic_flange,Pin_3x25_J4_5,2.697,0.0,press-fit overlap
+J4_ic_flange,Pin_3x25_J4_6,2.697,0.0,press-fit overlap
+J4_ic_flange,Pin_3x25_J4_7,2.697,0.0,press-fit overlap
+J4_ic_flange,forearm,0.0,20.25,ok
+J4_ic_flange,wrist_frame,0.0,0.2,ok
+Pin_3x25_J4_0,Motor_J4,0.0,2.45,ok
+Pin_3x25_J4_0,J4_act_cover,0.0,9.253,ok
+Pin_3x25_J4_0,forearm,0.0,38.5,ok
+Pin_3x25_J4_1,Motor_J4,0.0,2.45,ok
+Pin_3x25_J4_1,J4_act_cover,0.0,12.474,ok
+Pin_3x25_J4_1,forearm,0.0,30.722,ok
+Pin_3x25_J4_2,Motor_J4,0.0,2.45,ok
+Pin_3x25_J4_2,J4_act_cover,0.0,9.253,ok
+Pin_3x25_J4_2,forearm,0.0,27.5,ok
+Pin_3x25_J4_3,Motor_J4,0.0,2.45,ok
+Pin_3x25_J4_3,J4_act_cover,0.0,12.474,ok
+Pin_3x25_J4_3,forearm,0.0,30.722,ok
+Pin_3x25_J4_4,Motor_J4,0.0,2.45,ok
+Pin_3x25_J4_4,J4_act_cover,0.0,9.253,ok
+Pin_3x25_J4_4,forearm,0.0,38.5,ok
+Pin_3x25_J4_5,Motor_J4,0.0,2.45,ok
+Pin_3x25_J4_5,J4_act_cover,0.0,12.474,ok
+Pin_3x25_J4_5,forearm,0.0,46.278,ok
+Pin_3x25_J4_6,Motor_J4,0.0,2.45,ok
+Pin_3x25_J4_6,J4_act_cover,0.0,9.253,ok
+Pin_3x25_J4_6,forearm,0.0,49.5,ok
+Pin_3x25_J4_7,Motor_J4,0.0,2.45,ok
+Pin_3x25_J4_7,J4_act_cover,0.0,12.474,ok
+Pin_3x25_J4_7,forearm,0.0,46.278,ok
+Motor_J4,J4_act_cover,0.0,0.577,ok
+Motor_J4,forearm,0.0,22.618,ok
+J4_act_cover,lm2596_bay_lid,0.0,0.2,ok
+J4_act_cover,LM2596_U15,0.0,0.2,ok
+lm2596_bay_lid,LM2596_U15,903.0,0.0,OVERLAP
+J5_cheek_drive,J5_ic_housing,0.0,0.2,ok
+J5_cheek_drive,J5_ic_cam,0.0,13.5,ok
+J5_cheek_drive,J5_ic_disc1,0.0,3.166,ok
+J5_cheek_drive,Bearing_6700_J5_1,0.0,11.0,ok
+J5_cheek_drive,J5_ic_disc2,0.0,3.16,ok
+J5_cheek_drive,Bearing_6700_J5_2,0.0,11.0,ok
+J5_cheek_drive,Pin_3x25_J5_0,0.0,6.5,ok
+J5_cheek_drive,Pin_3x25_J5_1,0.0,6.5,ok
+J5_cheek_drive,Pin_3x25_J5_2,0.0,6.5,ok
+J5_cheek_drive,Pin_3x25_J5_3,0.0,6.5,ok
+J5_cheek_drive,Pin_3x25_J5_4,0.0,6.5,ok
+J5_cheek_drive,Pin_3x25_J5_5,0.0,6.5,ok
+J5_cheek_drive,Pin_3x25_J5_6,0.0,6.5,ok
+J5_cheek_drive,Pin_3x25_J5_7,0.0,6.5,ok
+J5_cheek_drive,Motor_J5,0.0,4.4,ok
+J5_cheek_drive,J5_act_cover,0.0,0.2,ok
 J5_cheek_drive,wrist_frame,0.0,0.2,ok
-J5_motor_bracket,J5_pulley,0.0,9.051,ok
-J5_motor_bracket,Motor_J5,0.0,0.2,ok
-J5_motor_bracket,Pulley_GT2_20T_owned_J5,0.0,3.97,ok
-J5_motor_bracket,Belt_J5,0.0,10.288,ok
-J5_motor_bracket,wrist_frame,0.0,23.631,ok
-J5_ring,Bearing_6802_J5_input,0.0,0.025,press/contact (exempt)
-J5_ring,J5_input_journal,0.0,3.808,ok
-J5_ring,J5_input_front,0.0,8.085,ok
-J5_ring,Pin_6x30_J5_axle,0.0,9.025,ok
-J5_ring,J5_disc1,0.0,0.16,ok
-J5_ring,Bearing_6802_J5_cam1,0.0,1.0,ok
-J5_ring,J5_flange,0.0,0.3,ok
-J5_ring,Bearing_6802_J5_flange,0.0,6.8,ok
-J5_ring,Pin_6x30_J5_0,0.0,1.37,ok
-J5_ring,Pin_6x30_J5_1,0.0,1.37,ok
-J5_ring,Pin_6x30_J5_2,0.0,1.37,ok
-J5_ring,Pin_6x30_J5_3,0.0,1.37,ok
-J5_ring,wrist_frame,0.0,0.937,ok
-J5_ring,wrist_yaw_body,0.0,0.5,ok
-J5_ring,j6_carrier,0.0,1.1,ok
-Bearing_6802_J5_input,J5_input_journal,9.45,0.0,press-fit overlap
-Bearing_6802_J5_input,Pin_6x30_J5_axle,0.0,4.5,ok
-Bearing_6802_J5_input,wrist_frame,0.0,21.937,ok
-J5_input_journal,J5_input_front,0.0,0.2,ok
-J5_input_journal,J5_pulley,0.0,0.199,ok
-J5_input_journal,Pin_6x30_J5_axle,26.169,0.0,press-fit overlap
-J5_input_journal,J5_disc1,0.0,3.686,ok
-J5_input_journal,Bearing_6802_J5_cam1,0.0,0.0,press/contact (exempt)
-J5_input_journal,J5_flange,0.0,3.787,ok
-J5_input_journal,Bearing_6802_J5_flange,0.0,0.3,ok
-J5_input_journal,Belt_J5,0.0,3.725,ok
-J5_input_journal,wrist_frame,0.0,26.397,ok
-J5_input_front,Pin_6x30_J5_axle,0.841,0.0,press-fit overlap
-J5_input_front,J5_disc1,0.0,3.73,ok
-J5_input_front,Bearing_6802_J5_cam1,0.0,0.7,ok
-J5_input_front,J5_flange,0.0,2.5,ok
-J5_input_front,Bearing_6802_J5_flange,0.0,0.0,press/contact (exempt)
-J5_input_front,wrist_frame,0.0,28.52,ok
-J5_pulley,Pin_6x30_J5_axle,0.0,2.196,ok
-J5_pulley,Belt_J5,0.0,0.2,ok
-J5_pulley,wrist_frame,0.0,23.387,ok
-Pin_6x30_J5_axle,J5_disc1,0.0,8.225,ok
-Pin_6x30_J5_axle,Bearing_6802_J5_cam1,0.0,3.75,ok
-Pin_6x30_J5_axle,J5_flange,0.0,7.0,ok
-Pin_6x30_J5_axle,Bearing_6802_J5_flange,0.0,4.5,ok
-Pin_6x30_J5_axle,Belt_J5,0.0,6.495,ok
-Pin_6x30_J5_axle,wrist_frame,0.0,30.937,ok
-J5_disc1,Bearing_6802_J5_cam1,9.415,0.0,press-fit overlap
-J5_disc1,J5_flange,0.0,0.3,ok
-J5_disc1,Bearing_6802_J5_flange,0.0,0.3,ok
-J5_disc1,Pin_6x30_J5_0,0.0,0.1,press/contact (exempt)
-J5_disc1,Pin_6x30_J5_1,0.0,0.1,press/contact (exempt)
-J5_disc1,Pin_6x30_J5_2,0.0,0.1,press/contact (exempt)
-J5_disc1,Pin_6x30_J5_3,0.0,0.1,press/contact (exempt)
-J5_disc1,wrist_frame,0.0,10.526,ok
-Bearing_6802_J5_cam1,J5_flange,0.0,0.8,ok
-Bearing_6802_J5_cam1,Bearing_6802_J5_flange,0.0,0.8,ok
-Bearing_6802_J5_cam1,Pin_6x30_J5_0,0.0,2.078,ok
-Bearing_6802_J5_cam1,Pin_6x30_J5_1,0.0,3.138,ok
-Bearing_6802_J5_cam1,Pin_6x30_J5_2,0.0,3.138,ok
-Bearing_6802_J5_cam1,Pin_6x30_J5_3,0.0,2.078,ok
-Bearing_6802_J5_cam1,wrist_frame,0.0,22.421,ok
-J5_flange,Bearing_6802_J5_flange,0.0,0.0,press/contact (exempt)
-J5_flange,Pin_6x30_J5_0,7.127,0.0,press-fit overlap
-J5_flange,Pin_6x30_J5_1,7.127,0.0,press-fit overlap
-J5_flange,Pin_6x30_J5_2,7.127,0.0,press-fit overlap
-J5_flange,Pin_6x30_J5_3,7.127,0.0,press-fit overlap
-J5_flange,wrist_frame,0.0,14.676,ok
-J5_flange,wrist_yaw_body,0.0,0.2,ok
-J5_flange,j6_carrier,0.0,1.697,ok
-Bearing_6802_J5_flange,Pin_6x30_J5_0,0.0,2.6,ok
-Bearing_6802_J5_flange,Pin_6x30_J5_1,0.0,2.6,ok
-Bearing_6802_J5_flange,Pin_6x30_J5_2,0.0,2.6,ok
-Bearing_6802_J5_flange,Pin_6x30_J5_3,0.0,2.6,ok
-Bearing_6802_J5_flange,wrist_frame,0.0,24.451,ok
-Pin_6x30_J5_0,wrist_frame,0.0,29.555,ok
-Pin_6x30_J5_0,wrist_yaw_body,0.0,0.035,press/contact (exempt)
-Pin_6x30_J5_1,wrist_frame,0.0,34.1,ok
-Pin_6x30_J5_1,wrist_yaw_body,0.0,0.035,press/contact (exempt)
-Pin_6x30_J5_2,wrist_frame,0.0,24.294,ok
-Pin_6x30_J5_2,wrist_yaw_body,0.0,0.035,press/contact (exempt)
-Pin_6x30_J5_3,wrist_frame,0.0,18.801,ok
-Pin_6x30_J5_3,wrist_yaw_body,0.0,0.035,press/contact (exempt)
-Motor_J5,Pulley_GT2_20T_owned_J5,0.0,0.2,ok
-Motor_J5,Belt_J5,0.0,3.812,ok
-Motor_J5,wrist_frame,0.0,32.533,ok
-Pulley_GT2_20T_owned_J5,Belt_J5,0.0,0.2,ok
-Belt_J5,wrist_frame,0.0,23.041,ok
+J5_ic_housing,J5_ic_cam,0.0,0.762,ok
+J5_ic_housing,J5_ic_disc1,0.0,0.16,ok
+J5_ic_housing,Bearing_6700_J5_1,0.0,0.4,ok
+J5_ic_housing,J5_ic_disc2,0.0,0.16,ok
+J5_ic_housing,Bearing_6700_J5_2,0.0,4.7,ok
+J5_ic_housing,J5_ic_disc3,0.0,0.16,ok
+J5_ic_housing,Bearing_6700_J5_3,0.0,7.006,ok
+J5_ic_housing,J5_ic_disc4,0.0,0.16,ok
+J5_ic_housing,Bearing_6700_J5_4,0.0,7.0,ok
+J5_ic_housing,J5_ic_flange,0.0,0.15,ok
+J5_ic_housing,Pin_3x25_J5_0,0.0,0.25,ok
+J5_ic_housing,Pin_3x25_J5_1,0.0,0.25,ok
+J5_ic_housing,Pin_3x25_J5_2,0.0,0.25,ok
+J5_ic_housing,Pin_3x25_J5_3,0.0,0.25,ok
+J5_ic_housing,Pin_3x25_J5_4,0.0,0.25,ok
+J5_ic_housing,Pin_3x25_J5_5,0.0,0.25,ok
+J5_ic_housing,Pin_3x25_J5_6,0.0,0.25,ok
+J5_ic_housing,Pin_3x25_J5_7,0.0,0.25,ok
+J5_ic_housing,Motor_J5,0.0,0.175,ok
+J5_ic_housing,J5_act_cover,0.0,0.577,ok
+J5_ic_housing,wrist_frame,0.0,12.55,ok
+J5_ic_cam,J5_ic_disc1,0.0,1.483,ok
+J5_ic_cam,Bearing_6700_J5_1,0.0,0.0,press/contact (exempt)
+J5_ic_cam,J5_ic_disc2,0.0,1.483,ok
+J5_ic_cam,Bearing_6700_J5_2,0.0,0.0,press/contact (exempt)
+J5_ic_cam,J5_ic_disc3,0.0,1.483,ok
+J5_ic_cam,Bearing_6700_J5_3,0.0,0.0,press/contact (exempt)
+J5_ic_cam,J5_ic_disc4,0.0,1.483,ok
+J5_ic_cam,Bearing_6700_J5_4,0.0,0.0,press/contact (exempt)
+J5_ic_cam,J5_ic_flange,0.0,0.7,ok
+J5_ic_cam,Motor_J5,0.0,0.0,press/contact (exempt)
+J5_ic_cam,J5_act_cover,0.0,16.753,ok
+J5_ic_cam,wrist_frame,0.0,28.881,ok
+J5_ic_disc1,Bearing_6700_J5_1,4.705,0.0,press-fit overlap
+J5_ic_disc1,J5_ic_disc2,0.0,0.3,ok
+J5_ic_disc1,Bearing_6700_J5_2,0.0,0.3,ok
+J5_ic_disc1,Pin_3x25_J5_0,0.0,0.05,press/contact (exempt)
+J5_ic_disc1,Pin_3x25_J5_1,0.0,0.05,press/contact (exempt)
+J5_ic_disc1,Pin_3x25_J5_2,0.0,0.05,press/contact (exempt)
+J5_ic_disc1,Pin_3x25_J5_3,0.0,0.05,press/contact (exempt)
+J5_ic_disc1,Pin_3x25_J5_4,0.0,0.05,press/contact (exempt)
+J5_ic_disc1,Pin_3x25_J5_5,0.0,0.05,press/contact (exempt)
+J5_ic_disc1,Pin_3x25_J5_6,0.0,0.05,press/contact (exempt)
+J5_ic_disc1,Pin_3x25_J5_7,0.0,0.05,press/contact (exempt)
+J5_ic_disc1,Motor_J5,0.0,2.6,ok
+J5_ic_disc1,J5_act_cover,0.0,6.596,ok
+J5_ic_disc1,wrist_frame,0.0,18.576,ok
+Bearing_6700_J5_1,J5_ic_disc2,0.0,0.3,ok
+Bearing_6700_J5_1,Bearing_6700_J5_2,0.0,0.3,ok
+Bearing_6700_J5_1,Pin_3x25_J5_1,0.0,1.652,ok
+Bearing_6700_J5_1,Pin_3x25_J5_3,0.0,2.359,ok
+Bearing_6700_J5_1,Pin_3x25_J5_5,0.0,2.359,ok
+Bearing_6700_J5_1,Pin_3x25_J5_7,0.0,1.652,ok
+Bearing_6700_J5_1,Motor_J5,0.0,2.0,ok
+Bearing_6700_J5_1,J5_act_cover,0.0,14.256,ok
+Bearing_6700_J5_1,wrist_frame,0.0,26.381,ok
+J5_ic_disc2,Bearing_6700_J5_2,4.705,0.0,press-fit overlap
+J5_ic_disc2,J5_ic_disc3,0.0,0.3,ok
+J5_ic_disc2,Bearing_6700_J5_3,0.0,0.3,ok
+J5_ic_disc2,Pin_3x25_J5_0,13.906,0.0,press-fit overlap
+J5_ic_disc2,Pin_3x25_J5_1,9.38,0.0,press-fit overlap
+J5_ic_disc2,Pin_3x25_J5_2,6.699,0.0,press-fit overlap
+J5_ic_disc2,Pin_3x25_J5_3,8.569,0.0,press-fit overlap
+J5_ic_disc2,Pin_3x25_J5_4,13.027,0.0,press-fit overlap
+J5_ic_disc2,Pin_3x25_J5_5,16.761,0.0,press-fit overlap
+J5_ic_disc2,Pin_3x25_J5_6,18.279,0.0,press-fit overlap
+J5_ic_disc2,Pin_3x25_J5_7,17.262,0.0,press-fit overlap
+J5_ic_disc2,Motor_J5,0.0,4.56,ok
+J5_ic_disc2,wrist_frame,0.0,18.871,ok
+Bearing_6700_J5_2,J5_ic_disc3,0.0,0.3,ok
+Bearing_6700_J5_2,Bearing_6700_J5_3,0.0,0.3,ok
+Bearing_6700_J5_2,Pin_3x25_J5_1,0.0,2.359,ok
+Bearing_6700_J5_2,Pin_3x25_J5_3,0.0,1.652,ok
+Bearing_6700_J5_2,Pin_3x25_J5_5,0.0,1.652,ok
+Bearing_6700_J5_2,Pin_3x25_J5_7,0.0,2.359,ok
+Bearing_6700_J5_2,Motor_J5,0.0,2.085,ok
+Bearing_6700_J5_2,wrist_frame,0.0,26.499,ok
+J5_ic_disc3,Bearing_6700_J5_3,4.705,0.0,press-fit overlap
+J5_ic_disc3,J5_ic_disc4,0.0,0.3,ok
+J5_ic_disc3,Bearing_6700_J5_4,0.0,0.3,ok
+J5_ic_disc3,Pin_3x25_J5_0,13.906,0.0,press-fit overlap
+J5_ic_disc3,Pin_3x25_J5_1,9.38,0.0,press-fit overlap
+J5_ic_disc3,Pin_3x25_J5_2,6.699,0.0,press-fit overlap
+J5_ic_disc3,Pin_3x25_J5_3,8.569,0.0,press-fit overlap
+J5_ic_disc3,Pin_3x25_J5_4,13.027,0.0,press-fit overlap
+J5_ic_disc3,Pin_3x25_J5_5,16.761,0.0,press-fit overlap
+J5_ic_disc3,Pin_3x25_J5_6,18.279,0.0,press-fit overlap
+J5_ic_disc3,Pin_3x25_J5_7,17.262,0.0,press-fit overlap
+J5_ic_disc3,Motor_J5,0.0,4.56,ok
+J5_ic_disc3,wrist_frame,0.0,18.871,ok
+Bearing_6700_J5_3,J5_ic_disc4,0.0,0.3,ok
+Bearing_6700_J5_3,Bearing_6700_J5_4,0.0,0.3,ok
+Bearing_6700_J5_3,Pin_3x25_J5_1,0.0,2.359,ok
+Bearing_6700_J5_3,Pin_3x25_J5_3,0.0,1.652,ok
+Bearing_6700_J5_3,Pin_3x25_J5_5,0.0,1.652,ok
+Bearing_6700_J5_3,Pin_3x25_J5_7,0.0,2.359,ok
+Bearing_6700_J5_3,Motor_J5,0.0,2.085,ok
+Bearing_6700_J5_3,wrist_frame,0.0,26.499,ok
+J5_ic_disc4,Bearing_6700_J5_4,4.705,0.0,press-fit overlap
+J5_ic_disc4,J5_ic_flange,0.0,0.7,ok
+J5_ic_disc4,Pin_3x25_J5_0,0.0,0.05,press/contact (exempt)
+J5_ic_disc4,Pin_3x25_J5_1,0.0,0.05,press/contact (exempt)
+J5_ic_disc4,Pin_3x25_J5_2,0.0,0.05,press/contact (exempt)
+J5_ic_disc4,Pin_3x25_J5_3,0.0,0.05,press/contact (exempt)
+J5_ic_disc4,Pin_3x25_J5_4,0.0,0.05,press/contact (exempt)
+J5_ic_disc4,Pin_3x25_J5_5,0.0,0.05,press/contact (exempt)
+J5_ic_disc4,Pin_3x25_J5_6,0.0,0.05,press/contact (exempt)
+J5_ic_disc4,Pin_3x25_J5_7,0.0,0.05,press/contact (exempt)
+J5_ic_disc4,Motor_J5,0.0,4.475,ok
+J5_ic_disc4,wrist_frame,0.0,18.922,ok
+Bearing_6700_J5_4,J5_ic_flange,0.0,0.7,ok
+Bearing_6700_J5_4,Pin_3x25_J5_1,0.0,1.652,ok
+Bearing_6700_J5_4,Pin_3x25_J5_3,0.0,2.359,ok
+Bearing_6700_J5_4,Pin_3x25_J5_5,0.0,2.359,ok
+Bearing_6700_J5_4,Pin_3x25_J5_7,0.0,1.652,ok
+Bearing_6700_J5_4,Motor_J5,0.0,2.0,ok
+Bearing_6700_J5_4,wrist_frame,0.0,26.626,ok
+J5_ic_flange,Pin_3x25_J5_0,2.697,0.0,press-fit overlap
+J5_ic_flange,Pin_3x25_J5_1,2.697,0.0,press-fit overlap
+J5_ic_flange,Pin_3x25_J5_2,2.697,0.0,press-fit overlap
+J5_ic_flange,Pin_3x25_J5_3,2.697,0.0,press-fit overlap
+J5_ic_flange,Pin_3x25_J5_4,2.697,0.0,press-fit overlap
+J5_ic_flange,Pin_3x25_J5_5,2.697,0.0,press-fit overlap
+J5_ic_flange,Pin_3x25_J5_6,2.697,0.0,press-fit overlap
+J5_ic_flange,Pin_3x25_J5_7,2.697,0.0,press-fit overlap
+J5_ic_flange,wrist_frame,0.0,18.809,ok
+J5_ic_flange,wrist_yaw_body,0.0,0.2,ok
+J5_ic_flange,j6_carrier,0.0,5.311,ok
+Pin_3x25_J5_0,Motor_J5,0.0,2.45,ok
+Pin_3x25_J5_0,J5_act_cover,0.0,10.484,ok
+Pin_3x25_J5_0,wrist_frame,0.0,32.2,ok
+Pin_3x25_J5_1,Motor_J5,0.0,2.45,ok
+Pin_3x25_J5_1,J5_act_cover,0.0,12.474,ok
+Pin_3x25_J5_1,wrist_frame,0.0,38.048,ok
+Pin_3x25_J5_2,Motor_J5,0.0,2.45,ok
+Pin_3x25_J5_2,J5_act_cover,0.0,9.253,ok
+Pin_3x25_J5_2,wrist_frame,0.0,43.379,ok
+Pin_3x25_J5_3,Motor_J5,0.0,2.45,ok
+Pin_3x25_J5_3,J5_act_cover,0.0,12.474,ok
+Pin_3x25_J5_3,wrist_frame,0.0,41.618,ok
+Pin_3x25_J5_4,Motor_J5,0.0,2.45,ok
+Pin_3x25_J5_4,J5_act_cover,0.0,9.253,ok
+Pin_3x25_J5_4,wrist_frame,0.0,35.388,ok
+Pin_3x25_J5_5,Motor_J5,0.0,2.45,ok
+Pin_3x25_J5_5,J5_act_cover,0.0,12.474,ok
+Pin_3x25_J5_5,wrist_frame,0.0,26.972,ok
+Pin_3x25_J5_6,Motor_J5,0.0,2.45,ok
+Pin_3x25_J5_6,J5_act_cover,0.0,9.253,ok
+Pin_3x25_J5_6,wrist_frame,0.0,21.55,ok
+Pin_3x25_J5_7,Motor_J5,0.0,2.45,ok
+Pin_3x25_J5_7,J5_act_cover,0.0,12.474,ok
+Pin_3x25_J5_7,wrist_frame,0.0,24.422,ok
+Motor_J5,J5_act_cover,0.0,0.577,ok
+Motor_J5,wrist_frame,0.0,12.741,ok
+J5_act_cover,wrist_frame,0.0,6.765,ok
 upper_arm,shell_upper_arm_a,0.0,0.2,ok
 upper_arm,shell_upper_arm_b,0.0,0.2,ok
 upper_arm,j3_encoder_bracket,0.0,0.2,ok

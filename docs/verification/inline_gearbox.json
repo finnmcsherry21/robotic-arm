@@ -37,6 +37,8 @@
    4.0
   ],
   "seat_out": 37.05,
+  "plain": true,
+  "bush_d": 30.3,
   "pin_d": 3.0,
   "pin_len": 25.0,
   "pin_r": 11.0,
@@ -55,6 +57,7 @@
    5.0
   ],
   "n_ins": 6,
+  "ins_a0": 30.0,
   "ins_r": 16.0
  },
  "ratio": 20,
@@ -164,7 +167,7 @@
   "min_gap_printed": {
    "ic_housing/ic_cam": 0.7615773105863912,
    "ic_housing/ic_disc": 0.1599965771091657,
-   "ic_housing/ic_flange": 0.1999999999999993,
+   "ic_housing/ic_flange": 0.14999999999999805,
    "ic_cam/ic_disc": 1.4826075003182722
   },
   "pass": true
@@ -181,21 +184,27 @@
    "fit": 0.0,
    "note": "line-to-line; PETG cam, coupon has no step: sand/ream if tight"
   },
-  "6706 in housing (snug)": {
+  "flange hub in plain bore (greased)": {
+   "seat": 30.3,
+   "part": 30.0,
+   "fit": 0.3000000000000007
+  },
+  "option: 6706 in housing_6706 / on hub": {
    "seat": 37.05,
    "part": 37.0,
    "fit": 0.04999999999999716
-  },
-  "6706 on flange hub": {
-   "seat": 30.0,
-   "part": 30.0,
-   "fit": 0.0
   },
   "3 mm pin in flange (press)": {
    "seat": 2.92,
    "part": 3.0,
    "fit": -0.08000000000000007,
    "note": "coupon 2.88/2.92/2.96"
+  },
+  "snug disc option (lobe clearance)": {
+   "seat": 0.1,
+   "part": 0.0,
+   "fit": 0.1,
+   "note": "lost motion see snug_lost_motion"
   },
   "3 mm pin in disc hole": {
    "seat": 4.1,
@@ -220,5 +229,6 @@
   "height_above_motor_face": 32.55,
   "mass_g_printed": null
  },
+ "snug_lost_motion_arcmin_total": 101.01968054971306,
  "pass": true
 }

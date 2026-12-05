@@ -4,25 +4,25 @@ Printed masses use the print profile (walls + infill) and ASSUMED densities PLA 
 
 | Link | Mass (g) | COM in link frame (mm) |
 |---|---|---|
-| base | 907 | 20.5, -0.5, 49.9 |
-| link1 | 1033 | -51.3, -35.4, 66.8 |
-| link2 | 911 | -0.0, 44.0, 109.3 |
-| link3 | 666 | 0.0, -54.7, 63.1 |
-| link4 | 557 | -48.5, -5.1, 61.8 |
-| link5 | 187 | 19.5, -4.7, 25.8 |
+| base | 953 | 19.0, -0.9, 49.0 |
+| link1 | 927 | -33.9, -18.6, 58.5 |
+| link2 | 714 | -0.0, 35.9, 126.1 |
+| link3 | 503 | -0.0, -44.0, 77.9 |
+| link4 | 376 | -32.9, -6.1, 39.9 |
+| link5 | 170 | 22.2, -5.1, 28.1 |
 | link6 | 131 | 0.0, -5.1, 36.9 |
 | jaw_l | 12 | 6.6, -0.5, 74.8 |
 | jaw_r | 12 | -6.6, 0.5, 74.8 |
 
-Moving mass (everything above the base): **3509 g**.
+Moving mass (everything above the base): **2846 g**.
 
-Worst-pose gravity torque with the 2 lb payload at the pad centre (J2-J4: arm straight out horizontally; J5: wrist turned 90 deg so the tool sticks out sideways):
+Static check, 0.5 lb at the pad centre (J2-J4: arm straight out horizontally; J5: tool turned sideways). Motor torque at the A4988 current x 20:1 x gearbox efficiency at that load (moving with the dynamics: `docs/verification/dynamics/`):
 
-| Joint | Sizing static (N·m) | CAD gravity (N·m) | CAD after spring (N·m) | Accel + friction (N·m) | Motor torque available (N·m) | Margin, sizing | Margin, CAD |
-|---|---|---|---|---|---|---|---|
-| J2 | 6.21 | 9.82 | 7.06 | 0.47 | 8.50 | 1.27 | **1.13** |
-| J3 | 4.34 | 4.60 | 4.60 | 0.29 | 5.10 | 1.10 | **1.04** |
-| J4 | 2.10 | 2.15 | 2.15 | 0.11 | 2.50 | 1.13 | **1.11** |
-| J5 | 1.03 | 1.07 | 1.07 | 0.07 | 1.88 | 1.70 | **1.63** |
+| Joint | Motor, current | Gravity (N·m) | After spring (N·m) | Available greased (N·m) | Margin greased | Margin dry |
+|---|---|---|---|---|---|---|
+| J2 | owned_nema17, 1.2 A | 5.63 | 1.50 | 2.62 | **1.75** | 1.40 |
+| J3 | owned_nema17, 1.5 A | 2.28 | 2.28 | 3.44 | **1.51** | 1.19 |
+| J4 | 17HS08-1004S, 1.0 A | 0.85 | 0.85 | 1.43 | **1.67** | 1.36 |
+| J5 | 17HS08-1004S, 1.0 A | 0.38 | 0.38 | 1.14 | **3.00** | 2.54 |
 
-J2 counterbalance: the arm's own weight (no payload) needs **5.78 N·m** at horizontal. The CAD spring set gives 2.60-3.46 N·m over the 45-60 mm crank holes; the sizing used 2.76 N·m (90 % of 3.06).
+J2 counterbalance: the empty arm needs **4.62 N·m** at horizontal; the 4 springs on the 53 mm crank hole give 4.13 N·m (90 % of nominal).

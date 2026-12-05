@@ -15,9 +15,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REL = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(REL, "calc"))
 G = 9.81
 RHO = {"PLA": 1240.0, "PETG": 1270.0, "steel": 7850.0, "rubber": 1200.0, "FR4": 1850.0, "NdFeB": 7500.0, "aluminium": 2700.0, "mixed": 1200.0}
-VERIFIED = {"Motor_17HS16-2004S": (0.30, "VERIFIED (datasheet, CP1)"), "Motor_17HS13-1334S": (0.22, "listing value, CP2"),
+VERIFIED = {"Motor_17HS16-2004S": (0.30, "VERIFIED (datasheet, CP1)"), "Motor_17HS08-1004S": (0.14, "VERIFIED (product page, CP6)"),
             "Servo_MG996R": (0.055, "VERIFIED (datasheet, CP1)")}
-PAYLOAD = 0.907            # 2 lb
+PAYLOAD = 0.2268           # CP6: 0.5 lb
 LINE_W = 0.42
 
 def part_mass(p):
@@ -72,17 +72,16 @@ def main():
     horiz = {"J2": 90.0}
     T = dict(J2=torque(horiz, "J2"), J3=torque(horiz, "J3"), J4=torque(horiz, "J4"), J5=torque({"J5": 90.0}, "J5"))
     T_self_J2 = torque(horiz, "J2", payload=0)
-    import sizing_cp3 as S
-    B = S.build(); rows, L, Tcb = S.table(B, spring=True)
-    R = {r["joint"]: r for r in rows}
+    import fm_dynamics as DY
+    Tcb = DY.spring_torque(math.radians(90.0))
     comp = []
     for j in ("J2", "J3", "J4", "J5"):
-        r = R[j]
         Tg = T[j] - (Tcb if j == "J2" else 0.0)
-        req = Tg + r["T_accel"] + r["T_fric"]
-        comp.append(dict(joint=j, sizing_T_static=r["T_static"], cad_T_gravity=T[j], cad_T_static_after_spring=Tg,
-                         T_accel=r["T_accel"], T_fric=r["T_fric"], T_avail=r["T_avail_speed"], sizing_margin=r["margin"], cad_margin=r["T_avail_speed"] / req))
-    res = dict(parts=P, links=out, torque=T, T_self_J2=T_self_J2, sizing_T_cb=L["T_cb"], spring_T_used=Tcb, comparison=comp,
+        Tm_ = DY.pullout(DY.MOTOR[j], 0.0, j=j)[0]
+        av_g = Tm_ * DY.RATIO[j] * DY.eta_joint(j, Tg, "grease"); av_d = Tm_ * DY.RATIO[j] * DY.eta_joint(j, Tg, "dry")
+        comp.append(dict(joint=j, motor=DY.MOTOR[j], i_set=DY.I_SET_J[j], cad_T_gravity=T[j], cad_T_static_after_spring=Tg,
+                         T_avail_grease=av_g, T_avail_dry=av_d, margin_grease=av_g / Tg, margin_dry=av_d / Tg))
+    res = dict(parts=P, links=out, torque=T, T_self_J2=T_self_J2, spring_T_used=Tcb, comparison=comp,
                payload_kg=PAYLOAD, total_arm_kg=sum(d["mass"] for k, d in out.items()),
                moving_kg=sum(d["mass"] for k, d in out.items() if k != "base"))
     json.dump(res, open(os.path.join(HERE, "fm_mass.json"), "w"), indent=1, default=float)
@@ -93,12 +92,12 @@ def main():
         if k in out:
             md.append(f"| {k} | {out[k]['mass']*1000:.0f} | {', '.join(f'{x*1000:.1f}' for x in out[k]['com'])} |")
     md += ["", f"Moving mass (everything above the base): **{res['moving_kg']*1000:.0f} g**.", "",
-           "Worst-pose gravity torque with the 2 lb payload at the pad centre (J2-J4: arm straight out horizontally; J5: wrist turned 90 deg so the tool sticks out sideways):", "",
-           "| Joint | Sizing static (N·m) | CAD gravity (N·m) | CAD after spring (N·m) | Accel + friction (N·m) | Motor torque available (N·m) | Margin, sizing | Margin, CAD |",
-           "|---|---|---|---|---|---|---|---|"]
+           "Static check, 0.5 lb at the pad centre (J2-J4: arm straight out horizontally; J5: tool turned sideways). Motor torque at the A4988 current x 20:1 x gearbox efficiency at that load (moving with the dynamics: `docs/verification/dynamics/`):", "",
+           "| Joint | Motor, current | Gravity (N·m) | After spring (N·m) | Available greased (N·m) | Margin greased | Margin dry |",
+           "|---|---|---|---|---|---|---|"]
     for c in comp:
-        md.append(f"| {c['joint']} | {c['sizing_T_static']:.2f} | {c['cad_T_gravity']:.2f} | {c['cad_T_static_after_spring']:.2f} | {c['T_accel']+c['T_fric']:.2f} | {c['T_avail']:.2f} | {c['sizing_margin']:.2f} | **{c['cad_margin']:.2f}** |")
-    md += ["", f"J2 counterbalance: the arm's own weight (no payload) needs **{T_self_J2:.2f} N·m** at horizontal. The CAD spring set gives 2.60-3.46 N·m over the 45-60 mm crank holes; the sizing used {Tcb:.2f} N·m (90 % of {L['T_cb']:.2f})."]
+        md.append(f"| {c['joint']} | {c['motor']}, {c['i_set']} A | {c['cad_T_gravity']:.2f} | {c['cad_T_static_after_spring']:.2f} | {c['T_avail_grease']:.2f} | **{c['margin_grease']:.2f}** | {c['margin_dry']:.2f} |")
+    md += ["", f"J2 counterbalance: the empty arm needs **{T_self_J2:.2f} N·m** at horizontal; the 4 springs on the {SPRING_A:.0f} mm crank hole give {Tcb:.2f} N·m (90 % of nominal)."]
     os.makedirs(os.path.join(REL, "docs", "verification"), exist_ok=True)
     open(os.path.join(REL, "docs", "verification", "mass_torque.md"), "w").write("\n".join(md) + "\n")
     print("\n".join(md))

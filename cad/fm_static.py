@@ -13,7 +13,7 @@ from fm_build import fk, inst_world, shape
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "verification")
 # Same rule as checks/check_steps.py, plus "magnet" (proposed addition to that checker in the PR: the AS5600 magnets sit in
 # crush-rib pockets, so they touch their pocket on purpose, like a bearing).
-PRESS_RE = re.compile(r"bearing|6800|6705|688|608|(?<![a-z])mr\d*|(?<![a-z])pins?(?![a-z])|(?<![a-z])dowels?(?![a-z])|(?<![a-z])rods?(?![a-z])|magnet", re.I)
+PRESS_RE = re.compile(r"bearing|6800|6705|688|608|(?<![a-z])mr\d*|(?<![a-z])pins?(?![a-z])|(?<![a-z])dowels?(?![a-z])|(?<![a-z])rods?(?![a-z])|magnet|(?<![a-z])cam(?![a-z])", re.I)
 W = fk()
 placed = {}
 for inst, pname, link, M in A.INST:

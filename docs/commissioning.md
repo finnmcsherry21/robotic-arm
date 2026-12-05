@@ -135,12 +135,12 @@ A reversed A4988 is destroyed at power-up.
 2. `fmarm box on` (motor power). Meter black on GND (TP7 or the A4988 GND pin), red on the **pot's metal top**
    (TP16). Turn gently until the reading matches the table, then motor power off (`fmarm box off`).
 
-| sense resistor | Vref for 1.20 A peak (current design, all joints) | 1.30 A (J1-J3 only, IF Finn adopts `verification/stepper_current_recheck.md`) |
-|---|---|---|
-| R050 | 0.48 V | 0.52 V |
-| R068 | 0.65 V | 0.71 V |
-| R100 | 0.96 V | 1.04 V |
-| R200 | 1.92 V | 2.08 V |
+| sense resistor | J1, J2: 1.20 A peak | J3: 1.50 A peak (CP6) | J4, J5: 1.00 A peak (CP6, 17HS08) |
+|---|---|---|---|
+| R050 | 0.48 V | 0.60 V | 0.40 V |
+| R068 | 0.65 V | 0.82 V | 0.54 V |
+| R100 | 0.96 V | 1.20 V | 0.80 V |
+| R200 | 1.92 V | 2.40 V | 1.60 V |
 | unreadable | start at **0.30 V**, then measure as in 3 below | |
 
 3. **Measure the real current** with the motor connected. This also tells you Rs if the marking was unreadable.
@@ -158,7 +158,7 @@ A reversed A4988 is destroyed at power-up.
 | 7.2 | sense resistor from the measurement: Rs = Vref / (8 x I / 0.7071) | matches the marking (0.050 / 0.068 / 0.100 / 0.200 ohm within ~10 %) | |
 | 7.3 | supply current: meter in place of F2 during 7.1 | < 0.6 A (the chopper draws less from 24 V than the coil current) | |
 
-If you had to start at 0.30 V: compute Rs from 7.2, set Vref = 8 x Rs x 1.20, then repeat 7.1.
+If you had to start at 0.30 V: compute Rs from 7.2, set Vref = 8 x Rs x I (I from the table header for that joint), then repeat 7.1. J3 at 1.50 A needs its heat sink and the base fan running.
 
 ## 8. One motor at a time: direction
 

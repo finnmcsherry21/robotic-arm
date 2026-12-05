@@ -1,5 +1,5 @@
 """URDF for Python control / simulation: one mesh per link (link frame, metres), masses and inertias from fm_mass.json,
-limits from fm_params (LIMITS, VEL, GRIP_LIMITS), joint effort = motor torque available at speed (calc/sizing_cp3, corrected).
+limits from fm_params (LIMITS, VEL, GRIP_LIMITS), joint effort = motor pull-out at the joint speed limit x ratio x greased efficiency (fm_dynamics); J6 from the servo.
     python fm_urdf.py   (run fm_mass.py first)  -> ../urdf/fm6.urdf, ../urdf/meshes/*.stl"""
 import json, math, os, sys
 import numpy as np
@@ -18,6 +18,10 @@ def main():
     import sizing_cp3 as S
     rows, _, _ = S.table(S.build(), spring=True)
     effort = {r["joint"]: float(r["T_avail_speed"]) for r in rows}
+    import fm_dynamics as DY                               # CP6: J1-J5 from the inline-gearbox dynamics model
+    for j in ("J1", "J2", "J3", "J4", "J5"):
+        w = math.radians(VEL[j]) * DY.RATIO[j]; Tm_ = DY.pullout(DY.MOTOR[j], w, j=j)[0]
+        effort[j] = Tm_ * DY.RATIO[j] * DY.eta_joint(j, Tm_ * DY.RATIO[j] * 0.6, "grease")
     from fm_params import J6_GEAR_T, J6_SERVO_GEAR_T
     effort["J6"] *= J6_GEAR_T / J6_SERVO_GEAR_T          # CP3 54T:46T spur pair: carrier torque = servo torque x 46/54
     meshes = {}

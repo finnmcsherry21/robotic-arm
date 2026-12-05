@@ -11,20 +11,14 @@ PROFILE_WALLS = {"STD": 4, "STRONG": 4, "SOLID": 4, "PULLEY": 3, "GEAR": 3}
 
 # part: (material, profile, orientation, support, note)
 PLAN = {
-    "cycL_ring":            ("PLA",  "STRONG", "as-is", "none", "back face down; lobes print upright"),
-    "cycS_ring":            ("PLA",  "STRONG", "as-is", "none", "back face down"),
-    "cycL_disc": ("PLA",  "SOLID",  "as-is", "none", "flat, 100 %: the bearing seat is a grip fit on a thin ring"),
-    "cycS_disc": ("PLA",  "SOLID",  "as-is", "none", "flat, 100 %: grip seat on thin ligaments"),
-    "cycL_flange": ("PLA",  "STRONG", "flip",  "none", "outer face (z = 8) down so the bore never hangs over the seat"),
-    "cycS_flange": ("PLA",  "STRONG", "flip",  "none", "outer face (z = 8) down"),
-    "cycL_input_journal":   ("PLA",  "SOLID",  "as-is", "none", "stands on the rear hex"),
-    "cycS_input_journal":   ("PLA",  "SOLID",  "as-is", "none", "stands on the rear hex"),
-    "cycL_input_front":     ("PLA",  "SOLID",  "as-is", "none", ""),
-    "cycS_input_front":     ("PLA",  "SOLID",  "as-is", "none", ""),
-    "pulley_100T_J2": ("PLA",  "PULLEY", "as-is", "none", "flat flange down, cone flange up; paint the seam onto a flange"),
-    "pulley_60T_J3": ("PLA",  "PULLEY", "as-is", "none", "flat flange down, cone flange up; seam on a flange"),
-    "pulley_40T_J4": ("PLA",  "PULLEY", "as-is", "none", "flat flange down, cone flange up; seam on a flange"),
-    "pulley_30T_J5": ("PLA",  "PULLEY", "as-is", "none", "PRINT THIS FIRST and try the 122 mm belt on it by hand"),
+    "ic_housing":           ("PLA",  "STRONG", "as-is", "none", "foot down; ring lobes print upright; print 4"),
+    "ic_cam":               ("PETG", "SOLID",  "as-is", "none", "print 4; check the D bore on the coupon first"),
+    "ic_disc":              ("PLA",  "SOLID",  "as-is", "none", "print 16, flat, 100 %: lobes and pin holes in XY"),
+    "act_cover_17HS16":     ("PLA",  "STD",    "as-is", "none", "orange; print 2 (J2, J3), end face down"),
+    "act_cover_17HS08":     ("PLA",  "STD",    "as-is", "none", "orange; J5; end face down"),
+    "act_cover_17HS08_bay": ("PLA",  "STD",    "as-is", "none", "orange; J4; bay opening on the bed; the end wall bridges 43 mm (Bambu default bridge settings handle it)"),
+    "lm2596_bay_lid":       ("PLA",  "STD",    "as-is", "none", "orange"),
+    "ic_flange":            ("PETG", "STRONG", "flip",  "none", "print 4 in PETG (runs in the PLA housing bore, grease it); output face down"),
     "J2_cheek_drive": ("PLA",  "STRONG", "as-is", "none", "flat plate, every hole vertical"),
     "J3_cheek_drive": ("PLA",  "STRONG", "as-is", "none", "flat plate"),
     "J4_cheek_drive": ("PLA",  "STRONG", "as-is", "none", "flat plate"),
@@ -62,20 +56,18 @@ PLAN = {
     "control_box_base": ("PETG", "STRONG", "as-is", "none", "open side up; jack holes are flat-top teardrops"),
     "control_box_lid":      ("PETG", "STD",    "as-is", "none", "FM up"),
     "plank_foot":           ("PETG", "STRONG", "as-is", "none", "print 4; nut trap down"),
-    "J2_motor_bracket":     ("PLA",  "STRONG", "as-is", "none", "motor plate down; inserts in the wall tops"),
-    "J3_motor_bracket":     ("PLA",  "STRONG", "as-is", "none", "motor plate down"),
-    "J4_motor_bracket":     ("PETG", "STRONG", "as-is", "none", "PETG: motor heat; motor plate down"),
-    "J5_motor_bracket":     ("PETG", "STRONG", "as-is", "none", "PETG: motor heat; motor plate down"),
     "turret_boss_ring":     ("PLA",  "STRONG", "flip",  "none", "top face down; magnet pocket opens up"),
     "j3_encoder_bracket":   ("PLA",  "STD",    "x+90",  "none", "board plate down"),
+    "base_fan_bracket":     ("PETG", "STD",    "x-90",  "none", "upright face down"),
+    "base_lm2596_tray":     ("PETG", "STD",    "as-is", "none", ""),
+    "ic_disc_snug":         ("PLA",  "SOLID",  "as-is", "none", "OPTIONAL: print 4 per gearbox only if the coupon sector turns freely"),
+    "ic_housing_6706":      ("PLA",  "STRONG", "as-is", "none", "OPTIONAL: 6706 ball-bearing output instead of the plain bore"),
+    "calibration_coupon_inline": ("PLA", "STRONG", "as-is", "none", "PRINT FIRST: 6700 seat, motor pilot, 3 mm pin press, D-shaft bore, disc against the lobe sector"),
     "calibration_coupon_6807": ("PLA/PETG", "STRONG", "as-is", "none", "print with the main coupon, PLA and PETG"),
-    "calibration_coupon_gearbox": ("PLA", "STRONG", "as-is", "none", "print with the main coupon; check disc seat, pin holes, cam pegs, keyed hex and the 0.2 mm lobe gap (GEARBOX_VERIFICATION.md section 6)"),
-    "calibration_coupon_lobe_disc": ("PLA", "STRONG", "as-is", "none", "print with the gearbox coupon (100 % infill like the disc); fit into the ring sector"),
 }
-QTY_EXTRA = {"plank_foot": 4, "calibration_coupon": 2, "calibration_coupon_6807": 2, "calibration_coupon_gearbox": 1, "calibration_coupon_lobe_disc": 1, "test_caddy_2lb": 1, "control_box_base": 1, "control_box_lid": 1}
+QTY_EXTRA = {"ic_disc_snug": 0, "ic_housing_6706": 0, "plank_foot": 4, "calibration_coupon": 2, "calibration_coupon_6807": 2, "calibration_coupon_inline": 1, "test_caddy_2lb": 1, "control_box_base": 1, "control_box_lid": 1}
 
 # parts that get the 0.6 / 0.4 mm bed-face chamfers in CAD (links, cheeks, flanges, rings, base, control box)
-CHAMFER_PARTS = ["cycL_ring", "cycS_ring", "cycL_flange", "cycS_flange", "J2_cheek_drive", "J3_cheek_drive", "J4_cheek_drive",
-                 "J5_cheek_drive", "J2_motor_bracket", "J3_motor_bracket", "J4_motor_bracket", "J5_motor_bracket", "base_floor",
+CHAMFER_PARTS = ["J2_cheek_drive", "J3_cheek_drive", "J4_cheek_drive", "J5_cheek_drive", "base_floor",
                  "base_drum", "turret_post", "turret_base", "turret_boss_ring", "turret_cheek_idle_J2", "upper_arm", "forearm",
                  "wrist_frame", "wrist_yaw_body", "j6_carrier", "spring_anchor", "control_box_base", "control_box_lid", "plank_foot"]
