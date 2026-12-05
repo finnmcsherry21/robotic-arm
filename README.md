@@ -39,3 +39,21 @@ GitHub rejects a single file bigger than 100 MB. A normal gearbox STEP file is m
 ## More detail
 
 The checker and its limits are described in `checks/README.md`.
+
+## FM-6 arm
+
+FM-6 is a complete 6-axis desktop arm with a gripper, built around your NEMA 17 motors. It runs on 24 V wall power and is controlled from Python. Every printed part has its own STEP file, and the same Python CAD scripts make all of them.
+
+**Open these first**
+1. `docs/verification/VERIFICATION_REPORT.md`: what was checked and the results
+2. `bom/BOM.md`: what to buy (owned vs to-buy)
+3. `docs/ASSEMBLY_ORDER.md`: build order
+4. `print/PRINT_GUIDE.md` and `print/PLATES.md`: what to print, in which material and orientation
+5. `solidworks/SOLIDWORKS_INSTRUCTIONS.md`: open the arm in SOLIDWORKS 2026 (or just open `step/FM_arm_assembly.step`)
+6. `docs/commissioning.md`: first power-up, step by step
+
+**Rating as built:** 454 mm reach (shoulder axis to the gripper pads), about 0.8 lb (0.37 kg) at full reach with the A4988 drivers at 1.2 A, 24 V / 120 W brick. `docs/verification/stepper_current_recheck.md` explains how to reach 2 lb later (option B).
+
+**Folders added:** `step/parts/` (part STEPs), `cad/fm_*.py` (CAD source, CadQuery 2.8), `solidworks/`, `urdf/`, `print/` (presets and guide; rebuild the STLs with `python cad/fm_print.py`), `docs/`, `calc/`, `electrical/`, `firmware/`, `software/`.
+
+**STEP check names:** magnets now count as press fits, like bearings. The thin-wall test is skipped for bought springs (`Spring_ext`), owned metal pulleys (`_owned`), GT2 belt pulleys (their teeth are about 1 mm wide by design) and the calibration coupons. Collisions and gaps are still checked for those parts.
