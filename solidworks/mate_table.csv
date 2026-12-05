@@ -1,0 +1,151 @@
+id,type,comp1,entity1,comp2,entity2,align,value,lower,upper,note
+1,coincident_axis,base_drum,FM_AXIS_Z,turret_base,FM_AXIS_Z,closest,,,,J1: joint axis (collinear)
+2,distance,base_drum,Front Plane,turret_base,Front Plane,closest,80.0,,,J1: axial position
+3,limit_angle,base_drum,Top Plane,turret_base,Top Plane,aligned,0,0,150,"J1: software limits -150..150 deg; SolidWorks measures the unsigned angle, so this allows +/-150"
+4,coincident_axis,J2_ring,FM_AXIS_Z,upper_arm,FM_AXIS_Y,closest,,,,J2: joint axis (collinear)
+5,distance,J2_ring,Front Plane,upper_arm,Top Plane,closest,52.5,,,J2: axial position
+6,limit_angle,J2_ring,Right Plane,upper_arm,Right Plane,aligned,0,0,110,"J2: software limits -80..110 deg; SolidWorks measures the unsigned angle, so this allows +/-110"
+7,coincident_axis,J3_ring,FM_AXIS_Z,forearm,FM_AXIS_Y,closest,,,,J3: joint axis (collinear)
+8,distance,J3_ring,Front Plane,forearm,Top Plane,closest,49.5,,,J3: axial position
+9,limit_angle,J3_ring,Top Plane,forearm,Front Plane,aligned,0,0,110,"J3: software limits -110..110 deg; SolidWorks measures the unsigned angle, so this allows +/-110"
+10,coincident_axis,J4_ring,FM_AXIS_Z,wrist_frame,FM_AXIS_Y,closest,,,,J4: joint axis (collinear)
+11,distance,J4_ring,Front Plane,wrist_frame,Top Plane,closest,70.7,,,J4: axial position
+12,limit_angle,J4_ring,Right Plane,wrist_frame,Right Plane,aligned,0,0,85,"J4: software limits -70..85 deg; SolidWorks measures the unsigned angle, so this allows +/-85"
+13,coincident_axis,J5_ring,FM_AXIS_Z,wrist_yaw_body,FM_AXIS_X,closest,,,,J5: joint axis (collinear)
+14,distance,J5_ring,Front Plane,wrist_yaw_body,Right Plane,closest,45.6,,,J5: axial position
+15,limit_angle,J5_ring,Top Plane,wrist_yaw_body,Top Plane,aligned,0,0,95,"J5: software limits -95..70 deg; SolidWorks measures the unsigned angle, so this allows +/-95"
+16,coincident_axis,wrist_yaw_body,FM_AXIS_Z,j6_carrier,FM_AXIS_Z,closest,,,,J6: joint axis (collinear)
+17,distance,wrist_yaw_body,Front Plane,j6_carrier,Front Plane,closest,24.0,,,J6: axial position
+18,limit_angle,wrist_yaw_body,Top Plane,j6_carrier,Top Plane,aligned,0,0,60,"J6: software limits -60..60 deg; SolidWorks measures the unsigned angle, so this allows +/-60"
+19,coincident,j6_carrier,Front Plane,gripper_jaw_l,Front Plane,closest,,,,jaw stays in the carrier's height
+20,coincident,j6_carrier,Right Plane,gripper_jaw_l,Right Plane,closest,,,,jaw stays on the carrier centre line
+21,limit_distance,j6_carrier,Top Plane,gripper_jaw_l,Top Plane,closest,5.0,5.0,45.0,jaw travel 5..45 mm (opening 10..90 mm)
+22,coincident,j6_carrier,Front Plane,gripper_jaw_r,Front Plane,closest,,,,jaw stays in the carrier's height
+23,coincident,j6_carrier,Right Plane,gripper_jaw_r,Right Plane,closest,,,,jaw stays on the carrier centre line
+24,limit_distance,j6_carrier,Top Plane,gripper_jaw_r,Top Plane,closest,5.0,5.0,45.0,jaw travel 5..45 mm (opening 10..90 mm)
+25,symmetric,gripper_jaw_l,Top Plane,gripper_jaw_r,Top Plane,closest,,,,sym plane = j6_carrier Top Plane (jaws move together)
+26,lock,turret_base,COMPONENT,Bearing_6807_lower,COMPONENT,closest,,,,rigid on link1
+27,lock,turret_base,COMPONENT,Bearing_6807_upper,COMPONENT,closest,,,,rigid on link1
+28,lock,turret_base,COMPONENT,turret_bearing_spacer,COMPONENT,closest,,,,rigid on link1
+29,lock,turret_base,COMPONENT,j1_pulley_120T,COMPONENT,closest,,,,rigid on link1
+30,lock,turret_base,COMPONENT,turret_boss_ring,COMPONENT,closest,,,,rigid on link1
+31,lock,turret_base,COMPONENT,Magnet_J1,COMPONENT,closest,,,,rigid on link1
+32,lock,turret_base,COMPONENT,turret_cheek_idle_J2,COMPONENT,closest,,,,rigid on link1
+33,lock,turret_base,COMPONENT,Bearing_6802_J2_idle,COMPONENT,closest,,,,rigid on link1
+34,lock,turret_base,COMPONENT,Encoder_AS5600_J2,COMPONENT,closest,,,,rigid on link1
+35,lock,turret_base,COMPONENT,spring_idler_top,COMPONENT,closest,,,,rigid on link1
+36,lock,turret_base,COMPONENT,spring_idler_low,COMPONENT,closest,,,,rigid on link1
+37,lock,turret_base,COMPONENT,spring_idler_bracket_low,COMPONENT,closest,,,,rigid on link1
+38,lock,turret_base,COMPONENT,spring_anchor,COMPONENT,closest,,,,rigid on link1
+39,lock,turret_base,COMPONENT,spring_idler_bracket,COMPONENT,closest,,,,rigid on link1
+40,lock,turret_base,COMPONENT,fm_cap_J2,COMPONENT,closest,,,,rigid on link1
+41,lock,turret_base,COMPONENT,Spring_ext_J2_0,COMPONENT,closest,,,,rigid on link1
+42,lock,turret_base,COMPONENT,Spring_ext_J2_1,COMPONENT,closest,,,,rigid on link1
+43,lock,turret_base,COMPONENT,Spring_ext_J2_2,COMPONENT,closest,,,,rigid on link1
+44,lock,turret_base,COMPONENT,Spring_ext_J2_3,COMPONENT,closest,,,,rigid on link1
+45,lock,turret_base,COMPONENT,spring_yoke,COMPONENT,closest,,,,rigid on link1
+46,lock,turret_base,COMPONENT,J2_cheek_drive,COMPONENT,closest,,,,rigid on link1
+47,lock,turret_base,COMPONENT,J2_motor_bracket,COMPONENT,closest,,,,rigid on link1
+48,lock,turret_base,COMPONENT,J2_ring,COMPONENT,closest,,,,rigid on link1
+49,lock,turret_base,COMPONENT,Bearing_6802_J2_input,COMPONENT,closest,,,,rigid on link1
+50,lock,turret_base,COMPONENT,J2_input_journal,COMPONENT,closest,,,,rigid on link1
+51,lock,turret_base,COMPONENT,J2_input_front,COMPONENT,closest,,,,rigid on link1
+52,lock,turret_base,COMPONENT,J2_pulley,COMPONENT,closest,,,,rigid on link1
+53,lock,turret_base,COMPONENT,Pin_6x30_J2_axle,COMPONENT,closest,,,,rigid on link1
+54,lock,turret_base,COMPONENT,J2_disc1,COMPONENT,closest,,,,rigid on link1
+55,lock,turret_base,COMPONENT,Bearing_6802_J2_cam1,COMPONENT,closest,,,,rigid on link1
+56,lock,turret_base,COMPONENT,J2_disc2,COMPONENT,closest,,,,rigid on link1
+57,lock,turret_base,COMPONENT,Bearing_6802_J2_cam2,COMPONENT,closest,,,,rigid on link1
+58,lock,upper_arm,COMPONENT,J2_flange,COMPONENT,closest,,,,rigid on link2
+59,lock,turret_base,COMPONENT,Bearing_6802_J2_flange,COMPONENT,closest,,,,rigid on link1
+60,lock,upper_arm,COMPONENT,Pin_6x30_J2_0,COMPONENT,closest,,,,rigid on link2
+61,lock,upper_arm,COMPONENT,Pin_6x30_J2_1,COMPONENT,closest,,,,rigid on link2
+62,lock,upper_arm,COMPONENT,Pin_6x30_J2_2,COMPONENT,closest,,,,rigid on link2
+63,lock,upper_arm,COMPONENT,Pin_6x30_J2_3,COMPONENT,closest,,,,rigid on link2
+64,lock,turret_base,COMPONENT,Motor_J2,COMPONENT,closest,,,,rigid on link1
+65,lock,turret_base,COMPONENT,Pulley_GT2_20T_owned_J2,COMPONENT,closest,,,,rigid on link1
+66,lock,turret_base,COMPONENT,Belt_J2,COMPONENT,closest,,,,rigid on link1
+67,lock,upper_arm,COMPONENT,J3_cheek_drive,COMPONENT,closest,,,,rigid on link2
+68,lock,upper_arm,COMPONENT,J3_motor_bracket,COMPONENT,closest,,,,rigid on link2
+69,lock,upper_arm,COMPONENT,J3_ring,COMPONENT,closest,,,,rigid on link2
+70,lock,upper_arm,COMPONENT,Bearing_6802_J3_input,COMPONENT,closest,,,,rigid on link2
+71,lock,upper_arm,COMPONENT,J3_input_journal,COMPONENT,closest,,,,rigid on link2
+72,lock,upper_arm,COMPONENT,J3_input_front,COMPONENT,closest,,,,rigid on link2
+73,lock,upper_arm,COMPONENT,J3_pulley,COMPONENT,closest,,,,rigid on link2
+74,lock,upper_arm,COMPONENT,Pin_6x30_J3_axle,COMPONENT,closest,,,,rigid on link2
+75,lock,upper_arm,COMPONENT,J3_disc1,COMPONENT,closest,,,,rigid on link2
+76,lock,upper_arm,COMPONENT,Bearing_6802_J3_cam1,COMPONENT,closest,,,,rigid on link2
+77,lock,upper_arm,COMPONENT,J3_disc2,COMPONENT,closest,,,,rigid on link2
+78,lock,upper_arm,COMPONENT,Bearing_6802_J3_cam2,COMPONENT,closest,,,,rigid on link2
+79,lock,forearm,COMPONENT,J3_flange,COMPONENT,closest,,,,rigid on link3
+80,lock,upper_arm,COMPONENT,Bearing_6802_J3_flange,COMPONENT,closest,,,,rigid on link2
+81,lock,forearm,COMPONENT,Pin_6x30_J3_0,COMPONENT,closest,,,,rigid on link3
+82,lock,forearm,COMPONENT,Pin_6x30_J3_1,COMPONENT,closest,,,,rigid on link3
+83,lock,forearm,COMPONENT,Pin_6x30_J3_2,COMPONENT,closest,,,,rigid on link3
+84,lock,forearm,COMPONENT,Pin_6x30_J3_3,COMPONENT,closest,,,,rigid on link3
+85,lock,upper_arm,COMPONENT,Motor_J3,COMPONENT,closest,,,,rigid on link2
+86,lock,upper_arm,COMPONENT,Pulley_GT2_20T_owned_J3,COMPONENT,closest,,,,rigid on link2
+87,lock,upper_arm,COMPONENT,Belt_J3,COMPONENT,closest,,,,rigid on link2
+88,lock,forearm,COMPONENT,J4_cheek_drive,COMPONENT,closest,,,,rigid on link3
+89,lock,forearm,COMPONENT,J4_motor_bracket,COMPONENT,closest,,,,rigid on link3
+90,lock,forearm,COMPONENT,J4_ring,COMPONENT,closest,,,,rigid on link3
+91,lock,forearm,COMPONENT,Bearing_6802_J4_input,COMPONENT,closest,,,,rigid on link3
+92,lock,forearm,COMPONENT,J4_input_journal,COMPONENT,closest,,,,rigid on link3
+93,lock,forearm,COMPONENT,J4_input_front,COMPONENT,closest,,,,rigid on link3
+94,lock,forearm,COMPONENT,J4_pulley,COMPONENT,closest,,,,rigid on link3
+95,lock,forearm,COMPONENT,Pin_6x30_J4_axle,COMPONENT,closest,,,,rigid on link3
+96,lock,forearm,COMPONENT,J4_disc1,COMPONENT,closest,,,,rigid on link3
+97,lock,forearm,COMPONENT,Bearing_6802_J4_cam1,COMPONENT,closest,,,,rigid on link3
+98,lock,wrist_frame,COMPONENT,J4_flange,COMPONENT,closest,,,,rigid on link4
+99,lock,forearm,COMPONENT,Bearing_6802_J4_flange,COMPONENT,closest,,,,rigid on link3
+100,lock,wrist_frame,COMPONENT,Pin_6x30_J4_0,COMPONENT,closest,,,,rigid on link4
+101,lock,wrist_frame,COMPONENT,Pin_6x30_J4_1,COMPONENT,closest,,,,rigid on link4
+102,lock,wrist_frame,COMPONENT,Pin_6x30_J4_2,COMPONENT,closest,,,,rigid on link4
+103,lock,wrist_frame,COMPONENT,Pin_6x30_J4_3,COMPONENT,closest,,,,rigid on link4
+104,lock,forearm,COMPONENT,Motor_J4,COMPONENT,closest,,,,rigid on link3
+105,lock,forearm,COMPONENT,Pulley_GT2_20T_owned_J4,COMPONENT,closest,,,,rigid on link3
+106,lock,forearm,COMPONENT,Belt_J4,COMPONENT,closest,,,,rigid on link3
+107,lock,wrist_frame,COMPONENT,J5_cheek_drive,COMPONENT,closest,,,,rigid on link4
+108,lock,wrist_frame,COMPONENT,J5_motor_bracket,COMPONENT,closest,,,,rigid on link4
+109,lock,wrist_frame,COMPONENT,J5_ring,COMPONENT,closest,,,,rigid on link4
+110,lock,wrist_frame,COMPONENT,Bearing_6802_J5_input,COMPONENT,closest,,,,rigid on link4
+111,lock,wrist_frame,COMPONENT,J5_input_journal,COMPONENT,closest,,,,rigid on link4
+112,lock,wrist_frame,COMPONENT,J5_input_front,COMPONENT,closest,,,,rigid on link4
+113,lock,wrist_frame,COMPONENT,J5_pulley,COMPONENT,closest,,,,rigid on link4
+114,lock,wrist_frame,COMPONENT,Pin_6x30_J5_axle,COMPONENT,closest,,,,rigid on link4
+115,lock,wrist_frame,COMPONENT,J5_disc1,COMPONENT,closest,,,,rigid on link4
+116,lock,wrist_frame,COMPONENT,Bearing_6802_J5_cam1,COMPONENT,closest,,,,rigid on link4
+117,lock,wrist_yaw_body,COMPONENT,J5_flange,COMPONENT,closest,,,,rigid on link5
+118,lock,wrist_frame,COMPONENT,Bearing_6802_J5_flange,COMPONENT,closest,,,,rigid on link4
+119,lock,wrist_yaw_body,COMPONENT,Pin_6x30_J5_0,COMPONENT,closest,,,,rigid on link5
+120,lock,wrist_yaw_body,COMPONENT,Pin_6x30_J5_1,COMPONENT,closest,,,,rigid on link5
+121,lock,wrist_yaw_body,COMPONENT,Pin_6x30_J5_2,COMPONENT,closest,,,,rigid on link5
+122,lock,wrist_yaw_body,COMPONENT,Pin_6x30_J5_3,COMPONENT,closest,,,,rigid on link5
+123,lock,wrist_frame,COMPONENT,Motor_J5,COMPONENT,closest,,,,rigid on link4
+124,lock,wrist_frame,COMPONENT,Pulley_GT2_20T_owned_J5,COMPONENT,closest,,,,rigid on link4
+125,lock,wrist_frame,COMPONENT,Belt_J5,COMPONENT,closest,,,,rigid on link4
+126,lock,upper_arm,COMPONENT,shell_upper_arm_a,COMPONENT,closest,,,,rigid on link2
+127,lock,upper_arm,COMPONENT,shell_upper_arm_b,COMPONENT,closest,,,,rigid on link2
+128,lock,upper_arm,COMPONENT,j3_encoder_bracket,COMPONENT,closest,,,,rigid on link2
+129,lock,upper_arm,COMPONENT,j2_spring_crank,COMPONENT,closest,,,,rigid on link2
+130,lock,upper_arm,COMPONENT,Magnet_J2,COMPONENT,closest,,,,rigid on link2
+131,lock,upper_arm,COMPONENT,Bearing_6802_J3_idle,COMPONENT,closest,,,,rigid on link2
+132,lock,upper_arm,COMPONENT,Encoder_AS5600_J3,COMPONENT,closest,,,,rigid on link2
+133,lock,upper_arm,COMPONENT,fm_cap_J3,COMPONENT,closest,,,,rigid on link2
+134,lock,forearm,COMPONENT,shell_forearm_a,COMPONENT,closest,,,,rigid on link3
+135,lock,forearm,COMPONENT,shell_forearm_b,COMPONENT,closest,,,,rigid on link3
+136,lock,forearm,COMPONENT,Magnet_J3,COMPONENT,closest,,,,rigid on link3
+137,lock,forearm,COMPONENT,Bearing_608_J4_idle,COMPONENT,closest,,,,rigid on link3
+138,lock,forearm,COMPONENT,Encoder_AS5600_J4,COMPONENT,closest,,,,rigid on link3
+139,lock,forearm,COMPONENT,fm_cap_J4,COMPONENT,closest,,,,rigid on link3
+140,lock,wrist_frame,COMPONENT,Magnet_J4,COMPONENT,closest,,,,rigid on link4
+141,lock,wrist_frame,COMPONENT,Encoder_AS5600_J5,COMPONENT,closest,,,,rigid on link4
+142,lock,wrist_frame,COMPONENT,Bearing_608_J5_idle,COMPONENT,closest,,,,rigid on link4
+143,lock,wrist_yaw_body,COMPONENT,Magnet_J5,COMPONENT,closest,,,,rigid on link5
+144,lock,wrist_yaw_body,COMPONENT,Bearing_6802_J6,COMPONENT,closest,,,,rigid on link5
+145,lock,wrist_yaw_body,COMPONENT,Servo_MG996R_J6,COMPONENT,closest,,,,rigid on link5
+146,lock,wrist_yaw_body,COMPONENT,j6_gear_servo,COMPONENT,closest,,,,rigid on link5
+147,lock,j6_carrier,COMPONENT,Servo_MG996R_grip,COMPONENT,closest,,,,rigid on link6
+148,lock,j6_carrier,COMPONENT,gripper_pinion,COMPONENT,closest,,,,rigid on link6
+149,lock,gripper_jaw_l,COMPONENT,gripper_pad_l,COMPONENT,closest,,,,rigid on jaw_l
+150,lock,gripper_jaw_r,COMPONENT,gripper_pad_r,COMPONENT,closest,,,,rigid on jaw_r

@@ -1,0 +1,162 @@
+{
+ "J1": {
+  "+": {
+   "last_clear": 175.0,
+   "first_contact": null,
+   "software_limit": 175
+  },
+  "-": {
+   "last_clear": -175.0,
+   "first_contact": null,
+   "software_limit": -175
+  }
+ },
+ "J2": {
+  "+": {
+   "last_clear": 115.0,
+   "first_contact": {
+    "angle": 117.5,
+    "clearance": -1.72,
+    "pair": [
+     "turret_boss_ring",
+     "upper_arm"
+    ],
+    "links": [
+     "link1",
+     "link2"
+    ]
+   },
+   "software_limit": 110
+  },
+  "-": {
+   "last_clear": -87.5,
+   "first_contact": {
+    "angle": -90.0,
+    "clearance": 0.0,
+    "pair": [
+     "J3_cheek_drive",
+     "turret_base"
+    ],
+    "links": [
+     "link1",
+     "link2"
+    ]
+   },
+   "software_limit": -80
+  }
+ },
+ "J3": {
+  "+": {
+   "last_clear": 115.0,
+   "first_contact": {
+    "angle": 117.5,
+    "clearance": -8.1,
+    "pair": [
+     "forearm",
+     "upper_arm"
+    ],
+    "links": [
+     "link2",
+     "link3"
+    ]
+   },
+   "software_limit": 110
+  },
+  "-": {
+   "last_clear": -115.0,
+   "first_contact": {
+    "angle": -117.5,
+    "clearance": -8.1,
+    "pair": [
+     "forearm",
+     "upper_arm"
+    ],
+    "links": [
+     "link2",
+     "link3"
+    ]
+   },
+   "software_limit": -110
+  }
+ },
+ "J4": {
+  "+": {
+   "last_clear": 92.5,
+   "first_contact": {
+    "angle": 95.0,
+    "clearance": -9.4,
+    "pair": [
+     "forearm",
+     "wrist_frame"
+    ],
+    "links": [
+     "link3",
+     "link4"
+    ]
+   },
+   "software_limit": 85
+  },
+  "-": {
+   "last_clear": -77.5,
+   "first_contact": {
+    "angle": -80.0,
+    "clearance": -25.0,
+    "pair": [
+     "forearm",
+     "wrist_frame"
+    ],
+    "links": [
+     "link3",
+     "link4"
+    ]
+   },
+   "software_limit": -70
+  }
+ },
+ "J5": {
+  "+": {
+   "last_clear": 77.5,
+   "first_contact": {
+    "angle": 80.0,
+    "clearance": -0.99,
+    "pair": [
+     "J4_cheek_drive",
+     "Servo_MG996R_grip"
+    ],
+    "links": [
+     "link3",
+     "link6"
+    ]
+   },
+   "software_limit": 70
+  },
+  "-": {
+   "last_clear": -100.0,
+   "first_contact": {
+    "angle": -102.5,
+    "clearance": -17.25,
+    "pair": [
+     "wrist_frame",
+     "wrist_yaw_body"
+    ],
+    "links": [
+     "link4",
+     "link5"
+    ]
+   },
+   "software_limit": -95
+  }
+ },
+ "J6": {
+  "+": {
+   "last_clear": 60.0,
+   "first_contact": null,
+   "software_limit": 60
+  },
+  "-": {
+   "last_clear": -60.0,
+   "first_contact": null,
+   "software_limit": -60
+  }
+ }
+}

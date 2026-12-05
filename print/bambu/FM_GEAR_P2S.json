@@ -1,0 +1,15 @@
+{
+  "type": "process",
+  "name": "FM GEAR @P2S",
+  "inherits": "0.20mm Standard @BBL P2S",
+  "from": "User",
+  "instantiation": "true",
+  "seam_position": "back",
+  "xy_hole_compensation": "0",
+  "elefant_foot_compensation": "0",
+  "wall_loops": "3",
+  "sparse_infill_density": "100%",
+  "sparse_infill_pattern": "zig-zag",
+  "top_shell_layers": "5",
+  "bottom_shell_layers": "5"
+}

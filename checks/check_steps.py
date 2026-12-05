@@ -42,7 +42,18 @@ PRESS_FIT_RE = re.compile(
     r"|(?<![a-z])mr\d*"
     r"|(?<![a-z])pins?(?![a-z])"
     r"|(?<![a-z])dowels?(?![a-z])"
-    r"|(?<![a-z])rods?(?![a-z])",
+    r"|(?<![a-z])rods?(?![a-z])"
+    r"|(?<![a-z])magnets?(?![a-z])",
+    re.IGNORECASE,
+)
+# Parts that are not printed walls: bought steel springs, owned metal pulleys (names carry "_owned"), printed GT2
+# pulleys (tooth lands are set by the belt standard, ~1 mm), and the calibration coupons (engraved size labels).
+# Only the thin-wall check is skipped for these; collisions and clearances are still checked.
+WALL_EXEMPT_RE = re.compile(
+    r"spring_ext"
+    r"|_owned(?![a-z])"
+    r"|(?<![a-z])pulley"
+    r"|calibration_coupon",
     re.IGNORECASE,
 )
 GENERIC_NAME_RE = re.compile(r"(solid|compound)([_\-\s]*\d+)?", re.IGNORECASE)
@@ -170,6 +181,10 @@ class Part:
     def is_press_fit(self) -> bool:
         blob = " ".join(self.names + [self.display])
         return name_is_press_fit(blob)
+
+    def is_wall_exempt(self) -> bool:
+        blob = " ".join(self.names + [self.display])
+        return bool(WALL_EXEMPT_RE.search(blob))
 
 
 @dataclass
@@ -516,6 +531,12 @@ def check_file(path: Path) -> FileResult:
     wall_capped = False
     for part in parts:
         if part.is_press_fit():
+            continue
+        if part.is_wall_exempt():
+            result.notes.append(
+                f'Thin-wall check was skipped for "{part.display}": the name says it is a bought spring, '
+                "an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon."
+            )
             continue
         try:
             thickness, capped = thinnest_wall(part.shape)

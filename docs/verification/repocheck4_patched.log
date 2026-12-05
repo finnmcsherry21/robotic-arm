@@ -1,0 +1,794 @@
+start 2026-12-04 22:54:22
+# STEP check
+
+## FM_arm_assembly.step
+
+**No problems found.**
+
+Parts in this file:
+- base_floor
+- base_drum
+- turret_post
+- turret_clamp_ring
+- Encoder_AS5600_J1
+- Motor_J1
+- Pulley_GT2_20T_owned_J1
+- Switch_V153_J1_0
+- Switch_V153_J1_1
+- Bearing_6807_lower
+- Bearing_6807_upper
+- turret_bearing_spacer
+- j1_pulley_120T
+- turret_base
+- turret_boss_ring
+- Magnet_J1
+- Belt_GT2_280mm_J1
+- turret_cheek_idle_J2
+- Bearing_6802_J2_idle
+- Encoder_AS5600_J2
+- spring_idler_top
+- spring_idler_low
+- spring_idler_bracket_low
+- spring_anchor
+- spring_idler_bracket
+- fm_cap_J2
+- Spring_ext_J2_0
+- Spring_ext_J2_1
+- Spring_ext_J2_2
+- Spring_ext_J2_3
+- spring_yoke
+- J2_cheek_drive
+- J2_motor_bracket
+- J2_ring
+- Bearing_6802_J2_input
+- J2_input_journal
+- J2_input_front
+- J2_pulley
+- Pin_6x30_J2_axle
+- J2_disc1
+- Bearing_6802_J2_cam1
+- J2_disc2
+- Bearing_6802_J2_cam2
+- J2_flange
+- Bearing_6802_J2_flange
+- Pin_6x30_J2_0
+- Pin_6x30_J2_1
+- Pin_6x30_J2_2
+- Pin_6x30_J2_3
+- Motor_J2
+- Pulley_GT2_20T_owned_J2
+- Belt_J2
+- J3_cheek_drive
+- J3_motor_bracket
+- J3_ring
+- Bearing_6802_J3_input
+- J3_input_journal
+- J3_input_front
+- J3_pulley
+- Pin_6x30_J3_axle
+- J3_disc1
+- Bearing_6802_J3_cam1
+- J3_disc2
+- Bearing_6802_J3_cam2
+- J3_flange
+- Bearing_6802_J3_flange
+- Pin_6x30_J3_0
+- Pin_6x30_J3_1
+- Pin_6x30_J3_2
+- Pin_6x30_J3_3
+- Motor_J3
+- Pulley_GT2_20T_owned_J3
+- Belt_J3
+- J4_cheek_drive
+- J4_motor_bracket
+- J4_ring
+- Bearing_6802_J4_input
+- J4_input_journal
+- J4_input_front
+- J4_pulley
+- Pin_6x30_J4_axle
+- J4_disc1
+- Bearing_6802_J4_cam1
+- J4_flange
+- Bearing_6802_J4_flange
+- Pin_6x30_J4_0
+- Pin_6x30_J4_1
+- Pin_6x30_J4_2
+- Pin_6x30_J4_3
+- Motor_J4
+- Pulley_GT2_20T_owned_J4
+- Belt_J4
+- J5_cheek_drive
+- J5_motor_bracket
+- J5_ring
+- Bearing_6802_J5_input
+- J5_input_journal
+- J5_input_front
+- J5_pulley
+- Pin_6x30_J5_axle
+- J5_disc1
+- Bearing_6802_J5_cam1
+- J5_flange
+- Bearing_6802_J5_flange
+- Pin_6x30_J5_0
+- Pin_6x30_J5_1
+- Pin_6x30_J5_2
+- Pin_6x30_J5_3
+- Motor_J5
+- Pulley_GT2_20T_owned_J5
+- Belt_J5
+- upper_arm
+- j3_encoder_bracket
+- j2_spring_crank
+- Magnet_J2
+- Bearing_6802_J3_idle
+- Encoder_AS5600_J3
+- fm_cap_J3
+- forearm
+- Magnet_J3
+- Bearing_608_J4_idle
+- Encoder_AS5600_J4
+- fm_cap_J4
+- wrist_frame
+- Magnet_J4
+- Encoder_AS5600_J5
+- Bearing_608_J5_idle
+- wrist_yaw_body
+- Magnet_J5
+- Bearing_6802_J6
+- Servo_MG996R_J6
+- j6_gear_servo
+- j6_carrier
+- Servo_MG996R_grip
+- gripper_pinion
+- gripper_jaw_l
+- gripper_jaw_r
+- gripper_pad_l
+- gripper_pad_r
+
+Expected press fits (not counted as problems):
+- "turret_post" and "Bearing_6807_lower" overlap by about 31 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "turret_post" and "Bearing_6807_upper" overlap by about 31 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "Bearing_6807_lower" and "turret_base" are only 0.02 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Bearing_6807_upper" and "turret_base" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "turret_boss_ring" and "Magnet_J1" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "turret_cheek_idle_J2" and "Bearing_6802_J2_idle" are only 0.02 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Bearing_6802_J2_idle" and "upper_arm" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J2_ring" and "Bearing_6802_J2_input" are only 0.02 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Bearing_6802_J2_input" and "J2_input_journal" overlap by about 9.4 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J2_input_journal" and "Pin_6x30_J2_axle" overlap by about 26 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J2_input_journal" and "Bearing_6802_J2_cam1" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J2_input_front" and "Pin_6x30_J2_axle" overlap by about 1.5 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J2_input_front" and "Bearing_6802_J2_cam2" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J2_input_front" and "Bearing_6802_J2_flange" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J2_disc1" and "Bearing_6802_J2_cam1" overlap by about 9.4 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J2_disc2" and "Bearing_6802_J2_cam2" overlap by about 9.4 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J2_flange" and "Bearing_6802_J2_flange" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J2_flange" and "Pin_6x30_J2_0" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J2_flange" and "Pin_6x30_J2_1" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J2_flange" and "Pin_6x30_J2_2" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J2_flange" and "Pin_6x30_J2_3" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "Pin_6x30_J2_0" and "upper_arm" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J2_1" and "upper_arm" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J2_2" and "upper_arm" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J2_3" and "upper_arm" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J3_ring" and "Bearing_6802_J3_input" are only 0.02 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Bearing_6802_J3_input" and "J3_input_journal" overlap by about 9.4 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J3_input_journal" and "Pin_6x30_J3_axle" overlap by about 26 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J3_input_journal" and "Bearing_6802_J3_cam1" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J3_input_front" and "Pin_6x30_J3_axle" overlap by about 1.5 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J3_input_front" and "Bearing_6802_J3_cam2" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J3_input_front" and "Bearing_6802_J3_flange" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J3_disc1" and "Bearing_6802_J3_cam1" overlap by about 9.4 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J3_disc2" and "Bearing_6802_J3_cam2" overlap by about 9.4 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J3_flange" and "Bearing_6802_J3_flange" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J3_flange" and "Pin_6x30_J3_0" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J3_flange" and "Pin_6x30_J3_1" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J3_flange" and "Pin_6x30_J3_2" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J3_flange" and "Pin_6x30_J3_3" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "Pin_6x30_J3_0" and "forearm" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J3_1" and "forearm" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J3_2" and "forearm" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J3_3" and "forearm" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J4_ring" and "Bearing_6802_J4_input" are only 0.02 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Bearing_6802_J4_input" and "J4_input_journal" overlap by about 9.4 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J4_input_journal" and "Pin_6x30_J4_axle" overlap by about 26 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J4_input_journal" and "Bearing_6802_J4_cam1" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J4_input_front" and "Pin_6x30_J4_axle" overlap by about 0.8412 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J4_input_front" and "Bearing_6802_J4_flange" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J4_disc1" and "Bearing_6802_J4_cam1" overlap by about 9.4 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J4_flange" and "Bearing_6802_J4_flange" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J4_flange" and "Pin_6x30_J4_0" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J4_flange" and "Pin_6x30_J4_1" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J4_flange" and "Pin_6x30_J4_2" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J4_flange" and "Pin_6x30_J4_3" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "Pin_6x30_J4_0" and "wrist_frame" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J4_1" and "wrist_frame" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J4_2" and "wrist_frame" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J4_3" and "wrist_frame" are only 0.05 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J5_ring" and "Bearing_6802_J5_input" are only 0.02 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Bearing_6802_J5_input" and "J5_input_journal" overlap by about 9.4 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J5_input_journal" and "Pin_6x30_J5_axle" overlap by about 26 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J5_input_journal" and "Bearing_6802_J5_cam1" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J5_input_front" and "Pin_6x30_J5_axle" overlap by about 0.8412 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J5_input_front" and "Bearing_6802_J5_flange" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J5_disc1" and "Bearing_6802_J5_cam1" overlap by about 9.4 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J5_flange" and "Bearing_6802_J5_flange" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "J5_flange" and "Pin_6x30_J5_0" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J5_flange" and "Pin_6x30_J5_1" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J5_flange" and "Pin_6x30_J5_2" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "J5_flange" and "Pin_6x30_J5_3" overlap by about 7.1 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "Pin_6x30_J5_0" and "wrist_yaw_body" are only 0.04 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J5_1" and "wrist_yaw_body" are only 0.04 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J5_2" and "wrist_yaw_body" are only 0.04 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Pin_6x30_J5_3" and "wrist_yaw_body" are only 0.04 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "upper_arm" and "Bearing_6802_J3_idle" are only 0.02 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "j2_spring_crank" and "Magnet_J2" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Bearing_6802_J3_idle" and "forearm" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "forearm" and "Magnet_J3" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "forearm" and "Bearing_608_J4_idle" are only 0.02 mm apart. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Bearing_608_J4_idle" and "wrist_frame" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "wrist_frame" and "Magnet_J4" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "wrist_frame" and "Bearing_608_J5_idle" overlap by about 4.9 mm³. The name says this is a bearing, pin, dowel, or rod pressed into a hole, so it is expected.
+- "Bearing_608_J5_idle" and "wrist_yaw_body" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "wrist_yaw_body" and "Magnet_J5" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "wrist_yaw_body" and "Bearing_6802_J6" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+- "Bearing_6802_J6" and "j6_carrier" are touching, with no gap. The name says this is a bearing, pin, dowel, or rod, so it is expected.
+
+Notes:
+- Thin-wall check was skipped for "Pulley_GT2_20T_owned_J1": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "j1_pulley_120T": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "Spring_ext_J2_0": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "Spring_ext_J2_1": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "Spring_ext_J2_2": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "Spring_ext_J2_3": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "J2_pulley": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "Pulley_GT2_20T_owned_J2": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "J3_pulley": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "Pulley_GT2_20T_owned_J3": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "J4_pulley": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "Pulley_GT2_20T_owned_J4": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "J5_pulley": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check was skipped for "Pulley_GT2_20T_owned_J5": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+- Thin-wall check looked at the largest faces only, so a tiny feature could be missed.
+
+## FM_base_drum.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_base_drum 26
+
+Notes:
+- Thin-wall check looked at the largest faces only, so a tiny feature could be missed.
+
+## FM_base_floor.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_base_floor 27
+
+## FM_Bearing_608.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Bearing_608 1
+
+## FM_Bearing_6802.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Bearing_6802 2
+
+## FM_Bearing_6807.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Bearing_6807 3
+
+## FM_Belt_GT2_122mm_J5.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Belt_GT2_122mm_J5 4
+
+## FM_Belt_GT2_158mm_J4.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Belt_GT2_158mm_J4 5
+
+## FM_Belt_GT2_200mm_J3.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Belt_GT2_200mm_J3 6
+
+## FM_Belt_GT2_280mm_J1.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Belt_GT2_280mm_J1 7
+
+## FM_Belt_GT2_300mm_J2.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Belt_GT2_300mm_J2 8
+
+## FM_calibration_coupon.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_calibration_coupon 28
+
+Notes:
+- Thin-wall check was skipped for "FM_calibration_coupon 28": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+
+## FM_calibration_coupon_6807.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_calibration_coupon_6807 29
+
+Notes:
+- Thin-wall check was skipped for "FM_calibration_coupon_6807 29": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+
+## FM_control_box_base.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_control_box_base 30
+
+## FM_control_box_lid.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_control_box_lid 31
+
+## FM_cycL_disc.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_cycL_disc 32
+
+## FM_cycL_flange.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_cycL_flange 33
+
+## FM_cycL_input_front.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_cycL_input_front 34
+
+## FM_cycL_input_journal.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_cycL_input_journal 35
+
+## FM_cycL_ring.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_cycL_ring 36
+
+## FM_cycS_disc.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_cycS_disc 37
+
+## FM_cycS_flange.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_cycS_flange 38
+
+## FM_cycS_input_front.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_cycS_input_front 39
+
+## FM_cycS_input_journal.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_cycS_input_journal 40
+
+## FM_cycS_ring.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_cycS_ring 41
+
+## FM_Encoder_AS5600_board.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Encoder_AS5600_board 9
+
+## FM_fm_cap_20.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_fm_cap_20 42
+
+## FM_fm_cap_30.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_fm_cap_30 43
+
+## FM_forearm.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_forearm 44
+
+## FM_gripper_jaw.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_gripper_jaw 45
+
+## FM_gripper_pad.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_gripper_pad 46
+
+## FM_gripper_pinion.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_gripper_pinion 47
+
+## FM_j1_pulley_120T.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_j1_pulley_120T 48
+
+Notes:
+- Thin-wall check was skipped for "FM_j1_pulley_120T 48": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+
+## FM_J2_cheek_drive.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_J2_cheek_drive 10
+
+## FM_J2_motor_bracket.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_J2_motor_bracket 11
+
+## FM_j2_spring_crank.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_j2_spring_crank 49
+
+## FM_J3_cheek_drive.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_J3_cheek_drive 12
+
+## FM_j3_encoder_bracket.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_j3_encoder_bracket 50
+
+## FM_J3_motor_bracket.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_J3_motor_bracket 13
+
+## FM_J4_cheek_drive.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_J4_cheek_drive 14
+
+## FM_J4_motor_bracket.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_J4_motor_bracket 15
+
+## FM_J5_cheek_drive.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_J5_cheek_drive 16
+
+## FM_J5_motor_bracket.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_J5_motor_bracket 17
+
+## FM_j6_carrier.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_j6_carrier 51
+
+## FM_j6_gear_servo.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_j6_gear_servo 52
+
+## FM_Magnet_5x2_diametric.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Magnet_5x2_diametric 18
+
+## FM_Motor_17HS13-1334S.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Motor_17HS13-1334S 19
+
+## FM_Motor_17HS16-2004S.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Motor_17HS16-2004S 20
+
+## FM_Pin_6x30.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Pin_6x30 21
+
+## FM_plank_foot.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_plank_foot 53
+
+## FM_pulley_100T_J2.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_pulley_100T_J2 54
+
+Notes:
+- Thin-wall check was skipped for "FM_pulley_100T_J2 54": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+
+## FM_pulley_30T_J5.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_pulley_30T_J5 55
+
+Notes:
+- Thin-wall check was skipped for "FM_pulley_30T_J5 55": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+
+## FM_pulley_40T_J4.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_pulley_40T_J4 56
+
+Notes:
+- Thin-wall check was skipped for "FM_pulley_40T_J4 56": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+
+## FM_pulley_60T_J3.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_pulley_60T_J3 57
+
+Notes:
+- Thin-wall check was skipped for "FM_pulley_60T_J3 57": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+
+## FM_Pulley_GT2_20T_owned.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Pulley_GT2_20T_owned 22
+
+Notes:
+- Thin-wall check was skipped for "FM_Pulley_GT2_20T_owned 22": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+
+## FM_Servo_MG996R.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Servo_MG996R 23
+
+## FM_spring_anchor.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_spring_anchor 58
+
+## FM_Spring_ext_1.2x10x115.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Spring_ext_1.2x10x115 24
+
+Notes:
+- Thin-wall check was skipped for "FM_Spring_ext_1.2x10x115 24": the name says it is a bought spring, an owned metal pulley, a GT2 pulley (belt teeth), or a calibration coupon.
+
+## FM_spring_idler.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_spring_idler 59
+
+## FM_spring_idler_bracket.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_spring_idler_bracket 60
+
+## FM_spring_idler_bracket_low.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_spring_idler_bracket_low 61
+
+## FM_spring_yoke.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_spring_yoke 62
+
+## FM_Switch_V153.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_Switch_V153 25
+
+## FM_test_caddy_2lb.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_test_caddy_2lb 63
+
+## FM_turret_base.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_turret_base 64
+
+## FM_turret_bearing_spacer.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_turret_bearing_spacer 65
+
+## FM_turret_boss_ring.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_turret_boss_ring 66
+
+## FM_turret_cheek_idle_J2.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_turret_cheek_idle_J2 67
+
+## FM_turret_clamp_ring.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_turret_clamp_ring 68
+
+## FM_turret_post.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_turret_post 69
+
+## FM_upper_arm.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_upper_arm 70
+
+## FM_wrist_frame.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_wrist_frame 71
+
+## FM_wrist_yaw_body.step
+
+**No problems found.**
+
+Parts in this file:
+- FM_wrist_yaw_body 72
+
+
+real	20m34.297s
+user	11m5.999s
+sys	0m1.556s
+exit 0
+end 2026-12-04 23:14:56

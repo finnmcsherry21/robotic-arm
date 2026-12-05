@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "fm")(type "KiCad")(uri "${KIPRJMOD}/fm.kicad_sym")(options "")(descr "FM arm symbols"))
+)

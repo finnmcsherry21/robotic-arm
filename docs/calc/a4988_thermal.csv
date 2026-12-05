@@ -1,0 +1,16 @@
+joint,case,P_W,Tamb_C,Tj_C,TJmax_C
+J1 stepper,"datasheet board (RthJA 32 C/W), typ Rds",1.0213216768,40.0,72.6822936576,150.0
+J1 stepper,"2-layer clone, no heatsink (RthJA ~60 C/W ASSUMED), max Rds",1.3380260031999998,40.0,120.28156019199999,150.0
+J1 stepper,"2-layer clone + stick-on heatsink + fan (~35 C/W ASSUMED), max Rds",1.3380260031999998,40.0,86.830910112,150.0
+J2 stepper,"datasheet board (RthJA 32 C/W), typ Rds",1.0213216768,40.0,72.6822936576,150.0
+J2 stepper,"2-layer clone, no heatsink (RthJA ~60 C/W ASSUMED), max Rds",1.3380260031999998,40.0,120.28156019199999,150.0
+J2 stepper,"2-layer clone + stick-on heatsink + fan (~35 C/W ASSUMED), max Rds",1.3380260031999998,40.0,86.830910112,150.0
+J3 stepper,"datasheet board (RthJA 32 C/W), typ Rds",1.0213216768,40.0,72.6822936576,150.0
+J3 stepper,"2-layer clone, no heatsink (RthJA ~60 C/W ASSUMED), max Rds",1.3380260031999998,40.0,120.28156019199999,150.0
+J3 stepper,"2-layer clone + stick-on heatsink + fan (~35 C/W ASSUMED), max Rds",1.3380260031999998,40.0,86.830910112,150.0
+J4 stepper,"datasheet board (RthJA 32 C/W), typ Rds",1.0213216768,40.0,72.6822936576,150.0
+J4 stepper,"2-layer clone, no heatsink (RthJA ~60 C/W ASSUMED), max Rds",1.3380260031999998,40.0,120.28156019199999,150.0
+J4 stepper,"2-layer clone + stick-on heatsink + fan (~35 C/W ASSUMED), max Rds",1.3380260031999998,40.0,86.830910112,150.0
+J5 stepper,"datasheet board (RthJA 32 C/W), typ Rds",1.0213216768,40.0,72.6822936576,150.0
+J5 stepper,"2-layer clone, no heatsink (RthJA ~60 C/W ASSUMED), max Rds",1.3380260031999998,40.0,120.28156019199999,150.0
+J5 stepper,"2-layer clone + stick-on heatsink + fan (~35 C/W ASSUMED), max Rds",1.3380260031999998,40.0,86.830910112,150.0

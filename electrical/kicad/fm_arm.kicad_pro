@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "filename": "fm_arm.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "05156cf4-0d94-5bc8-9300-1ebf5822edbf",
+      "Root"
+    ]
+  ],
+  "erc": {
+    "erc_exclusions": [],
+    "meta": {
+      "version": 0
+    },
+    "pin_map": [],
+    "rule_severities": {}
+  },
+  "boards": [],
+  "text_variables": {}
+}
