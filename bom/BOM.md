@@ -46,7 +46,7 @@ Dropped since CP2: belts (yours fit), A4988 heatsinks (yours have them), wood sc
 | AS5600 magnets 5x2 | 5 | 4 |
 | M3x12 SHCS | 20 | 20 |
 | M3x16 SHCS | 19 | 20 |
-| M3x18 SHCS | 2 | 20 |
+| M3x18 SHCS | 12 | 20 |
 | M3x20 SHCS | 15 | 20 |
 | M3x30 SHCS | 8 | 20 |
 | M4x30 SHCS | 6 | 35 |
@@ -56,7 +56,7 @@ Dropped since CP2: belts (yours fit), A4988 heatsinks (yours have them), wood sc
 | M3x4 insert (4.2 OD) | 14 | 30 |
 | M3x6 insert | 25 | 30 |
 | M3x8 insert | 20 | 30 |
-| M3x10 insert | 19 | 30 |
+| M3x10 insert | 29 | 30 |
 | M4x10 insert | 10 | 22 |
 
 ## Printed parts
@@ -92,9 +92,9 @@ Dropped since CP2: belts (yours fit), A4988 heatsinks (yours have them), wood sc
 | FM_fm_cap_20 | PLA, STD | 1 | step/parts/FM_fm_cap_20.step; as-is; support none |
 | FM_fm_cap_30 | PLA, STD | 2 | step/parts/FM_fm_cap_30.step; as-is; support none |
 | FM_forearm | PLA, STRONG | 1 | step/parts/FM_forearm.step; x+90; support build plate only |
-| FM_gripper_jaw | PLA, SOLID | 2 | step/parts/FM_gripper_jaw.step; as-is; support none |
+| FM_gripper_jaw | PETG, SOLID | 2 | step/parts/FM_gripper_jaw.step; as-is; support none |
 | FM_gripper_pad | PETG, SOLID | 2 | step/parts/FM_gripper_pad.step; x+90; support none |
-| FM_gripper_pinion | PLA, GEAR | 1 | step/parts/FM_gripper_pinion.step; flip; support none |
+| FM_gripper_pinion | PETG, GEAR | 1 | step/parts/FM_gripper_pinion.step; flip; support none |
 | FM_j1_pulley_120T | PLA, PULLEY | 1 | step/parts/FM_j1_pulley_120T.step; flip; support none |
 | FM_j2_spring_crank | PLA, SOLID | 1 | step/parts/FM_j2_spring_crank.step; x-90; support none |
 | FM_j3_encoder_bracket | PLA, STD | 1 | step/parts/FM_j3_encoder_bracket.step; x+90; support none |
@@ -109,7 +109,7 @@ Dropped since CP2: belts (yours fit), A4988 heatsinks (yours have them), wood sc
 | FM_shell_upper_arm | PLA, STD | 2 | step/parts/FM_shell_upper_arm.step; y-90; support none |
 | FM_spring_anchor | PLA, STRONG | 1 | step/parts/FM_spring_anchor.step; as-is; support none |
 | FM_spring_idler | PETG, SOLID | 2 | step/parts/FM_spring_idler.step; as-is; support none |
-| FM_spring_idler_bracket | PLA, STD | 1 | step/parts/FM_spring_idler_bracket.step; x+90; support none |
+| FM_spring_idler_bracket | PLA, SOLID | 1 | step/parts/FM_spring_idler_bracket.step; x+90; support none |
 | FM_spring_idler_bracket_low | PLA, STD | 1 | step/parts/FM_spring_idler_bracket_low.step; x+90; support build plate only |
 | FM_spring_yoke | PLA, SOLID | 1 | step/parts/FM_spring_yoke.step; y+90; support none |
 | FM_test_caddy_2lb | PETG, STD | 1 | step/parts/FM_test_caddy_2lb.step; as-is; support build plate only |

@@ -1,0 +1,110 @@
+{
+ "part": "cycS_ring",
+ "material": "PLA",
+ "profile": "STRONG",
+ "orientation": "as-is",
+ "nel": 51287,
+ "fixed": [
+  [
+   "housing screws",
+   926
+  ],
+  [
+   "back face on the cheek",
+   1782
+  ]
+ ],
+ "cases": {
+  "LC1": {
+   "part": "cycS_ring",
+   "material": "PLA",
+   "profile": "STRONG",
+   "orient": "as-is",
+   "ndof": 250173,
+   "nel": 51287,
+   "iters": 57,
+   "relres": 6.673932226559262e-09,
+   "seconds": 69.41171956062317,
+   "max_disp_mm": 0.00849383720900551,
+   "vm_max_MPa": 5.47841853767227,
+   "vm_p99_MPa": 2.5654851794624127,
+   "fi_max": 0.15652624393349343,
+   "fi_raw_max": 0.15652624393349343,
+   "layer_index_max": 0.14453082635346973,
+   "szz_max_MPa": 3.946741242259276,
+   "SF": 6.388705017574503,
+   "SF_raw": 6.388705017574503,
+   "SF_mode": "in-plane",
+   "at_mm": [
+    19.7,
+    -17.2,
+    8.1
+   ],
+   "vm_true_max_MPa": 4.1115858682081,
+   "note": "LC1: output 2.58 N m, most-loaded ring lobe 51 N per disc, Hertz 64 MPa",
+   "loads": [
+    {
+     "kind": "bearing",
+     "n": 164,
+     "F": [
+      -0.11393763992638421,
+      -50.73328042679585,
+      0.0
+     ],
+     "p0": 2.836207597442034,
+     "resultant": [
+      15.663328262975051,
+      -50.76871327139697,
+      0.042241652963577986
+     ]
+    }
+   ]
+  },
+  "LC2": {
+   "part": "cycS_ring",
+   "material": "PLA",
+   "profile": "STRONG",
+   "orient": "as-is",
+   "ndof": 250173,
+   "nel": 51287,
+   "iters": 57,
+   "relres": 6.673933533140091e-09,
+   "seconds": 23.73199987411499,
+   "max_disp_mm": 0.013950996653043727,
+   "vm_max_MPa": 8.99821797879591,
+   "vm_p99_MPa": 4.213769851177064,
+   "fi_max": 0.2570919422513117,
+   "fi_raw_max": 0.2570919422513117,
+   "layer_index_max": 0.23738965382820185,
+   "szz_max_MPa": 6.482461637340008,
+   "SF": 3.8896590505449726,
+   "SF_raw": 3.8896590505449726,
+   "SF_mode": "in-plane",
+   "at_mm": [
+    19.7,
+    -17.2,
+    8.1
+   ],
+   "vm_true_max_MPa": 6.753216393793986,
+   "note": "LC2: output 5.23 N m, most-loaded ring lobe 83 N per disc, Hertz 87 MPa",
+   "loads": [
+    {
+     "kind": "bearing",
+     "n": 164,
+     "F": [
+      -0.18714081682462405,
+      -83.32863086682848,
+      0.0
+     ],
+     "p0": 4.658427248558427,
+     "resultant": [
+      25.726775165952777,
+      -83.38682876776232,
+      0.06938126368716993
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 96.32650947570801
+}

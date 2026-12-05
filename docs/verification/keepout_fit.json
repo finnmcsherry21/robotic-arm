@@ -1,0 +1,1200 @@
+{
+ "base_r": 103.2,
+ "base_h": 80.0,
+ "keep": {
+  "fore-turret": -46.0,
+  "fore-plank": 0.0,
+  "fore-base": 0.0,
+  "wrist-turret": -25.5,
+  "wrist-upper": -40.3,
+  "wrist-plank": 0.0,
+  "wrist-base": -4.6,
+  "yaw-turret": -22.4,
+  "yaw-upper": -31.1,
+  "yaw-plank": 0.0,
+  "yaw-base": -8.1,
+  "tool-turret": -17.5,
+  "tool-upper": -12.5,
+  "tool-plank": 0.0,
+  "tool-base": -24.5
+ },
+ "margin": 5.0,
+ "scan_poses": 500,
+ "scan_colliding": 40,
+ "scan_false_refusals": 51,
+ "combo_poses": 167,
+ "combo_colliding": 25,
+ "combo_missed": [],
+ "combo_false_refusals": 17,
+ "combo": [
+  {
+   "case": "single grip 5",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "single grip 25",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "single grip 45",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "folded (stow)",
+   "collides": true,
+   "refused": true,
+   "min_mm": -29.03,
+   "pair": "upper_arm | wrist_yaw_body"
+  },
+  {
+   "case": "folded forward",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "folded back",
+   "collides": true,
+   "refused": true,
+   "min_mm": -34.68,
+   "pair": "base_drum | wrist_yaw_body"
+  },
+  {
+   "case": "fully extended horizontal",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "extended, gripper open",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "extended, max reach down",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "extended back",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "reach to the plank",
+   "collides": true,
+   "refused": true,
+   "min_mm": -28.06,
+   "pair": "PLANK | wrist_yaw_body"
+  },
+  {
+   "case": "wrist pitch+yaw max",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "wrist pitch-yaw min",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.0,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "cable-critical: all at +limit",
+   "collides": true,
+   "refused": true,
+   "min_mm": -197.36,
+   "pair": "Motor_J5 | PLANK"
+  },
+  {
+   "case": "cable-critical: all at -limit",
+   "collides": true,
+   "refused": true,
+   "min_mm": -48.38,
+   "pair": "Spring_ext_J2_1 | forearm"
+  },
+  {
+   "case": "cable-critical: J1+ J2- J3+",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "cable-critical: J1- J2+ J3-",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 000",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 001",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 002",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 003",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 004",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 005",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 006",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 007",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 008",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.03,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 009",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 010",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 011",
+   "collides": true,
+   "refused": true,
+   "min_mm": -102.46,
+   "pair": "PLANK | Servo_MG996R_J6"
+  },
+  {
+   "case": "random 012",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 013",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 014",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 015",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 016",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 017",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 018",
+   "collides": true,
+   "refused": true,
+   "min_mm": -54.83,
+   "pair": "Motor_J5 | PLANK"
+  },
+  {
+   "case": "random 019",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 020",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 021",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 022",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 023",
+   "collides": true,
+   "refused": true,
+   "min_mm": -240.37,
+   "pair": "PLANK | gripper_jaw_r"
+  },
+  {
+   "case": "random 024",
+   "collides": true,
+   "refused": true,
+   "min_mm": -44.24,
+   "pair": "PLANK | wrist_frame"
+  },
+  {
+   "case": "random 025",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 026",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.04,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 027",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 028",
+   "collides": true,
+   "refused": true,
+   "min_mm": -100.72,
+   "pair": "PLANK | j6_carrier"
+  },
+  {
+   "case": "random 029",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 030",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 031",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 032",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 033",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 034",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 035",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 036",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 037",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 038",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 039",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 040",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 041",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 042",
+   "collides": true,
+   "refused": true,
+   "min_mm": -153.01,
+   "pair": "PLANK | wrist_frame"
+  },
+  {
+   "case": "random 043",
+   "collides": true,
+   "refused": true,
+   "min_mm": -83.43,
+   "pair": "Motor_J5 | PLANK"
+  },
+  {
+   "case": "random 044",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 045",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 046",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 047",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 048",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 049",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 050",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 051",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 052",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 053",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 054",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 055",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 056",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 057",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.01,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 058",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 059",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 060",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 061",
+   "collides": true,
+   "refused": true,
+   "min_mm": -239.11,
+   "pair": "PLANK | j6_carrier"
+  },
+  {
+   "case": "random 062",
+   "collides": true,
+   "refused": true,
+   "min_mm": -94.54,
+   "pair": "PLANK | j6_carrier"
+  },
+  {
+   "case": "random 063",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 064",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 065",
+   "collides": true,
+   "refused": true,
+   "min_mm": -166.84,
+   "pair": "PLANK | gripper_jaw_r"
+  },
+  {
+   "case": "random 066",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 067",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 068",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 069",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 070",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 071",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 072",
+   "collides": true,
+   "refused": true,
+   "min_mm": -57.95,
+   "pair": "Motor_J5 | PLANK"
+  },
+  {
+   "case": "random 073",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 074",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 075",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 076",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 077",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.04,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 078",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 079",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 080",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 081",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 082",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 083",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 084",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 085",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 086",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 087",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 088",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 089",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 090",
+   "collides": true,
+   "refused": true,
+   "min_mm": -73.45,
+   "pair": "PLANK | Servo_MG996R_J6"
+  },
+  {
+   "case": "random 091",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 092",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 093",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 094",
+   "collides": true,
+   "refused": true,
+   "min_mm": -19.99,
+   "pair": "PLANK | wrist_yaw_body"
+  },
+  {
+   "case": "random 095",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 096",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 097",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.07,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 098",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 099",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 100",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.05,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 101",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 102",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 103",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 104",
+   "collides": true,
+   "refused": true,
+   "min_mm": -68.64,
+   "pair": "Motor_J5 | PLANK"
+  },
+  {
+   "case": "random 105",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 106",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 107",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 108",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 109",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 110",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 111",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.07,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 112",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 113",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 114",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 115",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 116",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 117",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.04,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 118",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 119",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 120",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 121",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 122",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 123",
+   "collides": true,
+   "refused": true,
+   "min_mm": -155.84,
+   "pair": "PLANK | gripper_jaw_l"
+  },
+  {
+   "case": "random 124",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 125",
+   "collides": true,
+   "refused": true,
+   "min_mm": -24.91,
+   "pair": "PLANK | wrist_yaw_body"
+  },
+  {
+   "case": "random 126",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 127",
+   "collides": true,
+   "refused": true,
+   "min_mm": -168.37,
+   "pair": "PLANK | j6_carrier"
+  },
+  {
+   "case": "random 128",
+   "collides": true,
+   "refused": true,
+   "min_mm": -46.11,
+   "pair": "PLANK | wrist_frame"
+  },
+  {
+   "case": "random 129",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 130",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 131",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 132",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 133",
+   "collides": true,
+   "refused": true,
+   "min_mm": -3.1,
+   "pair": "J5_ring | spring_anchor"
+  },
+  {
+   "case": "random 134",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 135",
+   "collides": false,
+   "refused": true,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 136",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 137",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 138",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.13,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 139",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.11,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 140",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 141",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 142",
+   "collides": true,
+   "refused": true,
+   "min_mm": -19.27,
+   "pair": "Motor_J5 | upper_arm"
+  },
+  {
+   "case": "random 143",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 144",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 145",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 146",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.1,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 147",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 148",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  },
+  {
+   "case": "random 149",
+   "collides": false,
+   "refused": false,
+   "min_mm": 1.12,
+   "pair": "J5_ring | j6_carrier"
+  }
+ ]
+}

@@ -47,6 +47,7 @@ FM-6 is a complete 6-axis desktop arm with a gripper, built around your NEMA 17 
 **Open these first**
 1. `docs/verification/VERIFICATION_REPORT.md`: what was checked and the results
    - `docs/verification/GEARBOX_VERIFICATION.md`: cycloid, belt, GT2 pulley and gear checks, compared against the exact curves
+   - `docs/verification/FEA_AND_DYNAMICS.md`: stress analysis of every load-carrying printed part, how much the arm sags, and the motor torque needed while moving (CP5)
 2. `bom/BOM.md`: what to buy (owned vs to-buy)
 3. `docs/ASSEMBLY_ORDER.md`: build order
 4. `print/PRINT_GUIDE.md` and `print/PLATES.md`: what to print, in which material and orientation
@@ -54,6 +55,8 @@ FM-6 is a complete 6-axis desktop arm with a gripper, built around your NEMA 17 
 6. `docs/commissioning.md`: first power-up, step by step
 
 **Rating as built:** 454 mm reach (shoulder axis to the gripper pads), about 0.8 lb (0.37 kg) at full reach with the A4988 drivers at 1.2 A, 24 V / 120 W brick. `docs/verification/stepper_current_recheck.md` explains how to reach 2 lb later (option B).
+
+**FM-6 gearboxes:** 25:1 printed cycloids behind a GT2 belt stage (J2 125:1, J3 75:1, J4 50:1, J5 37.5:1 overall). Lost motion about ±25 arcmin per gearbox as printed (inside the encoder loop), efficiency about 0.61 dry / 0.78 greased. Details: `docs/verification/GEARBOX_VERIFICATION.md`.
 
 **Folders added:** `step/parts/` (part STEPs), `cad/fm_*.py` (CAD source, CadQuery 2.8), `solidworks/`, `urdf/`, `print/` (presets and guide; rebuild the STLs with `python cad/fm_print.py`), `docs/`, `calc/`, `electrical/`, `firmware/`, `software/`.
 

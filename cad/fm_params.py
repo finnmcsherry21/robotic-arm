@@ -55,7 +55,9 @@ M3_CLR, M4_CLR = 3.4, 4.5
 CYC_N = 26           # ring lobes; disc has 25 lobes -> 25:1
 CYC_T = 6.0          # disc thickness
 CYC_CLR = 0.16       # CP4: disc-to-lobe equidistant clearance (was 0.20). Lost motion scales with it (GEARBOX_VERIFICATION.md); >= 0.15 repo gap
-CYC_PIN_CLR = 0.16   # CP4: radial clearance of the 6 mm output pins in the disc holes beyond 2e (was 0.20): hole = 6 + 2e + 2 x 0.16
+CYC_PIN_CLR = 0.10   # CP5: radial clearance of the 6 mm output pins in the disc holes beyond 2e (CP4 0.16, CP3 0.20): hole = 6 + 2e + 2 x 0.10.
+                     # The pins are steel (a 'pin' to the repo checker, so the 0.15 printed-gap floor does not apply) and the pins were 55 %
+                     # of the lost motion. Holes print ~0.05 mm small per side, so ~0.05 is left; the gearbox coupon has 7.70-8.00 to pick from.
 CYC = {
     # R lobe pitch radius, rp lobe radius, e eccentricity (lambda = e*N/R = 0.743 / 0.750, profiles checked loop-free)
     # CP4: L was rp 2.5, e 0.90 (lambda 0.836): the disc lobe tip had a 0.19 mm convex radius, a near-cusp a 0.4 mm nozzle can't
@@ -128,4 +130,4 @@ SPRING_K_EACH = 0.37     # N/mm DERIVED from wire/coil size, not on the listing:
 SPRING_N = 4
 SPRING_B = 39.0          # idler below J2 axis (mm)
 SPRING_A = 53.0          # cable pin on the arm tail crank (mm); slot 45-60 for tuning
-SPRING_Y = 39.0          # cable plane (+y side, outboard of the idle cheek)
+SPRING_Y = 43.0          # cable plane (+y side, outboard of the idle cheek). CP5: 39 -> 43 so the spring crank can be 8 mm thick (FEA: the 4 mm crank crept/failed)

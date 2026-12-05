@@ -41,7 +41,7 @@ FAST = [  # size, qty, owned, where
     ("M3x8 SHCS", 51, 20, "motors 20, boss ring 3, clamp ring 3, Mega 5, top idler bracket 2 (CP3) + low 1, gripper pads 4 + J6 servo ears 2 (self-tap), CP4 shells 8 + drum band 3 (self-tap)"),
     ("M3x12 SHCS", 20, 20, "drum lugs 6, J4/J5 housing backs 8, control-box lid 4, J3 encoder bracket 2"),
     ("M3x16 SHCS", 19, 20, "J1 120T pulley 6, motor brackets 8, J2 cheeks to deck 5"),
-    ("M3x18 SHCS", 2, 20, "spring anchor"),
+    ("M3x18 SHCS", 12, 20, "spring anchor 2, CP5: J3 + J4 drive cheeks to their links 8, J5 cheek to the wrist frame 2"),
     ("M3x20 SHCS", 15, 20, "reducer flange to link hubs (4+4+4+3)"),
     ("M3x30 SHCS", 8, 20, "J2/J3 housing lugs"),
     ("M4x30 SHCS", 6, 35, "base to plank"), ("M4x35 SHCS + nut", 4, 15, "plank feet"), ("M4x14 SHCS", 4, 20, "turret post"),
@@ -49,7 +49,7 @@ FAST = [  # size, qty, owned, where
     ("M3x4 insert (4.2 OD)", 14, 30, "deck 6 (CP3: top idler bracket now 2), J4/J5 housing back walls 8"),
     ("M3x6 insert", 25, 30, "J2/J3 cheek lugs 8, flanges 15, J3 encoder 2"),
     ("M3x8 insert", 20, 30, "floor 6, Mega 5, turret hub 6, post 3"),
-    ("M3x10 insert", 19, 30, "motor brackets 8, control box 4, anchor 2, J2 cheek edges 5"),
+    ("M3x10 insert", 29, 30, "motor brackets 8, control box 4, anchor 2, J2 cheek edges 5, CP5: upper-arm 4 + forearm 4 bridges, J5 cheek edge 2"),
     ("M4x10 insert", 10, 22, "floor 6, drum post 4"),
 ]
 

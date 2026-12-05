@@ -99,6 +99,7 @@ Orientation key: "as-is" = as modelled; "flip" = upside down (180° about X); "x
 - **Pulleys and gears**: seam set to "back". In Bambu Studio, use the seam painting tool to put it on a flange, not on the teeth. 3 walls, so each tooth is solid perimeter.
 - **Grip-fit seats** (cycloid discs, J1 post, input journals): SOLID profile. Don't change the infill; the thin ring around the bearing needs to be solid.
 - **Motor brackets for J4 and J5 are PETG** because the motors run warm. The J2/J3 brackets are PLA at 1.2 A. If you raise J2/J3 above 1.3 A, print those in PETG too.
+- **CP5 material swaps (from the stress analysis, docs/verification/FEA_AND_DYNAMICS.md)**: the gripper pinion and both gripper jaws are now **PETG** (their teeth had a safety factor of 1.5-1.8 in PLA, 2.2-2.6 in PETG). The J2 spring crank stays PLA but must be SOLID (100 % infill): it carries the spring pull all the time. Print the gearbox coupon again if you printed it before CP5: the disc pin holes are now 7.70-8.00 mm.
 - **Inserts**: every part with heat-set inserts has at least 4 walls, so the insert melts into solid plastic.
 - **Bridges**: the horizontal 608 seat and the jack/GX16 holes are flat-topped teardrops. A short bridge over them is normal; clean any droop with a 6 mm drill or a round file.
 - **A1 notes**: the A1's bed-slinger motion can shake tall, thin prints. Print upper_arm, forearm and base_drum slower (Bambu "Silent" speed mode) and add brim ears if a corner lifts. Everything else prints the same.

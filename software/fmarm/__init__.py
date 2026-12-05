@@ -7,7 +7,7 @@
 from .protocol import ProtocolError, build_frame, parse_frame, crc16
 from .config import load_config, JointConfig, ArmConfig
 from .transport import open_transport, SerialTransport, SimTransport, DeviceError, LinkTimeout
-from .arm import Arm, Status, BoxStatus
+from .arm import Arm, Status, BoxStatus, KeepoutError
 
 __all__ = [
     "Arm", "Status", "BoxStatus", "open_transport", "SerialTransport", "SimTransport",

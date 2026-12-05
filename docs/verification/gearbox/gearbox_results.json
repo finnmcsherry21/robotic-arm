@@ -19,8 +19,8 @@
   "pin_circle_r": 18.2,
   "pins": 4,
   "pin_d": 6.0,
-  "disc_hole_d": 7.92,
-  "pin_clearance": 0.16,
+  "disc_hole_d": 7.8,
+  "pin_clearance": 0.1,
   "trochoid_rho_min_convex": 3.47122120359099,
   "undercut_margin": 1.06122120359099,
   "no_undercut": true,
@@ -35,28 +35,28 @@
   "disc_seat_centre_err": 4.1166666662083816e-15,
   "disc_holes": [
    {
-    "x": 12.869343417595164,
-    "y": -12.86934341759517,
-    "d": 7.920000000000051,
-    "roundness": 3.197442310920451e-14
+    "x": 12.869343417595147,
+    "y": -12.869343417595175,
+    "d": 7.799999999999922,
+    "roundness": 5.684341886080802e-14
    },
    {
     "x": -12.869343417595164,
-    "y": -12.86934341759517,
-    "d": 7.920000000000051,
-    "roundness": 3.552713678800501e-14
+    "y": -12.869343417595168,
+    "d": 7.799999999999951,
+    "roundness": 3.241851231905457e-14
    },
    {
-    "x": 12.869343417595179,
+    "x": 12.869343417595143,
+    "y": 12.869343417595172,
+    "d": 7.7999999999999075,
+    "roundness": 7.283063041541027e-14
+   },
+   {
+    "x": -12.869343417595163,
     "y": 12.869343417595164,
-    "d": 7.920000000000066,
-    "roundness": 4.75175454539567e-14
-   },
-   {
-    "x": -12.869343417595164,
-    "y": 12.869343417595173,
-    "d": 7.920000000000001,
-    "roundness": 9.769962616701378e-15
+    "d": 7.799999999999958,
+    "roundness": 2.4868995751603507e-14
    }
   ],
   "lobe_load": {
@@ -72,15 +72,15 @@
    "disc1": {
     "min_lobe_gap_nominal": 0.15996887177707064,
     "max_of_min_lobe_gap": 0.15999953919116505,
-    "min_pin_hole_gap": 0.15999999999998749,
-    "max_pin_hole_gap": 0.16000000000001335,
+    "min_pin_hole_gap": 0.09999999999992504,
+    "max_pin_hole_gap": 0.099999999999976,
     "interference": false,
     "ratio_sim": 25.00000025798636,
     "transmission_error_arcsec": 8.600572645661957,
     "lobe_lost_motion_arcmin_mean": 55.20846477932324,
     "lobe_lost_motion_arcmin_max": 55.28640889127511,
-    "pin_lost_motion_arcmin_mean": 66.26066601891995,
-    "pin_lost_motion_arcmin_max": 78.9835546347232,
+    "pin_lost_motion_arcmin_mean": 41.72261409956646,
+    "pin_lost_motion_arcmin_max": 50.590927555231524,
     "contacts_rigid_min": 3,
     "contacts_rigid_mean": 3.2888888888888888,
     "contacts_50um_min": 7,
@@ -91,15 +91,15 @@
    "disc2": {
     "min_lobe_gap_nominal": 0.15996887177706887,
     "max_of_min_lobe_gap": 0.1599995391911646,
-    "min_pin_hole_gap": 0.15999999999998804,
-    "max_pin_hole_gap": 0.1600000000000139,
+    "min_pin_hole_gap": 0.09999999999992426,
+    "max_pin_hole_gap": 0.0999999999999781,
     "interference": false,
     "ratio_sim": 25.00000025798636,
     "transmission_error_arcsec": 8.60057264564514,
     "lobe_lost_motion_arcmin_mean": 55.20846477932326,
     "lobe_lost_motion_arcmin_max": 55.286408891274085,
-    "pin_lost_motion_arcmin_mean": 66.26066601891992,
-    "pin_lost_motion_arcmin_max": 78.98355463472576,
+    "pin_lost_motion_arcmin_mean": 41.722614099566435,
+    "pin_lost_motion_arcmin_max": 50.59092755523161,
     "contacts_rigid_min": 3,
     "contacts_rigid_mean": 3.2888888888888888,
     "contacts_50um_min": 7,
@@ -109,7 +109,7 @@
    },
    "phasing_max_gap_difference": 2.5757174171303632e-14,
    "phasing_ok": true,
-   "output_lost_motion_both_discs_arcmin_mean": 121.46913079824148,
+   "output_lost_motion_both_discs_arcmin_mean": 96.93107887888799,
    "clearance_sweep_lobe_lost_motion_arcmin": {
     "0.04": [
      13.784222572565513,
@@ -134,24 +134,24 @@
    },
    "clearance_sweep_pin_lost_motion_arcmin": {
     "0.04": [
-     16.858879439338292,
-     20.855171958310205
+     16.858879439316006,
+     20.8551719582897
     ],
     "0.08": [
-     33.50462589290981,
-     40.85156523242649
+     33.50462589288794,
+     40.85156523240535
     ],
     "0.12": [
-     49.97733540448022,
-     60.18200856852583
+     49.9773354044583,
+     60.182008568505246
     ],
     "0.16": [
-     66.30690641049978,
-     78.98156412266007
+     66.30690641047819,
+     78.98156412264147
     ],
     "0.20": [
-     82.51628153120997,
-     97.34864261286214
+     82.51628153118871,
+     97.34864261284315
     ]
    },
    "steps_gap": 18000,
@@ -161,12 +161,12 @@
   "clash_3d_min_distance": {
    "disc1-ring": 0.16,
    "disc1-flange": 6.8,
-   "disc1-pins": 0.16,
+   "disc1-pins": 0.1,
    "disc1-journal": 3.6364,
    "disc1-front": 2.8819,
    "disc2-ring": 0.16,
    "disc2-flange": 0.3,
-   "disc2-pins": 0.16,
+   "disc2-pins": 0.1,
    "disc2-journal": 2.9182,
    "disc2-front": 3.675,
    "disc1-disc2": 0.5,
@@ -198,8 +198,8 @@
   "pin_circle_r": 17.6,
   "pins": 4,
   "pin_d": 6.0,
-  "disc_hole_d": 7.82,
-  "pin_clearance": 0.16,
+  "disc_hole_d": 7.7,
+  "pin_clearance": 0.1,
   "trochoid_rho_min_convex": 3.1846997017053,
   "undercut_margin": 1.0246997017052997,
   "no_undercut": true,
@@ -214,28 +214,28 @@
   "disc_seat_centre_err": 4.1166666662083816e-15,
   "disc_holes": [
    {
-    "x": 12.445079348883253,
-    "y": -12.445079348883239,
-    "d": 7.820000000000084,
-    "roundness": 6.17284001691587e-14
+    "x": 12.445079348883215,
+    "y": -12.44507934888324,
+    "d": 7.699999999999879,
+    "roundness": 8.171241461241152e-14
    },
    {
-    "x": -12.445079348883247,
-    "y": -12.445079348883233,
-    "d": 7.820000000000077,
-    "roundness": 4.796163466380676e-14
+    "x": -12.445079348883237,
+    "y": -12.445079348883242,
+    "d": 7.699999999999931,
+    "roundness": 4.263256414560601e-14
    },
    {
-    "x": 12.445079348883247,
-    "y": 12.445079348883235,
-    "d": 7.820000000000091,
-    "roundness": 5.639932965095795e-14
+    "x": 12.44507934888323,
+    "y": 12.445079348883233,
+    "d": 7.699999999999961,
+    "roundness": 3.108624468950438e-14
    },
    {
-    "x": -12.445079348883244,
-    "y": 12.445079348883237,
-    "d": 7.820000000000077,
-    "roundness": 4.75175454539567e-14
+    "x": -12.445079348883223,
+    "y": 12.445079348883233,
+    "d": 7.6999999999998865,
+    "roundness": 7.416289804496046e-14
    }
   ],
   "lobe_load": {
@@ -251,15 +251,15 @@
    "disc1": {
     "min_lobe_gap_nominal": 0.15996841933493267,
     "max_of_min_lobe_gap": 0.159999561962072,
-    "min_pin_hole_gap": 0.1600000000000198,
-    "max_pin_hole_gap": 0.16000000000004155,
+    "min_pin_hole_gap": 0.0999999999999156,
+    "max_pin_hole_gap": 0.09999999999994669,
     "interference": false,
     "ratio_sim": 25.00000008247929,
     "transmission_error_arcsec": 6.171112065712235,
     "lobe_lost_motion_arcmin_mean": 58.90107969173042,
     "lobe_lost_motion_arcmin_max": 59.032124496850145,
-    "pin_lost_motion_arcmin_mean": 68.4373804622312,
-    "pin_lost_motion_arcmin_max": 81.36816474281649,
+    "pin_lost_motion_arcmin_mean": 43.10647054313412,
+    "pin_lost_motion_arcmin_max": 52.165449764487654,
     "contacts_rigid_min": 3,
     "contacts_rigid_mean": 3.311111111111111,
     "contacts_50um_min": 7,
@@ -291,24 +291,24 @@
    },
    "clearance_sweep_pin_lost_motion_arcmin": {
     "0.04": [
-     17.425833059830833,
-     21.535040156858813
+     17.425833059795398,
+     21.535040156828842
     ],
     "0.08": [
-     34.619873371437414,
-     42.13998288322523
+     34.6198733714022,
+     42.13998288319608
     ],
     "0.12": [
-     51.62792705313181,
-     62.03354230971601
+     51.627927053097274,
+     62.03354230968844
     ],
     "0.16": [
-     68.48362756216237,
-     81.36617511772526
+     68.48362756212802,
+     81.36617511769747
     ],
     "0.20": [
-     85.21245947053738,
-     100.24596075795155
+     85.21245947050323,
+     100.24596075792493
     ]
    },
    "steps_gap": 18000,
@@ -318,7 +318,7 @@
   "clash_3d_min_distance": {
    "disc1-ring": 0.16,
    "disc1-flange": 0.3,
-   "disc1-pins": 0.16,
+   "disc1-pins": 0.1,
    "disc1-journal": 3.6864,
    "disc1-front": 3.7304,
    "journal-flange": 3.7869,
@@ -760,31 +760,31 @@
   },
   {
    "fit": "6 mm pin in disc hole",
-   "cad": 7.92,
+   "cad": 7.8,
    "part": "disc L",
    "ring_turns": "-",
    "coupon": [
-    7.72,
-    7.82,
-    7.92,
-    8.02
+    7.7,
+    7.8,
+    7.9,
+    8.0
    ],
    "dfp": "T16 moving >= 0.3 dia",
-   "class_": "0.16 radial over 2e"
+   "class_": "0.10 radial over 2e (CP5)"
   },
   {
    "fit": "6 mm pin in disc hole",
-   "cad": 7.82,
+   "cad": 7.7,
    "part": "disc S",
    "ring_turns": "-",
    "coupon": [
-    7.72,
-    7.82,
-    7.92,
-    8.02
+    7.7,
+    7.8,
+    7.9,
+    8.0
    ],
    "dfp": "T16",
-   "class_": "0.16 radial over 2e"
+   "class_": "0.10 radial over 2e (CP5)"
   },
   {
    "fit": "6 mm steel axle in journal core",
@@ -822,5 +822,5 @@
    "class_": "0.16 equidistant"
   }
  ],
- "runtime_s": 3192.7394649982452
+ "runtime_s": 2768.256905078888
 }

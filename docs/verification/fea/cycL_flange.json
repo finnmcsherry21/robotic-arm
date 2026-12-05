@@ -1,0 +1,116 @@
+{
+ "part": "cycL_flange",
+ "material": "PLA",
+ "profile": "STRONG",
+ "orientation": "flip",
+ "nel": 44531,
+ "fixed": [
+  [
+   "link screws (inserts)",
+   1212
+  ],
+  [
+   "outer face on the link",
+   3982
+  ],
+  [
+   "output 6802 (radial)",
+   338
+  ]
+ ],
+ "cases": {
+  "LC1": {
+   "part": "cycL_flange",
+   "material": "PLA",
+   "profile": "STRONG",
+   "orient": "flip",
+   "ndof": 215448,
+   "nel": 44531,
+   "iters": 107,
+   "relres": 7.479995225197505e-09,
+   "seconds": 104.01767802238464,
+   "max_disp_mm": 0.03964357659417021,
+   "vm_max_MPa": 8.857095205377993,
+   "vm_p99_MPa": 4.5550010748649745,
+   "fi_max": 0.2641167368397183,
+   "fi_raw_max": 0.2641167368397183,
+   "layer_index_max": 0.2641167368397183,
+   "szz_max_MPa": 5.904721069750841,
+   "SF": 3.786204585008406,
+   "SF_raw": 3.786204585008406,
+   "SF_mode": "layers",
+   "at_mm": [
+    14.7,
+    10.3,
+    0.6
+   ],
+   "vm_true_max_MPa": 8.857095205377993,
+   "steel_vm_max_MPa": 127.73391892149363,
+   "note": "LC1: output 8.47 N m, one pin carries 179 N at 13.0 mm from the flange face (analytic pin bending 110 MPa per disc)",
+   "loads": [
+    {
+     "kind": "bearing",
+     "n": 163,
+     "F": [
+      -126.75406343406632,
+      126.75406343406634,
+      0.0
+     ],
+     "p0": 6.673826348686416,
+     "resultant": [
+      -127.64249182216308,
+      125.8656350459696,
+      0.6342401474377609
+     ]
+    }
+   ]
+  },
+  "LC2": {
+   "part": "cycL_flange",
+   "material": "PLA",
+   "profile": "STRONG",
+   "orient": "flip",
+   "ndof": 215448,
+   "nel": 44531,
+   "iters": 107,
+   "relres": 7.477503655169021e-09,
+   "seconds": 46.79776072502136,
+   "max_disp_mm": 0.08184207154943103,
+   "vm_max_MPa": 18.285005587159404,
+   "vm_p99_MPa": 9.403559312869097,
+   "fi_max": 0.5452550635165752,
+   "fi_raw_max": 0.5452550635165752,
+   "layer_index_max": 0.5452550635165752,
+   "szz_max_MPa": 12.189985006093167,
+   "SF": 1.8340040595874285,
+   "SF_raw": 1.8340040595874285,
+   "SF_mode": "layers",
+   "at_mm": [
+    14.7,
+    10.3,
+    0.6
+   ],
+   "vm_true_max_MPa": 18.285005587159404,
+   "steel_vm_max_MPa": 263.69993400679243,
+   "note": "LC2: output 17.86 N m, one pin carries 370 N at 13.0 mm from the flange face (analytic pin bending 227 MPa per disc)",
+   "loads": [
+    {
+     "kind": "bearing",
+     "n": 163,
+     "F": [
+      -261.67707406840003,
+      261.6770740684001,
+      0.0
+     ],
+     "p0": 13.777762262219497,
+     "resultant": [
+      -263.51118758569487,
+      259.84296055110536,
+      1.3093553101321644
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 154.3487410545349
+}

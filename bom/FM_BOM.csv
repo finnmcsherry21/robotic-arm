@@ -24,7 +24,7 @@ OWNED,AS5600 magnets 5x2,,5,4,0,0,0,owned,,come with the encoders (+2 with the n
 BUY,M3x8 SHCS,Kwokker/VGBUY/INCLY kits,51,20,0,0,0,owned,,"motors 20, boss ring 3, clamp ring 3, Mega 5, top idler bracket 2 (CP3) + low 1, gripper pads 4 + J6 servo ears 2 (self-tap), CP4 shells 8 + drum band 3 (self-tap) (covered by the M3x8 pack)"
 OWNED,M3x12 SHCS,Kwokker/VGBUY/INCLY kits,20,20,0,0,0,owned,,"drum lugs 6, J4/J5 housing backs 8, control-box lid 4, J3 encoder bracket 2"
 OWNED,M3x16 SHCS,Kwokker/VGBUY/INCLY kits,19,20,0,0,0,owned,,"J1 120T pulley 6, motor brackets 8, J2 cheeks to deck 5"
-OWNED,M3x18 SHCS,Kwokker/VGBUY/INCLY kits,2,20,0,0,0,owned,,spring anchor
+OWNED,M3x18 SHCS,Kwokker/VGBUY/INCLY kits,12,20,0,0,0,owned,,"spring anchor 2, CP5: J3 + J4 drive cheeks to their links 8, J5 cheek to the wrist frame 2"
 OWNED,M3x20 SHCS,Kwokker/VGBUY/INCLY kits,15,20,0,0,0,owned,,reducer flange to link hubs (4+4+4+3)
 OWNED,M3x30 SHCS,Kwokker/VGBUY/INCLY kits,8,20,0,0,0,owned,,J2/J3 housing lugs
 OWNED,M4x30 SHCS,Kwokker/VGBUY/INCLY kits,6,35,0,0,0,owned,,base to plank
@@ -34,7 +34,7 @@ OWNED,M4x20 SHCS + nut,Kwokker/VGBUY/INCLY kits,3,20,0,0,0,owned,,2 cable idlers
 OWNED,M3x4 insert (4.2 OD),Kwokker/VGBUY/INCLY kits,14,30,0,0,0,owned,,"deck 6 (CP3: top idler bracket now 2), J4/J5 housing back walls 8"
 OWNED,M3x6 insert,Kwokker/VGBUY/INCLY kits,25,30,0,0,0,owned,,"J2/J3 cheek lugs 8, flanges 15, J3 encoder 2"
 OWNED,M3x8 insert,Kwokker/VGBUY/INCLY kits,20,30,0,0,0,owned,,"floor 6, Mega 5, turret hub 6, post 3"
-OWNED,M3x10 insert,Kwokker/VGBUY/INCLY kits,19,30,0,0,0,owned,,"motor brackets 8, control box 4, anchor 2, J2 cheek edges 5"
+OWNED,M3x10 insert,Kwokker/VGBUY/INCLY kits,29,30,0,0,0,owned,,"motor brackets 8, control box 4, anchor 2, J2 cheek edges 5, CP5: upper-arm 4 + forearm 4 bridges, J5 cheek edge 2"
 OWNED,M4x10 insert,Kwokker/VGBUY/INCLY kits,10,22,0,0,0,owned,,"floor 6, drum post 4"
 BUY,"Blade fuse ATOF 3 A, 32 V",Littelfuse 0287003.PXCN,2,0,2,0.44,0.88,Digi-Key,https://www.digikey.com/en/products/result?keywords=0287003.PXCN,F2 (VMOT_SW) + 1 spare [electrical_additions.csv]
 BUY,"Blade fuse ATOF 1 A, 32 V",Littelfuse 0287001.PXCN,4,0,4,0.44,1.76,Digi-Key,https://www.digikey.com/en/products/result?keywords=0287001.PXCN,F3 (+24V_LOG) + 1 spare + 2 for the current-limited first power-up (F1/F2 = 1 A in commissioning steps 5-8) [electrical_additions.csv]
@@ -70,9 +70,9 @@ PRINT,FM_drum_band,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_drum_band.step; as-
 PRINT,FM_fm_cap_20,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_fm_cap_20.step; as-is; support none
 PRINT,FM_fm_cap_30,"PLA, STD",2,0,0,0,0,print,,step/parts/FM_fm_cap_30.step; as-is; support none
 PRINT,FM_forearm,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_forearm.step; x+90; support build plate only
-PRINT,FM_gripper_jaw,"PLA, SOLID",2,0,0,0,0,print,,step/parts/FM_gripper_jaw.step; as-is; support none
+PRINT,FM_gripper_jaw,"PETG, SOLID",2,0,0,0,0,print,,step/parts/FM_gripper_jaw.step; as-is; support none
 PRINT,FM_gripper_pad,"PETG, SOLID",2,0,0,0,0,print,,step/parts/FM_gripper_pad.step; x+90; support none
-PRINT,FM_gripper_pinion,"PLA, GEAR",1,0,0,0,0,print,,step/parts/FM_gripper_pinion.step; flip; support none
+PRINT,FM_gripper_pinion,"PETG, GEAR",1,0,0,0,0,print,,step/parts/FM_gripper_pinion.step; flip; support none
 PRINT,FM_j1_pulley_120T,"PLA, PULLEY",1,0,0,0,0,print,,step/parts/FM_j1_pulley_120T.step; flip; support none
 PRINT,FM_j2_spring_crank,"PLA, SOLID",1,0,0,0,0,print,,step/parts/FM_j2_spring_crank.step; x-90; support none
 PRINT,FM_j3_encoder_bracket,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_j3_encoder_bracket.step; x+90; support none
@@ -87,7 +87,7 @@ PRINT,FM_shell_forearm,"PLA, STD",2,0,0,0,0,print,,step/parts/FM_shell_forearm.s
 PRINT,FM_shell_upper_arm,"PLA, STD",2,0,0,0,0,print,,step/parts/FM_shell_upper_arm.step; y-90; support none
 PRINT,FM_spring_anchor,"PLA, STRONG",1,0,0,0,0,print,,step/parts/FM_spring_anchor.step; as-is; support none
 PRINT,FM_spring_idler,"PETG, SOLID",2,0,0,0,0,print,,step/parts/FM_spring_idler.step; as-is; support none
-PRINT,FM_spring_idler_bracket,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_spring_idler_bracket.step; x+90; support none
+PRINT,FM_spring_idler_bracket,"PLA, SOLID",1,0,0,0,0,print,,step/parts/FM_spring_idler_bracket.step; x+90; support none
 PRINT,FM_spring_idler_bracket_low,"PLA, STD",1,0,0,0,0,print,,step/parts/FM_spring_idler_bracket_low.step; x+90; support build plate only
 PRINT,FM_spring_yoke,"PLA, SOLID",1,0,0,0,0,print,,step/parts/FM_spring_yoke.step; y+90; support none
 PRINT,FM_test_caddy_2lb,"PETG, STD",1,0,0,0,0,print,,step/parts/FM_test_caddy_2lb.step; as-is; support build plate only

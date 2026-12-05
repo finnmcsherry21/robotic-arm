@@ -392,7 +392,7 @@
  {
   "part": "gripper_jaw",
   "qty": 2,
-  "material": "PLA",
+  "material": "PETG",
   "profile": "SOLID",
   "orientation": "as-is",
   "support": "none",
@@ -418,7 +418,7 @@
  {
   "part": "gripper_pinion",
   "qty": 1,
-  "material": "PLA",
+  "material": "PETG",
   "profile": "GEAR",
   "orientation": "flip",
   "support": "none",
@@ -614,7 +614,7 @@
   "part": "spring_idler_bracket",
   "qty": 1,
   "material": "PLA",
-  "profile": "STD",
+  "profile": "SOLID",
   "orientation": "x+90",
   "support": "none",
   "x_mm": 42.0,

@@ -8,7 +8,7 @@ f = lambda x, n=3: f"{x:.{n}f}"
 ok = lambda b: "PASS" if b else "FAIL"
 L = []
 w = L.append
-w("# FM-6 gearbox verification (CP4)\n")
+w("# FM-6 gearbox verification (CP5)\n")
 w("Every number below comes from `cad/fm_gearbox_check.py`, which reads the same B-rep the STEP files are written from, samples its edges "
   "(2-4 um spacing), compares them with the analytic curves, and runs rigid 2-D kinematic simulations. Raw results: "
   "`docs/verification/gearbox/gearbox_results.json`. Plots are in `docs/verification/gearbox/`. Re-run: "
@@ -26,7 +26,9 @@ for k, c in (("L", cl), ("S", cs)):
     w(f"| cyc{k} printable lobe tip | smallest convex radius of the final disc profile >= 1.0 mm (0.4 mm nozzle; no near-cusp) | {f(c['profile_rho_min_convex'])} mm (lambda {f(c['lambda_'])}) | {ok(c['profile_rho_min_convex'] >= 1.0)} |")
     w(f"| cyc{k} interference | min gap over one output turn, every disc, lobes and output pins | lobes {f(min(c['sim'][d]['min_lobe_gap_nominal'] for d in c['sim'] if d.startswith('disc')), 4)} mm, pins {f(min(c['sim'][d]['min_pin_hole_gap'] for d in c['sim'] if d.startswith('disc')), 4)} mm | {ok(not any(c['sim'][d]['interference'] for d in c['sim'] if d.startswith('disc')))} |")
     w(f"| cyc{k} ratio | simulated vs nominal {c['ratio_nominal']}:1 | {s['ratio_sim']:.6f}:1 | {ok(abs(s['ratio_sim'] - c['ratio_nominal']) < 1e-4)} |")
-    w(f"| cyc{k} 3-D clash | all moving pairs over one input turn ({'36' if True else ''} steps), min distance | {min(c['clash_3d_min_distance'].values()):.3f} mm | {ok(min(c['clash_3d_min_distance'].values()) > 0.15 - 1e-3)} |")
+    cd = c['clash_3d_min_distance']; pr = {a: b for a, b in cd.items() if not a.endswith('-pins') and not a.startswith('pins-')}; st = {a: b for a, b in cd.items() if a not in pr}
+    # CP5: printed-printed pairs keep the repo's 0.15 mm gap; the disc-to-steel-pin pairs are a pin fit (CYC_PIN_CLR, 0.10 mm radial, coupon-tuned)
+    w(f"| cyc{k} 3-D clash | all moving pairs over one input turn (36 steps), min distance: printed pairs >= 0.15, disc to steel pin >= {CYC_PIN_CLR:.2f} | printed {min(pr.values()):.3f} mm, pins {min(st.values()):.3f} mm | {ok(min(pr.values()) > 0.15 - 1e-3 and min(st.values()) > CYC_PIN_CLR - 1e-3)} |")
 cl2 = cl["sim"]
 w(f"| cycL two-disc phasing | disc 2 = disc 1 half an input turn later (gap traces) | max difference {cl2['phasing_max_gap_difference']:.1e} mm | {ok(cl2['phasing_ok'])} |")
 bl = R["belts"]
@@ -192,13 +194,14 @@ for k in cl["sim"]["clearance_sweep_lobe_lost_motion_arcmin"]:
 w("\nBearing play (6802, normal internal clearance 3-18 um at 15 mm bore) adds under 2 arcmin. These are rigid-body numbers: under load "
   "PLA deflection spreads the load over 6-7 lobes (table 2.3) and also adds wind-up. The AS5600 encoders read the joint outputs, so this "
   "lost motion sits inside the position loop: it costs stiffness and settling, not the closed-loop repeatability figure. "
-  "The CP1-CP3 sizing assumed +/-20 arcmin per stage for the open-loop estimate. CP4 uses +/-32 (the typical as-printed row of this table, worst of L and S), "
-  "which raises the open-loop worst case to 11.4 mm. The closed-loop figures are unchanged.\n")
+  "The CP1-CP3 sizing assumed +/-20 arcmin per stage for the open-loop estimate; CP4 used +/-32. CP5 (output-pin clearance 0.16 -> 0.10) uses +/-26: "
+  "lobes at the 0.08 mm row plus pins at about 0.05 mm (the 0.10 CAD gap less the usual hole shrink), worst of L (+/-24.3) and S (+/-25.6). "
+  "That lowers the open-loop worst case from 11.4 to 9.6 mm. The closed-loop figures are unchanged.\n")
 # ---------------------------------------------------------------- coupon
 w("## 6. Gearbox fit coupon and what to check before the reducers\n")
 w("Two new parts, printed with the main coupons in PLA (STRONG profile; the disc sector at 100 % infill like the discs):\n")
 w("- `calibration_coupon_gearbox`: disc grip seats 23.85 / 23.95 / 24.05 in 6 mm rings (press a 6802 in by the outer ring: 23.95 should need a vise and spin smoothly), "
-  "disc output-pin holes 7.72 / 7.82 / 7.92 / 8.02 for the 6 mm pins (nominal cycS 7.82, cycL 7.92), eccentric cam pegs 14.95 / 15.00 / 15.05 for the 6802 bore, the keyed front-hex socket on a -E cam, "
+  "disc output-pin holes 7.70 / 7.80 / 7.90 / 8.00 for the 6 mm pins (CP5 nominal cycS 7.70, cycL 7.80; 7.80 / 7.90 are the looser CP4 fits), eccentric cam pegs 14.95 / 15.00 / 15.05 for the 6802 bore, the keyed front-hex socket on a -E cam, "
   "and a 5-lobe sector of the cycL ring with the exact CAD lobes.")
 w("- `calibration_coupon_lobe_disc`: a 4-lobe sector of the cycL disc (exact CAD profile) carrying the male keyed hex. Set it in the ring sector at the lobe phase: a 0.15 mm feeler should pass at the closest lobe and 0.20 should not.\n")
 w("If the coupon says the printer closes more than about 0.12 mm of clearance, raise `CYC_CLR` / `CYC_PIN_CLR` in `cad/fm_params.py` by the difference and rebuild; "
@@ -218,5 +221,38 @@ for t in [
     "New gearbox coupon parts (section 6)."]:
     w(f"- {t}")
 w("")
+# ---------------------------------------------------------------- CP5
+_A = os.path.join(V, "fea", "analytic.json")
+if os.path.exists(_A):
+    AN = json.load(open(_A))
+    w("## 8. CP5: loads, friction and the optimisation round\n")
+    w("Numbers from `cad/fm_gearbox_opt.py` (analytic profile, elastic lobe and pin load share with the real clearances, Hertz line contact, "
+      "sliding friction) via `cad/fm_cp5_analytic.py` -> `docs/verification/fea/analytic.json`. PLA contact allowable p0 = 84 MPa and the friction "
+      "coefficients are ASSUMED (see the json). Full write-up: FEA_AND_DYNAMICS.md.\n")
+    w("| reducer | load case | output torque (N m) | lobe contact SF | pin contact SF | pin bending SF | efficiency greased / dry | wind-up (arcmin) |\n|---|---|---|---|---|---|---|---|")
+    for sz in ("L", "S"):
+        g = AN["gearbox"][sz]; d = g["designs"]["CP5 (pin clearance 0.10)"]
+        for lc, ck in (("LC1_grease", "LC1_checks"), ("LC2_stall_grease", "LC2_stall_checks")):
+            dry = d[lc.replace("grease", "dry")]
+            name = "2 lb x 1.2 at 454 mm" if lc.startswith("LC1") else "motor stall at 1.2 A"
+            w(f"| cyc{sz} ({g['joint']}) | {name} | {d[lc]['T_out']:.2f} | {d[ck]['lobe_contact_SF']:.2f} | {d[ck]['pin_contact_SF']:.2f} | {d[ck]['pin_bending_SF']:.2f} | {d[lc]['eta']:.2f} / {dry['eta']:.2f} | {d[lc]['windup_arcmin']:.1f} |")
+    w("\nAt the rated 0.8 lb (x 1.2): cycL lobe contact SF 1.23, pins 1.64; cycS lobes 1.51, pins 2.43 (cad/tools/cp5_rated.py).\n")
+    w("What changed in CP5 and why:\n")
+    for t in [
+        "Output-pin clearance 0.16 -> 0.10 mm radial (disc holes L 7.92 -> 7.80, S 7.82 -> 7.70). The pins are steel, so the printed-part 0.15 mm gap rule does not apply, and the pins were the larger half of the lost motion. "
+        "Lost motion as printed: L +/-36.7 -> +/-24.3 arcmin, S +/-38.4 -> +/-25.6 (-34 %). No cost, no new parts. The coupon steps moved to 7.70-8.00 so the fit can be picked after printing.",
+        "Kept: the cycloid profiles (L Rr 2.25 / E 0.80, S Rr 2.0 / E 0.75), the 0.16 mm lobe clearance, the ring OD and disc thickness. A sweep over Rr, E, R and disc thickness "
+        "(cad/tools/cp5_sweep_t2.py, cp5_sweep_t3.py) found no same-size change that is better on every count: profiles with more contact strength (+8-12 %) cost +15-25 % lobe lost motion "
+        "and 1-2 points of efficiency. Getting the cycL stall case to SF >= 1 needs R 30 and 8 mm discs, which need 6 x 35 pins (a purchase) and a 4 mm larger housing.",
+        "Rejected: rolling ring pins (26 steel rollers per ring, 104 in all: not owned, a purchase, and steel-on-PLA contact raises the Hertz stress by about 1.4x); "
+        "output-pin sleeves (no 6 mm ID sleeves owned; a printed sleeve would be a 1 mm wall and only cuts pin sliding by about 25 %).",
+        "Friction: dry efficiency is about 0.61 per reducer, greased about 0.78 (lobe sliding is the biggest loss, then the output pins). The torque margins use the dry numbers; "
+        "a thin coat of PTFE or lithium grease, or plain petroleum jelly (safe on PLA and PETG), on the lobes and pins is recommended but not required.",
+        "Stall: at the full 1.2 A stall torque the cycL lobe contact is over the assumed allowable (SF 0.75, a local surface dent, not a fracture: bending and pin SF stay above 1.6). "
+        "The firmware's following-error trip (3 deg on J2/J3) stops the move as soon as the motor slips, but the drivers keep holding, so the jam force stays until the obstacle is cleared "
+        "(or DISABLE / the E-stop). In normal use the joints see at most the gravity + acceleration torque (rated case above); the stall case only happens in a crash.",
+    ]:
+        w(f"- {t}")
+    w("")
 open(os.path.join(V, "GEARBOX_VERIFICATION.md"), "w").write("\n".join(L))
 print("wrote GEARBOX_VERIFICATION.md")

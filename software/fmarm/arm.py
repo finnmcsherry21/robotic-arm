@@ -4,8 +4,13 @@ import time
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Union
 
+from . import keepout as _keepout
 from .config import ArmConfig, load_config
 from .transport import DeviceError, LinkTimeout
+
+
+class KeepoutError(ValueError):
+    """The move would bring the arm into itself, the base, the turret or the plank (fmarm/keepout.py)."""
 
 MEGA_FAULTS = {
     0x0001: "ESTOP (E-stop pressed or motor power lost while on)",
@@ -75,10 +80,47 @@ class BoxStatus:
 
 
 class Arm:
-    def __init__(self, transport, config: Optional[ArmConfig] = None):
+    def __init__(self, transport, config: Optional[ArmConfig] = None, keepout: bool = True):
         self.t = transport
         self.cfg = config or load_config()
         self.names = [j.name for j in self.cfg.steppers]
+        # Self-collision guard (host side only; the firmware checks joint limits, not combinations). Set False to
+        # move without it, e.g. to back the arm out of a pose the guard refuses.
+        self.keepout = keepout
+
+    # -- keep-out ----------------------------------------------------------------------
+    def _now(self):
+        """Current joint angles (deg, J1..J6) and jaw offset (mm per jaw) for the keep-out check, or None if unknown."""
+        st = self.status()
+        if any(math.isnan(p) for p in st.pos):
+            return None
+        q = {n: p for n, p in zip(self.names, st.pos)}
+        q["J6"] = st.j6 if st.j6 is not None else 0.0
+        jaw = (st.grip if st.grip is not None else self.cfg.grip_min_mm) / 2.0
+        return q, jaw
+
+    def _guard(self, target: Dict[str, float], jaw: Optional[float] = None) -> None:
+        """Refuse a target whose straight joint-space path from the current pose enters the keep-out."""
+        if not self.keepout:
+            return
+        now = self._now()
+        if now is None:
+            return                                  # position unknown (not calibrated): the firmware refuses the move anyway
+        q0, jaw0 = now
+        q1 = dict(q0); q1.update(target)
+        j = jaw0 if jaw is None else jaw
+        if not _keepout.check_pose(q0, max(jaw0, j)):
+            hit = _keepout.check_path(q0, q1, max(jaw0, j))
+        else:
+            # already inside the keep-out: allow only moves that do not make it worse (lets the arm back out)
+            before = min(_keepout.clearances(q0, jaw0).values())
+            after = min(_keepout.clearances(q1, j).values())
+            hit = None if after >= before - 1e-6 else (q1, _keepout.check_pose(q1, j))
+        if hit:
+            q, pairs = hit
+            where = ", ".join(f"{k} {v:.0f}" for k, v in sorted(q.items()))
+            raise KeepoutError(f"move refused: the arm would come too close ({', '.join(pairs)}) at {where} deg. "
+                               "Move another joint first, or set arm.keepout = False if you are sure.")
 
     # -- low level ---------------------------------------------------------------------
     def a(self, cmd, *args, **kw):
@@ -178,13 +220,20 @@ class Arm:
         joint = joint.upper()
         j = self.cfg.joint(joint)
         j.check(deg)
+        self._guard({joint: float(deg)})
         if j.kind == "servo":
             self.a("SERVO", float(deg))
         else:
             self.a("MOVE", joint, float(deg), float(speed))
 
     def jog(self, joint: str, delta: float, speed: float = 50.0) -> None:
-        self.a("JOG", joint.upper(), float(delta), float(speed))
+        joint = joint.upper()
+        if self.keepout:
+            now = self._now()
+            if now is not None and joint in now[0]:
+                j = self.cfg.joint(joint)               # the firmware stops a jog at the joint limit
+                self._guard({joint: min(max(now[0][joint] + float(delta), j.lower_deg), j.upper_deg)})
+        self.a("JOG", joint, float(delta), float(speed))
 
     def move_joints(self, degs: Sequence[Optional[float]], speed: float = 100.0) -> float:
         """Coordinated move of J1..J5 (None = leave alone); all axes arrive together. Returns planned seconds."""
@@ -193,6 +242,7 @@ class Arm:
         for name, d in zip(self.names, degs):
             if d is not None:
                 self.cfg.joint(name).check(d)
+        self._guard({n: float(d) for n, d in zip(self.names, degs) if d is not None})
         r = self.a("MOVEJ", *["-" if d is None else float(d) for d in degs], float(speed))
         return float(r.kv().get("t", "0"))
 
@@ -202,6 +252,7 @@ class Arm:
     def grip(self, mm: float) -> None:
         if not self.cfg.grip_min_mm <= mm <= self.cfg.grip_max_mm:
             raise ValueError(f"gripper opening {mm} mm outside [{self.cfg.grip_min_mm}, {self.cfg.grip_max_mm}]")
+        self._guard({}, jaw=mm / 2.0)
         self.a("GRIP", float(mm))
 
     def servos_off(self) -> None:

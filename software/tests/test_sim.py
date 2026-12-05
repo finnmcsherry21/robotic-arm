@@ -178,6 +178,7 @@ def test_lost_reply_is_retried(sim_arm):
 def test_jog_is_not_retried(sim_arm):
     arm, sim, t = sim_arm
     ready(arm, sim)
+    arm.keepout = False        # the keep-out guard asks STATUS first (retried); this test drops the JOG frame itself
     t.drop_next = 1
     with pytest.raises(LinkTimeout):
         arm.jog("J1", 5)

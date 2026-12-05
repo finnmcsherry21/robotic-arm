@@ -1,0 +1,116 @@
+{
+ "part": "j2_spring_crank",
+ "material": "PLA",
+ "profile": "SOLID",
+ "orientation": "x-90",
+ "nel": 23433,
+ "fixed": [
+  [
+   "hex on the J2 stub",
+   120
+  ]
+ ],
+ "cases": {
+  "CREEP": {
+   "part": "j2_spring_crank",
+   "material": "PLA",
+   "profile": "SOLID",
+   "orient": "x-90",
+   "ndof": 115227,
+   "nel": 23433,
+   "iters": 56,
+   "relres": 9.698226216421838e-09,
+   "seconds": 72.76691436767578,
+   "max_disp_mm": 0.2900047058883195,
+   "vm_max_MPa": 9.812470703579704,
+   "vm_p99_MPa": 5.126821144459637,
+   "fi_max": 0.28035630581656296,
+   "fi_raw_max": 0.49751895349309283,
+   "layer_index_max": 0.20914532780639652,
+   "szz_max_MPa": 2.7881714890679143,
+   "SF": 3.566889630277479,
+   "SF_raw": 2.009973676337304,
+   "SF_mode": "in-plane",
+   "at_mm": [
+    5.3,
+    36.1,
+    -4.0
+   ],
+   "vm_true_max_MPa": 9.812470703579704,
+   "note": "cable tension at J2 90 deg (arm parked straight out): 97 N (zero-length model, 4 springs)",
+   "loads": [
+    {
+     "kind": "wrench",
+     "n": 144,
+     "F": [
+      68.8637495348605,
+      0.0,
+      68.86374953486052
+     ],
+     "M": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "area": 98.75712265558093,
+     "centroid": [
+      0.0,
+      37.582141643918504,
+      -53.050860887568305
+     ]
+    }
+   ]
+  },
+  "LC1": {
+   "part": "j2_spring_crank",
+   "material": "PLA",
+   "profile": "SOLID",
+   "orient": "x-90",
+   "ndof": 115227,
+   "nel": 23433,
+   "iters": 56,
+   "relres": 9.698956483350342e-09,
+   "seconds": 11.265024185180664,
+   "max_disp_mm": 0.40020649412635373,
+   "vm_max_MPa": 13.541209570947968,
+   "vm_p99_MPa": 7.0750131793618225,
+   "fi_max": 0.3868917020270848,
+   "fi_raw_max": 0.686576155820779,
+   "layer_index_max": 0.28862055237307466,
+   "szz_max_MPa": 3.847676654914502,
+   "SF": 2.5847026306343315,
+   "SF_raw": 1.4565026640118797,
+   "SF_mode": "in-plane",
+   "at_mm": [
+    5.3,
+    36.1,
+    -4.0
+   ],
+   "vm_true_max_MPa": 13.541209570947968,
+   "note": "J2 at the 110 deg limit, x 1.2",
+   "loads": [
+    {
+     "kind": "wrench",
+     "n": 144,
+     "F": [
+      95.03197435810748,
+      0.0,
+      95.03197435810749
+     ],
+     "M": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "area": 98.75712265558093,
+     "centroid": [
+      0.0,
+      37.582141643918504,
+      -53.050860887568305
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 85.87578415870667
+}

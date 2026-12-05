@@ -1,0 +1,110 @@
+{
+ "part": "spring_idler_bracket",
+ "material": "PLA",
+ "profile": "SOLID",
+ "orientation": "x+90",
+ "nel": 5559,
+ "fixed": [
+  [
+   "deck screws",
+   362
+  ],
+  [
+   "feet on the deck",
+   472
+  ]
+ ],
+ "cases": {
+  "CREEP": {
+   "part": "spring_idler_bracket",
+   "material": "PLA",
+   "profile": "SOLID",
+   "orient": "x+90",
+   "ndof": 30150,
+   "nel": 5559,
+   "iters": 33,
+   "relres": 7.3624084526378926e-09,
+   "seconds": 23.91039729118347,
+   "max_disp_mm": 0.012734366428626055,
+   "vm_max_MPa": 7.614061407612631,
+   "vm_p99_MPa": 6.976698423696012,
+   "fi_max": 0.21754461164607516,
+   "fi_raw_max": 0.21754461164607516,
+   "layer_index_max": 0.04400251373694558,
+   "szz_max_MPa": 1.3024326942493838,
+   "SF": 4.596758303657307,
+   "SF_raw": 4.596758303657307,
+   "SF_mode": "in-plane",
+   "at_mm": [
+    -0.6,
+    51.6,
+    53.3
+   ],
+   "vm_true_max_MPa": 7.614061407612631,
+   "note": "idler bolt load 138 N (cable 97 N turning 90 deg, arm parked straight out)",
+   "loads": [
+    {
+     "kind": "bearing",
+     "n": 232,
+     "F": [
+      0.0,
+      0.0,
+      137.72749906972103
+     ],
+     "p0": 6.547349541538003,
+     "resultant": [
+      0.039151026871935134,
+      -0.02027218082318615,
+      137.72749906972103
+     ]
+    }
+   ]
+  },
+  "LC1": {
+   "part": "spring_idler_bracket",
+   "material": "PLA",
+   "profile": "SOLID",
+   "orient": "x+90",
+   "ndof": 30150,
+   "nel": 5559,
+   "iters": 33,
+   "relres": 7.362408511137451e-09,
+   "seconds": 2.89897084236145,
+   "max_disp_mm": 0.01757342567150395,
+   "vm_max_MPa": 10.507404742505312,
+   "vm_p99_MPa": 9.627843824700488,
+   "fi_max": 0.30021156407158034,
+   "fi_raw_max": 0.30021156407158034,
+   "layer_index_max": 0.060723468956982773,
+   "szz_max_MPa": 1.7973571180641148,
+   "SF": 3.3309842780125787,
+   "SF_raw": 3.3309842780125787,
+   "SF_mode": "in-plane",
+   "at_mm": [
+    -0.6,
+    51.6,
+    53.3
+   ],
+   "vm_true_max_MPa": 10.507404742505312,
+   "note": "J2 at 110 deg x 1.2",
+   "loads": [
+    {
+     "kind": "bearing",
+     "n": 232,
+     "F": [
+      0.0,
+      0.0,
+      190.063948716215
+     ],
+     "p0": 9.035342367322444,
+     "resultant": [
+      0.05402841708327048,
+      -0.027975609535996884,
+      190.063948716215
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 27.452847242355347
+}

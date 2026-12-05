@@ -1,0 +1,473 @@
+{
+ "gearbox": {
+  "L": {
+   "joint": "J2",
+   "T_LC1": 8.448508279257121,
+   "T_stall": 17.86007813016187,
+   "designs": {
+    "CP4 (pin clearance 0.16)": {
+     "hole_d": 7.92,
+     "tip_r": 1.0612220147517657,
+     "lam": 0.7428571428571429,
+     "lost_motion_cad_arcmin": {
+      "lobes": 55.138255905123444,
+      "pins": 66.26195199823903,
+      "total": 121.40020790336247,
+      "plus_minus": 60.700103951681236
+     },
+     "lost_motion_as_printed_arcmin": {
+      "lobes": 27.569128923788508,
+      "pins": 45.83595889084155,
+      "total": 73.40508781463006,
+      "plus_minus": 36.70254390731503
+     },
+     "LC1_grease": {
+      "T_out": 8.448508279257121,
+      "T_disc_design": 5.0691049675542725,
+      "lobe_contacts": 4.333333333333333,
+      "lobe_F_max": 88.19057691926955,
+      "lobe_hertz_max": 79.78429670988035,
+      "pin_F_max": 303.61991224452044,
+      "pin_hertz_max": 62.9357913668677,
+      "pin_bend_MPa": 186.1315342556912,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 13.041027590864529,
+      "stiffness_Nm_per_arcmin": 0.777408824915802,
+      "f_lobe": 0.11050724189200099,
+      "f_pin": 0.1228179358735606,
+      "f_brg": 0.04039410832531284,
+      "eta": 0.7851023462705536
+     },
+     "LC1_dry": {
+      "T_out": 8.448508279257121,
+      "T_disc_design": 5.0691049675542725,
+      "lobe_contacts": 4.333333333333333,
+      "lobe_F_max": 88.19057691926955,
+      "lobe_hertz_max": 79.78429670988035,
+      "pin_F_max": 303.61991224452044,
+      "pin_hertz_max": 62.9357913668677,
+      "pin_bend_MPa": 186.1315342556912,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 13.041027590864529,
+      "stiffness_Nm_per_arcmin": 0.777408824915802,
+      "f_lobe": 0.2762681047300025,
+      "f_pin": 0.30704483968390156,
+      "f_brg": 0.04039410832531284,
+      "eta": 0.6158746421116948
+     },
+     "LC1_checks": {
+      "lobe_contact_SF": 1.0465718624258988,
+      "pin_contact_SF": 1.326749027644042,
+      "pin_bending_SF": 3.223526859106918
+     },
+     "LC2_stall_grease": {
+      "T_out": 17.86007813016187,
+      "T_disc_design": 10.716046878097123,
+      "lobe_contacts": 5.166666666666667,
+      "lobe_F_max": 158.09773508653717,
+      "lobe_hertz_max": 111.73835695492548,
+      "pin_F_max": 609.6212280822187,
+      "pin_hertz_max": 89.17900305774607,
+      "pin_bend_MPa": 373.72296717614205,
+      "pin_contacts": 1.5,
+      "windup_arcmin": 23.4942110510088,
+      "stiffness_Nm_per_arcmin": 0.9122287064529451,
+      "f_lobe": 0.1155352560841671,
+      "f_pin": 0.12234199550354638,
+      "f_brg": 0.02854318243219999,
+      "eta": 0.7896271831509912
+     },
+     "LC2_stall_dry": {
+      "T_out": 17.86007813016187,
+      "T_disc_design": 10.716046878097123,
+      "lobe_contacts": 5.166666666666667,
+      "lobe_F_max": 158.09773508653717,
+      "lobe_hertz_max": 111.73835695492548,
+      "pin_F_max": 609.6212280822187,
+      "pin_hertz_max": 89.17900305774607,
+      "pin_bend_MPa": 373.72296717614205,
+      "pin_contacts": 1.5,
+      "windup_arcmin": 23.4942110510088,
+      "stiffness_Nm_per_arcmin": 0.9122287064529451,
+      "f_lobe": 0.28883814021041776,
+      "f_pin": 0.30585498875886585,
+      "f_brg": 0.02854318243219999,
+      "eta": 0.6160532468230775
+     },
+     "LC2_stall_checks": {
+      "lobe_contact_SF": 0.7472814374179795,
+      "pin_contact_SF": 0.9363190564704031,
+      "pin_bending_SF": 1.605467291811396
+     }
+    },
+    "CP5 (pin clearance 0.10)": {
+     "hole_d": 7.8,
+     "tip_r": 1.0612220147517657,
+     "lam": 0.7428571428571429,
+     "lost_motion_cad_arcmin": {
+      "lobes": 55.138255905123444,
+      "pins": 41.72491146120108,
+      "total": 96.86316736632452,
+      "plus_minus": 48.43158368316226
+     },
+     "lost_motion_as_printed_arcmin": {
+      "lobes": 27.569128923788508,
+      "pins": 21.016548400836925,
+      "total": 48.585677324625436,
+      "plus_minus": 24.292838662312718
+     },
+     "LC1_grease": {
+      "T_out": 8.448508279257121,
+      "T_disc_design": 5.0691049675542725,
+      "lobe_contacts": 4.333333333333333,
+      "lobe_F_max": 88.19057691926955,
+      "lobe_hertz_max": 79.78429670988035,
+      "pin_F_max": 307.29549350807093,
+      "pin_hertz_max": 61.77483521652234,
+      "pin_bend_MPa": 188.38481723311054,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 13.123340377974799,
+      "stiffness_Nm_per_arcmin": 0.7725327274238603,
+      "f_lobe": 0.11050724189200099,
+      "f_pin": 0.12426176687168464,
+      "f_brg": 0.04039410832531284,
+      "eta": 0.7842133971713725
+     },
+     "LC1_dry": {
+      "T_out": 8.448508279257121,
+      "T_disc_design": 5.0691049675542725,
+      "lobe_contacts": 4.333333333333333,
+      "lobe_F_max": 88.19057691926955,
+      "lobe_hertz_max": 79.78429670988035,
+      "pin_F_max": 307.29549350807093,
+      "pin_hertz_max": 61.77483521652234,
+      "pin_bend_MPa": 188.38481723311054,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 13.123340377974799,
+      "stiffness_Nm_per_arcmin": 0.7725327274238603,
+      "f_lobe": 0.2762681047300025,
+      "f_pin": 0.3106544171792116,
+      "f_brg": 0.04039410832531284,
+      "eta": 0.6145085605472373
+     },
+     "LC1_checks": {
+      "lobe_contact_SF": 1.0465718624258988,
+      "pin_contact_SF": 1.3516830875765256,
+      "pin_bending_SF": 3.1849700459541275
+     },
+     "LC2_stall_grease": {
+      "T_out": 17.86007813016187,
+      "T_disc_design": 10.716046878097123,
+      "lobe_contacts": 5.166666666666667,
+      "lobe_F_max": 158.09773508653717,
+      "lobe_hertz_max": 111.73835695492548,
+      "pin_F_max": 602.299241554307,
+      "pin_hertz_max": 86.48477463599411,
+      "pin_bend_MPa": 369.2342873126746,
+      "pin_contacts": 1.5,
+      "windup_arcmin": 23.203333636596007,
+      "stiffness_Nm_per_arcmin": 0.9236644221842251,
+      "f_lobe": 0.1155352560841671,
+      "f_pin": 0.12510515031757177,
+      "f_brg": 0.02854318243219999,
+      "eta": 0.7879080763396483
+     },
+     "LC2_stall_dry": {
+      "T_out": 17.86007813016187,
+      "T_disc_design": 10.716046878097123,
+      "lobe_contacts": 5.166666666666667,
+      "lobe_F_max": 158.09773508653717,
+      "lobe_hertz_max": 111.73835695492548,
+      "pin_F_max": 602.299241554307,
+      "pin_hertz_max": 86.48477463599411,
+      "pin_bend_MPa": 369.2342873126746,
+      "pin_contacts": 1.5,
+      "windup_arcmin": 23.203333636596007,
+      "stiffness_Nm_per_arcmin": 0.9236644221842251,
+      "f_lobe": 0.28883814021041776,
+      "f_pin": 0.3127628757939294,
+      "f_brg": 0.02854318243219999,
+      "eta": 0.6134426641269458
+     },
+     "LC2_stall_checks": {
+      "lobe_contact_SF": 0.7472814374179795,
+      "pin_contact_SF": 0.9654878601631705,
+      "pin_bending_SF": 1.6249845169224726
+     }
+    }
+   }
+  },
+  "S": {
+   "joint": "J4",
+   "T_LC1": 2.5727815639699214,
+   "T_stall": 5.225495811057638,
+   "designs": {
+    "CP4 (pin clearance 0.16)": {
+     "hole_d": 7.82,
+     "tip_r": 1.0247006649918073,
+     "lam": 0.75,
+     "lost_motion_cad_arcmin": {
+      "lobes": 58.81413627648836,
+      "pins": 68.43853786955906,
+      "total": 127.25267414604741,
+      "plus_minus": 63.626337073023706
+     },
+     "lost_motion_as_printed_arcmin": {
+      "lobes": 29.40706913082453,
+      "pins": 47.35328239428526,
+      "total": 76.7603515251098,
+      "plus_minus": 38.3801757625549
+     },
+     "LC1_grease": {
+      "T_out": 2.5727815639699214,
+      "T_disc_design": 2.5727815639699214,
+      "lobe_contacts": 3.6666666666666665,
+      "lobe_F_max": 55.71527391859212,
+      "lobe_hertz_max": 66.31984942403757,
+      "pin_F_max": 159.78901882827236,
+      "pin_hertz_max": 44.735297637005594,
+      "pin_bend_MPa": 71.58415285454016,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 7.095523249395779,
+      "stiffness_Nm_per_arcmin": 0.3625922252018563,
+      "f_lobe": 0.10657316971316537,
+      "f_pin": 0.11913886667734476,
+      "f_brg": 0.06865585127080237,
+      "eta": 0.7725778810897559
+     },
+     "LC1_dry": {
+      "T_out": 2.5727815639699214,
+      "T_disc_design": 2.5727815639699214,
+      "lobe_contacts": 3.6666666666666665,
+      "lobe_F_max": 55.71527391859212,
+      "lobe_hertz_max": 66.31984942403757,
+      "pin_F_max": 159.78901882827236,
+      "pin_hertz_max": 44.735297637005594,
+      "pin_bend_MPa": 71.58415285454016,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 7.095523249395779,
+      "stiffness_Nm_per_arcmin": 0.3625922252018563,
+      "f_lobe": 0.2664329242829134,
+      "f_pin": 0.29784716669336186,
+      "f_brg": 0.06865585127080237,
+      "eta": 0.6123938938008208
+     },
+     "LC1_checks": {
+      "lobe_contact_SF": 1.2590499032365943,
+      "pin_contact_SF": 1.8665350273857966,
+      "pin_bending_SF": 8.381743389758443
+     },
+     "LC2_stall_grease": {
+      "T_out": 5.225495811057638,
+      "T_disc_design": 5.225495811057638,
+      "lobe_contacts": 4.5,
+      "lobe_F_max": 94.38526898446658,
+      "lobe_hertz_max": 88.19637644255573,
+      "pin_F_max": 323.3963171141081,
+      "pin_hertz_max": 63.64208526227961,
+      "pin_bend_MPa": 144.87886318252802,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 12.204358122852076,
+      "stiffness_Nm_per_arcmin": 0.42816637781819494,
+      "f_lobe": 0.11058553244757037,
+      "f_pin": 0.11883278964053673,
+      "f_brg": 0.0434981917182501,
+      "eta": 0.7855974756818381
+     },
+     "LC2_stall_dry": {
+      "T_out": 5.225495811057638,
+      "T_disc_design": 5.225495811057638,
+      "lobe_contacts": 4.5,
+      "lobe_F_max": 94.38526898446658,
+      "lobe_hertz_max": 88.19637644255573,
+      "pin_F_max": 323.3963171141081,
+      "pin_hertz_max": 63.64208526227961,
+      "pin_bend_MPa": 144.87886318252802,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 12.204358122852076,
+      "stiffness_Nm_per_arcmin": 0.42816637781819494,
+      "f_lobe": 0.2764638311189259,
+      "f_pin": 0.2970819741013418,
+      "f_brg": 0.0434981917182501,
+      "eta": 0.618412363481302
+     },
+     "LC2_stall_checks": {
+      "lobe_contact_SF": 0.9467509139038769,
+      "pin_contact_SF": 1.3120248913259618,
+      "pin_bending_SF": 4.1413908614404304
+     }
+    },
+    "CP5 (pin clearance 0.10)": {
+     "hole_d": 7.7,
+     "tip_r": 1.0247006649918073,
+     "lam": 0.75,
+     "lost_motion_cad_arcmin": {
+      "lobes": 58.81413627648836,
+      "pins": 43.10872554115183,
+      "total": 101.92286181764018,
+      "plus_minus": 50.96143090882009
+     },
+     "lost_motion_as_printed_arcmin": {
+      "lobes": 29.40706913082453,
+      "pins": 21.72156891037022,
+      "total": 51.12863804119475,
+      "plus_minus": 25.564319020597374
+     },
+     "LC1_grease": {
+      "T_out": 2.5727815639699214,
+      "T_disc_design": 2.5727815639699214,
+      "lobe_contacts": 3.6666666666666665,
+      "lobe_F_max": 55.71527391859212,
+      "lobe_hertz_max": 66.31984942403757,
+      "pin_F_max": 161.9901694048254,
+      "pin_hertz_max": 43.87003456732507,
+      "pin_bend_MPa": 72.57025002494191,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 7.123186981616372,
+      "stiffness_Nm_per_arcmin": 0.3611840557618093,
+      "f_lobe": 0.10657316971316537,
+      "f_pin": 0.12066924621971263,
+      "f_brg": 0.06865585127080237,
+      "eta": 0.771665512106767
+     },
+     "LC1_dry": {
+      "T_out": 2.5727815639699214,
+      "T_disc_design": 2.5727815639699214,
+      "lobe_contacts": 3.6666666666666665,
+      "lobe_F_max": 55.71527391859212,
+      "lobe_hertz_max": 66.31984942403757,
+      "pin_F_max": 161.9901694048254,
+      "pin_hertz_max": 43.87003456732507,
+      "pin_bend_MPa": 72.57025002494191,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 7.123186981616372,
+      "stiffness_Nm_per_arcmin": 0.3611840557618093,
+      "f_lobe": 0.2664329242829134,
+      "f_pin": 0.30167311554928156,
+      "f_brg": 0.06865585127080237,
+      "eta": 0.6109624163635128
+     },
+     "LC1_checks": {
+      "lobe_contact_SF": 1.2590499032365943,
+      "pin_contact_SF": 1.9033493094667358,
+      "pin_bending_SF": 8.267850803790589
+     },
+     "LC2_stall_grease": {
+      "T_out": 5.225495811057638,
+      "T_disc_design": 5.225495811057638,
+      "lobe_contacts": 4.5,
+      "lobe_F_max": 94.38526898446658,
+      "lobe_hertz_max": 88.19637644255573,
+      "pin_F_max": 327.55321607559927,
+      "pin_hertz_max": 62.38275934358823,
+      "pin_bend_MPa": 146.74111938037134,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 12.252295095766248,
+      "stiffness_Nm_per_arcmin": 0.4264911814655277,
+      "f_lobe": 0.11058553244757037,
+      "f_pin": 0.12026929652807841,
+      "f_brg": 0.0434981917182501,
+      "eta": 0.7847119155848111
+     },
+     "LC2_stall_dry": {
+      "T_out": 5.225495811057638,
+      "T_disc_design": 5.225495811057638,
+      "lobe_contacts": 4.5,
+      "lobe_F_max": 94.38526898446658,
+      "lobe_hertz_max": 88.19637644255573,
+      "pin_F_max": 327.55321607559927,
+      "pin_hertz_max": 62.38275934358823,
+      "pin_bend_MPa": 146.74111938037134,
+      "pin_contacts": 1.1666666666666667,
+      "windup_arcmin": 12.252295095766248,
+      "stiffness_Nm_per_arcmin": 0.4264911814655277,
+      "f_lobe": 0.2764638311189259,
+      "f_pin": 0.300673241320196,
+      "f_brg": 0.0434981917182501,
+      "eta": 0.6170419847799232
+     },
+     "LC2_stall_checks": {
+      "lobe_contact_SF": 0.9467509139038769,
+      "pin_contact_SF": 1.338510846243646,
+      "pin_bending_SF": 4.08883346763033
+     }
+    }
+   }
+  }
+ },
+ "gears": {
+  "J6 servo gear 54T": {
+   "teeth": 54,
+   "Ft_N": 40.0,
+   "lewis_Y": 0.4308518518518518,
+   "stress_MPa": 15.473222728444942,
+   "material": "PLA",
+   "SF": 2.261972222222222
+  },
+  "J6 carrier gear 46T": {
+   "teeth": 46,
+   "Ft_N": 40.0,
+   "lewis_Y": 0.4216086956521739,
+   "stress_MPa": 15.812450586091918,
+   "material": "PLA",
+   "SF": 2.213445652173913
+  },
+  "gripper pinion 38T": {
+   "teeth": 38,
+   "Ft_N": 56.8421052631579,
+   "lewis_Y": 0.4084736842105263,
+   "stress_MPa": 23.192887514495556,
+   "material": "PLA",
+   "SF": 1.5090833333333333
+  },
+  "gripper rack": {
+   "teeth": "rack",
+   "Ft_N": 56.8421052631579,
+   "lewis_Y": 0.485,
+   "stress_MPa": 19.533369506239826,
+   "material": "PLA",
+   "SF": 1.7918055555555557
+  },
+  "gripper pinion 38T (PETG)": {
+   "teeth": 38,
+   "Ft_N": 56.8421052631579,
+   "lewis_Y": 0.4084736842105263,
+   "stress_MPa": 23.192887514495556,
+   "material": "PETG",
+   "SF": 2.19895
+  },
+  "gripper rack (PETG jaw)": {
+   "teeth": "rack",
+   "Ft_N": 56.8421052631579,
+   "lewis_Y": 0.485,
+   "stress_MPa": 19.533369506239826,
+   "material": "PETG",
+   "SF": 2.6109166666666668
+  }
+ },
+ "inserts": {
+  "J5 cheek edge inserts (2x M3x10)": {
+   "T_stall": 3.8995198142158043,
+   "force_per_insert_N": 216.63998967865578,
+   "allowable_N": 500.0,
+   "SF": 2.307976476280556
+  },
+  "J3 cheek screws (4x M3x18 in shear)": {
+   "T_stall": 10.686065250399453,
+   "shear_per_screw_N": 49.29963831928243,
+   "note": "the cheek also rests on the link (0.2 mm gap closes); screws in shear carry the torque"
+  },
+  "J4 cheek screws (4x M3x18 in shear)": {
+   "T_stall": 5.225495811057638,
+   "shear_per_screw_N": 25.705030109586723,
+   "note": "the cheek also rests on the link (0.2 mm gap closes); screws in shear carry the torque"
+  }
+ },
+ "assumptions": [
+  "PLA contact allowable p0 = 84 MPa (1.67 x 50 MPa compressive yield, ASSUMED)",
+  "steel pin yield 600 MPa (grade unknown, ASSUMED)",
+  "friction coefficients: see fm_gearbox_opt.MU (ASSUMED)",
+  "gear tooth: Lewis tip load, whole force on one tooth (contact ratio 1.3-1.4 not credited), servo stall 1.08 N m (6 V)",
+  "M3 heat-set insert pull-out 500 N in PLA (ASSUMED; CNC Kitchen tests ~600-900 N)"
+ ]
+}

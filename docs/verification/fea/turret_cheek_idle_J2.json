@@ -1,0 +1,110 @@
+{
+ "part": "turret_cheek_idle_J2",
+ "material": "PLA",
+ "profile": "STRONG",
+ "orientation": "x+90",
+ "nel": 15229,
+ "fixed": [
+  [
+   "deck inserts",
+   672
+  ],
+  [
+   "bottom edge on the deck",
+   254
+  ]
+ ],
+ "cases": {
+  "LC1": {
+   "part": "turret_cheek_idle_J2",
+   "material": "PLA",
+   "profile": "STRONG",
+   "orient": "x+90",
+   "ndof": 81411,
+   "nel": 15229,
+   "iters": 100,
+   "relres": 9.042310288280575e-09,
+   "seconds": 81.66121673583984,
+   "max_disp_mm": 0.003985969720691485,
+   "vm_max_MPa": 0.33605364960339534,
+   "vm_p99_MPa": 0.23347399633634447,
+   "fi_max": 0.009601532845811295,
+   "fi_raw_max": 0.009601532845811295,
+   "layer_index_max": 0.00378182474347007,
+   "szz_max_MPa": 0.04758117065742605,
+   "SF": 104.15003688043974,
+   "SF_raw": 104.15003688043974,
+   "SF_mode": "in-plane",
+   "at_mm": [
+    1.2,
+    28.6,
+    76.4
+   ],
+   "vm_true_max_MPa": 0.24284378637303397,
+   "note": "2 lb at {'J2': 90.0} x 1.2; idle share 16 N",
+   "loads": [
+    {
+     "kind": "bearing",
+     "n": 323,
+     "F": [
+      0.0,
+      0.0,
+      -15.990933140502698
+     ],
+     "p0": 0.10756043466351832,
+     "resultant": [
+      -0.0010548220093897444,
+      0.7375582715246124,
+      -15.990933140502698
+     ]
+    }
+   ]
+  },
+  "LC2": {
+   "part": "turret_cheek_idle_J2",
+   "material": "PLA",
+   "profile": "STRONG",
+   "orient": "x+90",
+   "ndof": 81411,
+   "nel": 15229,
+   "iters": 100,
+   "relres": 9.044001838186059e-09,
+   "seconds": 15.368330240249634,
+   "max_disp_mm": 0.005697812600558147,
+   "vm_max_MPa": 0.48037763790190074,
+   "vm_p99_MPa": 0.3337433978294082,
+   "fi_max": 0.013725075368625736,
+   "fi_raw_max": 0.013725075368625736,
+   "layer_index_max": 0.005405994070797322,
+   "szz_max_MPa": 0.06801571831250307,
+   "SF": 72.85934489554121,
+   "SF_raw": 72.85934489554121,
+   "SF_mode": "in-plane",
+   "at_mm": [
+    1.2,
+    28.6,
+    76.4
+   ],
+   "vm_true_max_MPa": 0.3471372044753491,
+   "note": "J2 stall 17.86 N m: TCP force 29.2 N down + 0.8 lb; idle share 23 N",
+   "loads": [
+    {
+     "kind": "bearing",
+     "n": 323,
+     "F": [
+      0.0,
+      0.0,
+      -22.858512915864676
+     ],
+     "p0": 0.15375410324020405,
+     "resultant": [
+      -0.001507833364927434,
+      1.0543152877767694,
+      -22.858512915864676
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 98.02120471000671
+}

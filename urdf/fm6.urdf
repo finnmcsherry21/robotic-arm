@@ -10,22 +10,22 @@
   <link name="link1">
     <visual><geometry><mesh filename="meshes/link1.stl"/></geometry><material name="fm_grey"/></visual>
     <collision><geometry><mesh filename="meshes/link1.stl"/></geometry></collision>
-    <inertial><origin xyz="-0.05251 -0.03547 0.06719"/><mass value="1.0168"/><inertia ixx="4.351e-03" ixy="-1.232e-04" ixz="-1.313e-04" iyy="4.374e-03" iyz="1.251e-03" izz="6.684e-03"/></inertial>
+    <inertial><origin xyz="-0.05119 -0.03525 0.06673"/><mass value="1.0343"/><inertia ixx="4.439e-03" ixy="-1.132e-04" ixz="-9.475e-05" iyy="4.410e-03" iyz="1.255e-03" izz="6.772e-03"/></inertial>
   </link>
   <link name="link2">
     <visual><geometry><mesh filename="meshes/link2.stl"/></geometry><material name="fm_grey"/></visual>
     <collision><geometry><mesh filename="meshes/link2.stl"/></geometry></collision>
-    <inertial><origin xyz="-0.00001 0.04410 0.11088"/><mass value="0.8992"/><inertia ixx="5.302e-03" ixy="-5.462e-07" ixz="3.981e-07" iyy="3.363e-03" iyz="-8.587e-04" izz="2.385e-03"/></inertial>
+    <inertial><origin xyz="-0.00001 0.04399 0.10932"/><mass value="0.9107"/><inertia ixx="5.497e-03" ixy="-5.474e-07" ixz="4.093e-07" iyy="3.557e-03" iyz="-8.683e-04" izz="2.388e-03"/></inertial>
   </link>
   <link name="link3">
     <visual><geometry><mesh filename="meshes/link3.stl"/></geometry><material name="fm_grey"/></visual>
     <collision><geometry><mesh filename="meshes/link3.stl"/></geometry></collision>
-    <inertial><origin xyz="0.00002 -0.05479 0.06309"/><mass value="0.6658"/><inertia ixx="3.380e-03" ixy="9.227e-08" ixz="-8.053e-07" iyy="1.170e-03" iyz="4.875e-04" izz="2.473e-03"/></inertial>
+    <inertial><origin xyz="0.00002 -0.05473 0.06309"/><mass value="0.6664"/><inertia ixx="3.386e-03" ixy="9.353e-08" ixz="-8.070e-07" iyy="1.173e-03" iyz="4.888e-04" izz="2.476e-03"/></inertial>
   </link>
   <link name="link4">
     <visual><geometry><mesh filename="meshes/link4.stl"/></geometry><material name="fm_grey"/></visual>
     <collision><geometry><mesh filename="meshes/link4.stl"/></geometry></collision>
-    <inertial><origin xyz="-0.04890 -0.00498 0.06212"/><mass value="0.5496"/><inertia ixx="1.174e-03" ixy="1.126e-04" ixz="8.040e-04" iyy="2.012e-03" iyz="-1.666e-04" izz="1.341e-03"/></inertial>
+    <inertial><origin xyz="-0.04855 -0.00511 0.06178"/><mass value="0.5566"/><inertia ixx="1.188e-03" ixy="1.082e-04" ixz="8.114e-04" iyy="2.035e-03" iyz="-1.675e-04" izz="1.363e-03"/></inertial>
   </link>
   <link name="link5">
     <visual><geometry><mesh filename="meshes/link5.stl"/></geometry><material name="fm_grey"/></visual>
@@ -35,17 +35,17 @@
   <link name="link6">
     <visual><geometry><mesh filename="meshes/link6.stl"/></geometry><material name="fm_grey"/></visual>
     <collision><geometry><mesh filename="meshes/link6.stl"/></geometry></collision>
-    <inertial><origin xyz="0.00000 -0.00513 0.03684"/><mass value="0.1307"/><inertia ixx="1.030e-04" ixy="-7.074e-16" ixz="-1.243e-15" iyy="6.577e-05" iyz="-3.331e-06" izz="7.220e-05"/></inertial>
+    <inertial><origin xyz="0.00000 -0.00512 0.03688"/><mass value="0.1309"/><inertia ixx="1.032e-04" ixy="-7.307e-16" ixz="-1.354e-15" iyy="6.591e-05" iyz="-3.357e-06" izz="7.224e-05"/></inertial>
   </link>
   <link name="jaw_l">
     <visual><geometry><mesh filename="meshes/jaw_l.stl"/></geometry><material name="fm_grey"/></visual>
     <collision><geometry><mesh filename="meshes/jaw_l.stl"/></geometry></collision>
-    <inertial><origin xyz="0.00653 -0.00047 0.07481"/><mass value="0.0119"/><inertia ixx="4.132e-06" ixy="1.194e-06" ixz="9.589e-07" iyy="2.946e-06" iyz="-1.030e-06" izz="4.125e-06"/></inertial>
+    <inertial><origin xyz="0.00656 -0.00047 0.07479"/><mass value="0.0122"/><inertia ixx="4.227e-06" ixy="1.222e-06" ixz="9.804e-07" iyy="3.008e-06" iyz="-1.054e-06" izz="4.220e-06"/></inertial>
   </link>
   <link name="jaw_r">
     <visual><geometry><mesh filename="meshes/jaw_r.stl"/></geometry><material name="fm_grey"/></visual>
     <collision><geometry><mesh filename="meshes/jaw_r.stl"/></geometry></collision>
-    <inertial><origin xyz="-0.00653 0.00047 0.07481"/><mass value="0.0119"/><inertia ixx="4.132e-06" ixy="1.194e-06" ixz="-9.589e-07" iyy="2.946e-06" iyz="1.030e-06" izz="4.125e-06"/></inertial>
+    <inertial><origin xyz="-0.00656 0.00047 0.07479"/><mass value="0.0122"/><inertia ixx="4.227e-06" ixy="1.222e-06" ixz="-9.804e-07" iyy="3.008e-06" iyz="1.054e-06" izz="4.220e-06"/></inertial>
   </link>
   <joint name="J1" type="revolute"><parent link="base"/><child link="link1"/>
     <origin xyz="0.00000 0.00000 0.08000" rpy="0 0 0"/><axis xyz="0.0 0.0 1.0"/>

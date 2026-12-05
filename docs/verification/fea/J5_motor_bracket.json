@@ -1,0 +1,70 @@
+{
+ "part": "J5_motor_bracket",
+ "material": "PETG",
+ "profile": "STRONG",
+ "orientation": "as-is",
+ "nel": 18165,
+ "fixed": [
+  [
+   "cheek screws (inserts)",
+   668
+  ],
+  [
+   "wall tops against the cheek",
+   336
+  ]
+ ],
+ "cases": {
+  "LC2": {
+   "part": "J5_motor_bracket",
+   "material": "PETG",
+   "profile": "STRONG",
+   "orient": "as-is",
+   "ndof": 99462,
+   "nel": 18165,
+   "iters": 53,
+   "relres": 8.007573481428698e-09,
+   "seconds": 93.2943286895752,
+   "max_disp_mm": 0.24649597913073934,
+   "vm_max_MPa": 9.516639824776355,
+   "vm_p99_MPa": 3.518367782615367,
+   "fi_max": 0.33469360996541003,
+   "fi_raw_max": 0.33469360996541003,
+   "layer_index_max": 0.33469360996541003,
+   "szz_max_MPa": 10.275982352226492,
+   "SF": 2.9878072667815445,
+   "SF_raw": 2.9878072667815445,
+   "SF_mode": "layers",
+   "at_mm": [
+    -28.3,
+    -22.1,
+    -25.9
+   ],
+   "vm_true_max_MPa": 9.516639824776355,
+   "note": "belt hub load 72 N toward the reducer at the pulley plane + motor stall reaction 0.140 N m",
+   "loads": [
+    {
+     "kind": "wrench",
+     "n": 553,
+     "F": [
+      72.04807379349039,
+      -0.0,
+      0.0
+     ],
+     "M": [
+      0.0,
+      1336.4917688692467,
+      141.59361667526795
+     ],
+     "area": 257.4899026235951,
+     "centroid": [
+      -35.76647955171294,
+      0.017149367649295755,
+      -31.8
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 94.46899008750916
+}

@@ -1,0 +1,130 @@
+{
+ "part": "turret_base",
+ "material": "PLA",
+ "profile": "STRONG",
+ "orientation": "flip",
+ "nel": 49200,
+ "fixed": [
+  [
+   "120T pulley screws",
+   1673
+  ],
+  [
+   "6807 seat (radial)",
+   587
+  ],
+  [
+   "bottom face on the lower 6807 (axial)",
+   526
+  ]
+ ],
+ "cases": {
+  "LC1": {
+   "part": "turret_base",
+   "material": "PLA",
+   "profile": "STRONG",
+   "orient": "flip",
+   "ndof": 261126,
+   "nel": 49200,
+   "iters": 282,
+   "relres": 9.599618218656131e-09,
+   "seconds": 103.38652396202087,
+   "max_disp_mm": 0.7169799463967261,
+   "vm_max_MPa": 10.904922736287968,
+   "vm_p99_MPa": 5.811758436723953,
+   "fi_max": 0.31156922103679907,
+   "fi_raw_max": 0.31156922103679907,
+   "layer_index_max": 0.24859778155798318,
+   "szz_max_MPa": 4.418363498008932,
+   "SF": 3.2095596499305405,
+   "SF_raw": 3.2095596499305405,
+   "SF_mode": "in-plane",
+   "at_mm": [
+    -34.5,
+    -20.4,
+    45.8
+   ],
+   "vm_true_max_MPa": 10.904922736287968,
+   "load_patch": "deck feet (5 cheek screws)",
+   "n_load_facets": 1710,
+   "note": "2 lb at {'J2': 90.0} x 1.2",
+   "loads": [
+    {
+     "kind": "wrench",
+     "n": 1710,
+     "F": [
+      0.0,
+      0.0,
+      -46.14606035928
+     ],
+     "M": [
+      -1094.959279514649,
+      11772.176308204738,
+      0.0
+     ],
+     "area": 863.546201758425,
+     "centroid": [
+      0.058543607565825335,
+      -24.051829130142593,
+      44.853171917609345
+     ]
+    }
+   ]
+  },
+  "LC2": {
+   "part": "turret_base",
+   "material": "PLA",
+   "profile": "STRONG",
+   "orient": "flip",
+   "ndof": 261126,
+   "nel": 49200,
+   "iters": 282,
+   "relres": 9.521315615374316e-09,
+   "seconds": 63.04096579551697,
+   "max_disp_mm": 1.2662919321441914,
+   "vm_max_MPa": 19.292417276519615,
+   "vm_p99_MPa": 10.148346550096955,
+   "fi_max": 0.5512119221862747,
+   "fi_raw_max": 0.5512119221862747,
+   "layer_index_max": 0.4409379053614644,
+   "szz_max_MPa": 7.840279800057344,
+   "SF": 1.814184272418664,
+   "SF_raw": 1.814184272418664,
+   "SF_mode": "in-plane",
+   "at_mm": [
+    -34.5,
+    -20.4,
+    45.8
+   ],
+   "vm_true_max_MPa": 19.292417276519615,
+   "load_patch": "deck feet (5 cheek screws)",
+   "n_load_facets": 1710,
+   "note": "J2 stall 17.86 N m: TCP force 29.1 N down + 0.8 lb",
+   "T_stall": 17.86007813016187,
+   "F_tcp": 29.130270677622978,
+   "loads": [
+    {
+     "kind": "wrench",
+     "n": 1710,
+     "F": [
+      0.0,
+      0.0,
+      -62.245631597382975
+     ],
+     "M": [
+      -1484.67306254806,
+      20609.67804633295,
+      0.0
+     ],
+     "area": 863.546201758425,
+     "centroid": [
+      0.058543607565825335,
+      -24.051829130142593,
+      44.853171917609345
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 170.44403648376465
+}

@@ -131,6 +131,12 @@ def cheek_plate(j, extra_rect=None, disk_r=None):
     if j == "J2":                                                              # bottom edge sits on the turret deck: M3x10 inserts, M3x16 up through the deck
         for (x, _) in J2_DRIVE_FEET:
             pl = pl.cut(cyly(INS_M3x10[0] / 2, 43.8 - INS_M3x10[1], 43.8 + 0.01, x, (zc0 + zc1) / 2))
+    for (x, y) in CHEEK_LINK_SCREWS.get(j, []):                                # CP5: M3x18 through the cheek into the link
+        pl = pl.cut(cylz(M3_CLR / 2, zc0 - 1, zc1 + 1, x, y))
+    if j == "J5":                                                              # CP5: -y edge trimmed flat at y -33.5, 2 M3x10 inserts in it
+        pl = pl.cut(box(-80, 80, -80, J5_CHEEK_EDGE_Y, zc0 - 1, zc1 + 1))
+        for x in J5_EDGE_INSERTS:
+            pl = pl.cut(cyly(INS_M3x10[0] / 2, J5_CHEEK_EDGE_Y - 0.01, J5_CHEEK_EDGE_Y + INS_M3x10[1], x, (zc0 + zc1) / 2))
     return pl
 
 def motor_bracket(j):
@@ -167,9 +173,18 @@ CHEEK_EXTRA = {
     "J2": [(-44, 44, 0, 43.8)],          # down to the turret deck (local +y = world down), 0.2 mm above it
     "J3": [(-22, 22, -60, 0)],           # down the upper arm toward the bridge (local -y = world down)
     "J4": [(-21, 21, 0, 40)],            # down to the forearm bridge
-    "J5": [(0, 36, -24, 24)],            # local +x = world down: toward the wrist web
+    "J5": [(0, 36, -24, 24), (0, 36, -33.5, -24)],   # local +x = world down: toward the wrist web; CP5: down to y -33.5 to meet the wrist-frame stub
 }
 CHEEK_DISK_R = {"J2": 43.8}          # J2: 0.2 mm above the turret deck
+# CP5: the J3/J4/J5 drive cheeks (which carry the reducer housing, so they react the full joint torque) had no fastener to
+# their link: the SolidWorks table locked them, but in the real build they would only rest against the link 0.2 mm away
+# (J5: 6.4 mm away). Each now has M3x18 screws (owned) into M3x10 inserts (owned) in the link. Reducer-local (x, y).
+CHEEK_LINK_SCREWS = {
+    "J3": [(-16.75, -48.0), (16.75, -48.0), (-16.75, -71.0), (16.75, -71.0)],   # through the cheek into the upper-arm bridge (z 127 / 104)
+    "J4": [(-16.25, 46.0), (16.25, 46.0), (-16.25, 63.0), (16.25, 63.0)],       # through the cheek into the forearm bridge (z 69 / 52)
+}
+J5_EDGE_INSERTS = [30.0, 12.0]       # J5: reducer-local x of 2 inserts in the cheek's -y edge (y = -33.5); M3x18 from the wrist-frame stub (world z 30 / 48)
+J5_CHEEK_EDGE_Y = -33.5
 for j in RED_TEETH:
     part(f"{j}_cheek_drive", "printed", "PLA", "drive cheek plate")(lambda j=j: cheek_plate(j, CHEEK_EXTRA[j], CHEEK_DISK_R.get(j)))
     part(f"{j}_motor_bracket", "printed", "PETG" if j in ("J4", "J5") else "PLA",
@@ -287,20 +302,40 @@ def turret_base():
         h = h.cut(cylz(INS_M3x8[0] / 2, 16.0, 16.7 + INS_M3x8[1], x, y))   # M3x8 inserts, M3x16 up through the 120T pulley
     # deck pieces z [40, 46]
     deck = cylz(40, 40, 46).union(box(-118, 44, -61.5, -38, 40, 46)).union(box(DECK_X0, 44, 25.5, 62, 40, 46))   # 249 mm long (bed is 256)
+    # CP5 FEA: the -y strip (J2 drive cheek + motor) met the round deck through a 25 mm neck only (J2 torque: SF 0.15).
+    # Filled from x -50 to 30 up to y -20 (inside the J1 swing envelope the strip already sweeps; nothing else lives there).
+    deck = deck.union(box(-50, 30, -40, -20, 40, 46))
+    # CP5 FEA pass 2: still SF 0.98 at 6 mm, so the drive side of the deck is 11 mm thick (z 35-46) from x -60 to 44.
+    # Below the deck there is only the J1 motor (x > 40.4, |y| < 21), which the 6 mm deck already sweeps at the same angles;
+    # the drum is clear out to r 92.
+    deck = deck.union(box(-60, 44, -61.5, -38, 35, 40)).union(box(-60, 38, -40, -20, 35, 40))
+    # CP5 FEA pass 3: SF 1.37 (J2 stall) at the inside corner (x 30, y -38) where the top fill stopped 8 mm short of the
+    # thick under-layer. Top fill now runs to x 38 like the under-layer, and a 45 deg corner web (38,-38)-(44,-38)-(38,-32)
+    # through the full 11 mm takes out the remaining inside corner.
+    deck = deck.union(box(-50, 38, -40, -20, 40, 46))
+    deck = deck.union(poly_prism([(38.0, -38.01), (44.0, -38.01), (38.0, -32.0)], 35, 46))
+    # ... and a 45 deg collar under the deck round the hub (r 32 at z 27 -> r 40 at z 35): the deck-to-hub corner was the
+    # next peak (layer tension, SF 2.0). Prints flipped, so the collar narrows upward: no overhang.
+    deck = deck.union(cq.Workplane("XZ").polyline([(31.5, 27.0), (32.0, 27.0), (40.0, 35.0), (40.0, 40.0), (31.5, 40.0)]).close()
+                      .revolve(360, (0, 0, 0), (0, 1, 0)))
     boss = cylz(32, 40, 46)                                  # the raised boss is now the separate turret_boss_ring
     t = h.union(deck).union(boss)
+    t = t.cut(cylz(SEAT_6807 / 2, 16.0, 40.01))                               # CP5 static check: the 11 mm deck boxes (z 35-46, y to -20) reached into the 6807 seat; re-cut it
     t = t.cut(cylz(20.5, 39.9, 44.7))                                         # encoder cavity (CP3: top 45.5 -> 44.7, 1.3 mm roof under the boss ring)
     t = t.cut(cylz(MAGNET[0] / 2 + 0.4, 44.6, 46.1))                          # magnet passes up into the boss ring (window down to the cavity)
     t = t.cut(cylz(3.7, 44.6, 46.1))                                          # CP4: round chip window (was a box: the chip on the fixed base hit its corners as J1 turned)
     for (x, y) in BOSS_SCREWS:
         t = t.cut(cylz(INS_M3x4[0] / 2, 46 - INS_M3x4[1], 46.1, x, y))       # boss ring: M3x8 into M3x4 inserts
     t = t.cut(box(-34, -15, -6, 6, 40.0, 44.7))                               # cable channel to the back (CP3: 1.3 mm roof)
-    t = t.cut(box(-50, 50, 33.2, 42.0, 39, 47))                               # slot: the J2 spring crank swings through here (CP4: +/-40 -> +/-50; the 60.6 mm crank crosses the deck up to J2 +/-43 deg)
-    t = t.cut(box(-14, -1, 33.2, 46, 39, 47))                                 # cable down to the lower idler
+    t = t.cut(box(-50, 50, 33.2, SPRING_Y + 3.0, 39, 47))                               # slot: the J2 spring crank swings through here (CP4: +/-40 -> +/-50; the 60.6 mm crank crosses the deck up to J2 +/-43 deg)
+    t = t.cut(box(-14, -1, 33.2, SPRING_Y + 7.0, 39, 47))
+    t = t.cut(box(-50, 50, 33.2, SPRING_Y + 3.0, 20, 39.5))                   # CP5 static check: the crank tip swings down to z 28.6 here; keep the collar out of its slot                                 # cable down to the lower idler
     # inserts for cheeks, springs block, cable cover
     for (x, y) in CHEEK_DECK_SCREWS:                                           # M3x16 up through the deck into the cheeks' bottom edges
-        t = t.cut(cylz(M3_CLR / 2, 39, 47, x, y))
-    t = t.cut(cylz(INS_M3x4[0] / 2, 39.9, 46.1, LOW_IDLER[0], 52.0))  # lower idler bracket, insert from below (CP3: through, was a 1.0 mm skin)
+        t = t.cut(cylz(M3_CLR / 2, 34, 47, x, y))
+        if y < -20:
+            t = t.cut(cylz(6.5 / 2, 34.9, 40.0, x, y))                         # CP5: 5 mm counterbore under the thick deck (same M3x16 grip)
+    t = t.cut(cylz(INS_M3x4[0] / 2, 39.9, 46.1, LOW_IDLER[0], SPRING_Y + 13.0))  # lower idler bracket, insert from below (CP3: through, was a 1.0 mm skin)
     for x in IDLER_BRACKET_X:
         t = t.cut(cylz(INS_M3x4[0] / 2, 39.9, 46.1, x, IDLER_BRACKET_Y))   # top idler bracket (CP3: two side feet; insert hole through the 6 mm deck)
     for (x, y) in SPRING_ANCHOR_SCREWS:
@@ -332,46 +367,51 @@ def turret_cheek_idle():
     c = c.cut(box(-11.7, 11.7, yb0 - 1, yb0 + 1.5, J2_DZ - 11.7, J2_DZ + 11.7))
     return c
 
-IDLER_BRACKET_Y = SPRING_Y + 2.8 + 3.6   # >= 1.2 mm from the crank slot (y 42) in the deck
+IDLER_BRACKET_Y = SPRING_Y + 2.8 + 3.6   # >= 1.2 mm from the crank slot (y SPRING_Y + 3) in the deck
 IDLER_BRACKET_X = (-17.5, 17.5)   # outside the deck's cable slot (x -14..-1)
 @part("spring_idler_bracket", "printed", "PLA", "holds the top cable idler on an M4 bolt; screws to the deck")
 def spring_idler_bracket():
     y0 = SPRING_Y + 2.8
     # CP3 repo-check fix: the old +y foot (top z 49.2) sat in the M4 bolt's path (hole bottom z 48.75) and left a
     # 0.09 mm sliver; it would also have blocked the bolt head. Feet now go sideways, two M3x8 into deck inserts.
-    c = box(-9, 9, y0, y0 + 6, 46.2, J2_DZ - SPRING_B + 7).union(box(-21, 21, y0, y0 + 6, 46.2, 49.2)).union(box(-21, -9, y0, y0 + 8, 46.2, 49.2)).union(box(9, 21, y0, y0 + 8, 46.2, 49.2))
+    # CP5 FEA: 9.3 MPa steady bearing stress above the M4 hole (PLA creep guide ~8.75): 2 mm more material above the hole
+    c = box(-9, 9, y0, y0 + 6, 46.2, J2_DZ - SPRING_B + 9).union(box(-21, 21, y0, y0 + 6, 46.2, 49.2)).union(box(-21, -9, y0, y0 + 8, 46.2, 49.2)).union(box(9, 21, y0, y0 + 8, 46.2, 49.2))
     c = c.cut(cyly(M4_CLR / 2, y0 - 1, y0 + 7, 0, J2_DZ - SPRING_B))
+    # CP5 static check: the +2 mm top met the r 30 FM cap on the J2 hub (0 gap). A 0.35 mm-deep arc under the cap keeps the repo gap.
+    c = c.cut(cyly(30.0 + 0.35, SPRING_Y + 2.8 + CLR + 3.0 + CLR - 0.3, y0 + 7, 0, J2_DZ))
     for x in IDLER_BRACKET_X:
         c = c.cut(cylz(M3_CLR / 2, 45, 50.0, x, IDLER_BRACKET_Y))   # M3x8 down into a deck insert (vertical hole: plain round)
     return c
 part("turret_cheek_idle_J2", "printed", "PLA", "J2 idle bearing, AS5600 bracket, spring idler")(turret_cheek_idle)
 
+SPRING_ROWS = [(SPRING_Y + 1.0, 22.5), (SPRING_Y + 13.0, 22.5), (SPRING_Y + 1.0, 34.0), (SPRING_Y + 13.0, 34.0)]   # CP5: was y 40 / 52 with the cable plane at 39
+CRANK_HEX_L = 4.0
 LOW_IDLER = (-10.0, 24.0)    # lower cable idler (x, z) in the link1 frame: outside the crank's 59 mm swing circle
 @part("spring_idler_bracket_low", "printed", "PLA", "hangs the lower cable idler under the deck on an M4 bolt; one M3 screw up into a deck insert")
 def spring_idler_bracket_low():
     y0 = SPRING_Y + 2.8
     x0, z0 = LOW_IDLER
-    c = box(x0 - 6, x0 + 6, y0, y0 + 6, z0 - 7, 39.8).union(box(x0 - 6, x0 + 6, y0 + 4.4, 56.0, 33.8, 39.8))
-    c = c.cut(cyly(M4_CLR / 2, y0 - 1, y0 + 7, x0, z0)).cut(teardrop(M3_CLR / 2, (x0, 52.0, 30), (0, 0, 1), 11, (0, 1, 0)))
+    c = box(x0 - 6, x0 + 6, y0, y0 + 6, z0 - 7, 39.8).union(box(x0 - 6, x0 + 6, y0 + 4.4, SPRING_Y + 17.0, 33.8, 39.8))
+    c = c.cut(cyly(M4_CLR / 2, y0 - 1, y0 + 7, x0, z0)).cut(teardrop(M3_CLR / 2, (x0, SPRING_Y + 13.0, 30), (0, 0, 1), 11, (0, 1, 0)))
     return c
 
 @part("spring_idler", "printed", "PETG", "cable idler, runs on an M4 bolt")
 def spring_idler():
     return cylz(5, 0, 3.6).cut(cylz(M4_CLR / 2, -1, 5)).cut(ring(5.5, 4.2, 1.2, 2.4))
 
-SPRING_ANCHOR_SCREWS = [(-199.0, 34.0), (-199.0, 58.0)]
+SPRING_ANCHOR_SCREWS = [(-199.0, SPRING_Y - 5.0), (-199.0, SPRING_Y + 7.0)]   # CP5: between the spring rows (cable plane moved +4)
 @part("spring_anchor", "printed", "PLA", "fixed spring anchor under the turret deck")
 def spring_anchor():
-    a = box(-205, -193, 30, 62, 16.5, 39.8)
+    a = box(-205, -193, SPRING_Y - 9.0, 62, 16.5, 39.8)
     for (x, y) in SPRING_ANCHOR_SCREWS:
         a = a.cut(cylz(INS_M3x10[0] / 2, 39.8 - 13.0, 40.0, x, y))   # M3x10 insert, hole 13 deep for the M3x18 from the deck
-    for (y, z) in [(40, 22.5), (52, 22.5), (40, 34.0), (52, 34.0)]:
+    for (y, z) in SPRING_ROWS:
         a = a.cut(teardrop(1.6, (-206, y, z), (1, 0, 0), 14, (0, 0, 1)))
     return a
 
 @part("spring_yoke", "printed", "PLA", "whiffletree: 4 springs to 1 cable")
 def spring_yoke():
-    return box(0, 6, 34, 58, 17.5, 39.0).cut(cylx(1.0, -1, 7, SPRING_Y + 0.6, LOW_IDLER[1] - 4.2))
+    return box(0, 6, SPRING_Y - 5.0, SPRING_Y + 19.0, 17.5, 39.0).cut(cylx(1.0, -1, 7, SPRING_Y + 0.6, LOW_IDLER[1] - 4.2))
 
 # ------------------------------------------------------------------ LINK2 upper arm
 # Hub screws (M3x20 into the flange's M3x6 inserts) seat on the inner face of the hub wall. A 6.5 mm access
@@ -409,7 +449,7 @@ def upper_arm():
     h = L_h["J2"]
     hub = cyly(34, -h, h).cut(cyly(30, -h + 16, h - 4)).cut(box(-19, 19, -19, 19, 0, 40))
     stub = cyly(7.5, h, h + CLR + 8.0 + 0.2)
-    hexs = poly_prism(HEX_IN, 0, 2.0).rotate((0, 0, 0), (1, 0, 0), -90).translate((0, h + 8.4 - 0.01, 0))
+    hexs = poly_prism(HEX_IN, 0, CRANK_HEX_L).rotate((0, 0, 0), (1, 0, 0), -90).translate((0, h + 8.4 - 0.01, 0))   # CP5: 2 -> 4 mm (spring torque)
     beam = box(-22, 22, -h, 22, 20, 140)                                      # bed-side wall flush with the hub face (DFP A8)
     beam = beam.union(box(-22, 22, UA_BED_Y, -h + 0.01, 56, 140))            # ... and down to the idle-cheek plane where the J2 reducer is out of reach
     win = box(-19, 19, -19, 19, 32, 128)
@@ -421,6 +461,8 @@ def upper_arm():
     arm = arm.cut(cyly(3.5, yi0 - 1, yi1 + 1, CYC["L"]["ins_r"], A2))           # J3 hub-screw access hole
     yb1 = red_T("J3")[1, 3]                       # 0.2 mm short of the J3 drive cheek (screwed on)
     arm = arm.union(box(-22, 22, 21.9, yb1, 96, 132.5))
+    for (x, y) in CHEEK_LINK_SCREWS["J3"]:                                    # CP5: M3x10 inserts for the J3 drive cheek screws
+        arm = arm.cut(cyly(INS_M3x10[0] / 2, yb1 - INS_M3x10[1], yb1 + 0.01, x, A2 + y))
     for (x, z) in ENC3_SCREWS:                                                 # J3 encoder bracket is now a separate part (keeps the bed side flat)
         arm = arm.cut(cyly(INS_M3[0] / 2, yi0 - 0.01, yi0 + ins_depth(INS_M3, yi1 - yi0), x, z))
     arm = hub_holes(arm, "J2", -h, +1)
@@ -445,8 +487,15 @@ def j2_spring_crank():
     # the end of the arm. Now one M4 slot, 45-57 mm; the cable post is the M4x20 screw itself (nut on the far side),
     # nominal 53 mm. The arm's rounded end grows from 59 to 60.6 mm radius (crank body stays in y 33.6-37.6).
     SLOT = (45.0, CRANK_SLOT_MAX)
-    c = cyly(11, y0, y1).union(box(-6, 6, y0, y1, -(SLOT[1] + 3.6), 0)).union(cyly(6, y0, y1, 0, -(SLOT[1] - 2.4)))
-    c = c.cut(poly_prism(HEX_OUT, 0, 2.2).rotate((0, 0, 0), (1, 0, 0), -90).translate((0, y0 - 0.01, 0)))
+    # CP5 FEA: the 4 mm crank on a 2 mm hex reached 49 MPa under the steady spring pull (PLA creep limit ~9). Now 8 mm thick
+    # (cable plane moved out 4 mm), 16 mm arm, r 14 hub, 4 mm hex.
+    # CP5 FEA pass 2: a straight 16 mm arm still peaked at 21 MPa where it met the hub (SF 1.7), so the arm is now a tapered web
+    # tangent to the r 14 hub and the r 8 slot end (28 mm wide at the hub, no inside corner).
+    L = SLOT[1] - 2.4; r1, r2 = 14.0, 8.0; sa = (r1 - r2) / L; ca = math.sqrt(1 - sa * sa)
+    web = [(r1 * ca, r1 * sa), (r2 * ca, L + r2 * sa), (-r2 * ca, L + r2 * sa), (-r1 * ca, r1 * sa)]   # (x, -z) for the rotate below
+    web = poly_prism(web, 0, y1 - y0).rotate((0, 0, 0), (1, 0, 0), -90).translate((0, y0, 0))
+    c = cyly(r1, y0, y1).union(web).union(cyly(r2, y0, y1, 0, -L))
+    c = c.cut(poly_prism(HEX_OUT, 0, CRANK_HEX_L + 0.2).rotate((0, 0, 0), (1, 0, 0), -90).translate((0, y0 - 0.01, 0)))
     c = c.cut(magnet_pocket((0, y1 - MAGNET[1] - 0.2, 0), (0, 1, 0), MAGNET[1] + 0.21))
     c = c.cut(box(-M4_CLR / 2, M4_CLR / 2, y0 - 1, y1 + 1, -SLOT[1], -SLOT[0]))
     for z in SLOT:
@@ -468,6 +517,9 @@ def forearm():
     f = f.cut(cyly(SEAT_608 / 2, yi0 - 1, yi1 + 1, 0, D4))
     f = f.union(box(-21, 21, 21.9, yi0 + 0.01, FA_BRIDGE_Z0, 75))
     f = f.union(box(-21, 21, red_T("J4")[1, 3], -21.9, 40, 75))                 # bridge, 0.2 mm short of the J4 drive cheek
+    yb4 = red_T("J4")[1, 3]
+    for (x, y) in CHEEK_LINK_SCREWS["J4"]:                                    # CP5: M3x10 inserts for the J4 drive cheek screws
+        f = f.cut(cyly(INS_M3x10[0] / 2, yb4 - 0.01, yb4 + INS_M3x10[1], x, D4 - y))
     # encoder bracket J4 (+y)
     f = f.union(box(-15, 15, yi1 - 0.01, yi1 + 7.6, D4 - 30, D4 - 19)).union(box(-15, 15, yi1 + 4.6, yi1 + 7.6, D4 - 30, D4 + 13.5))   # CP3: top 12 -> 13.5 (0.3 mm lip over the board pocket)
     f = f.cut(box(-11.7, 11.7, yi1 + 4.5, yi1 + 6.1, D4 - 11.7, D4 + 11.7))
@@ -487,12 +539,22 @@ def wrist_frame():
     xc0, xc1 = L_h["J5"] + CLR + 0.2, L_h["J5"] + CLR + 0.2 + 8.0
     w = w.union(cylx(15, xc0, xc1, 0, D5)).union(box(xc0, xc1, -15, 15, 10, D5))
     w = w.union(box(xc0, xc1, -15, yi1, 0, 22)).union(box(10, xc1, 14, yi1, -12, 22))
+    # CP5 FEA: the J5 idle cheek turned a sharp inside corner at (y 15, z 22) on its way to the +y side (LC1 SF 1.7, J4 stall
+    # SF 0.36). Gusset in the cheek's own 8 mm slab fills that corner (the J5 body never enters this slab); 44 deg from the print axis (y), no support.
+    w = w.union(cq.Workplane("YZ").polyline([(14.0, 22.0), (14.0, 47.0), (yi1 - 2.0, 22.0)]).close().extrude(xc1 - xc0).translate((xc0, 0, 0)))
     w = w.cut(teardrop(SEAT_608 / 2, (xc0 - 1, 0, D5), (1, 0, 0), xc1 - xc0 + 2, (0, -1, 0), flat=True))
     # -x web from the J4 plate to the J5 drive cheek
     xr = red_T("J5")[0, 3]
     wpts = [(-22, -12), (xr - CLR - CHEEK_T, 24), (xr - CLR - CHEEK_T, 36), (xr - CLR, 36), (-6, 2)]
     wb = cq.Workplane("XZ").polyline(wpts).close().extrude(-(yd1 - yd0)).translate((0, yd0, 0))   # XZ extrudes toward -y
     w = w.union(wb)
+    # CP5: stub on the web's end, 0.2 mm from the J5 cheek's trimmed -y edge; 2x M3x18 along +y (counterbored) into the cheek's edge inserts
+    xs0, xs1 = xr - CLR - CHEEK_T - 2.2, xr - CLR + 2.2                       # 12.4 wide (cheek 8 + 2.2 each side): 2.95 mm walls round the counterbore
+    w = w.union(box(xs0, xs1, yd0, J5_CHEEK_EDGE_Y - CLR, 24.0, 56.0))
+    xc = xr - CLR - CHEEK_T / 2
+    for xl in J5_EDGE_INSERTS:
+        zc = D5 - xl
+        w = w.cut(cyly(ACCESS_D / 2, yd0 - 0.01, yd0 + 8.0, xc, zc)).cut(cyly(M3_CLR / 2, yd0 + 7.99, J5_CHEEK_EDGE_Y - CLR + 0.01, xc, zc))
     # J5 encoder bracket (+x): a bar under the axis, out past the J5 stub, and a board plate
     w = w.union(box(xc0, 38.4, -6, 6, D5 - 45, D5 - 39)).union(box(35.4, 38.4, -6, 6, D5 - 45, D5 - 11.0))
     w = w.union(cylx(18.6, 35.4, 41.4, 0, D5))                                 # round board plate (clears the yaw body)
@@ -598,7 +660,7 @@ def jaw(side):
         j = j.cut(cyly(M3_TAP / 2, yf0 - 1, yf0 + 5, 0, zz))                     # pad screws (M3 self-tapping, 2.5 pilot)
     return j
 
-part("gripper_jaw", "printed", "PLA", "rack + finger; the second jaw is the same part turned 180 deg about z")(lambda: jaw(+1))
+part("gripper_jaw", "printed", "PETG", "rack + finger; the second jaw is the same part turned 180 deg about z")(lambda: jaw(+1))
 
 @part("gripper_pad", "printed", "PETG", "flexure pad, 3 mm, ribbed")
 def gripper_pad():
@@ -608,7 +670,7 @@ def gripper_pad():
         p = p.cut(box(-11, 11, -0.1, 1.0, z0 + 2 + 5 * k, z0 + 3.5 + 5 * k))
     return p
 
-@part("gripper_pinion", "printed", "PLA", "38T m1 on the gripper servo horn")
+@part("gripper_pinion", "printed", "PETG", "38T m1 on the gripper servo horn")
 def gripper_pinion():
     g = spur(PINION_T, 6.0, 0.1).translate((0, 0, 58.2))
     hub0 = GRIP_SERVO_Z0 + MG996R[2] + 1.1                                    # hub starts 1.1 mm above the servo top (CP3: servo raised 3 mm)
@@ -755,9 +817,9 @@ def coupon_gearbox():
         x = 18 + 32 * k
         c = c.union(ring(d / 2 + 3.0, d / 2, T - 0.01, T + H).translate((x, 20, 0))).cut(cylz(d / 2 - 1.5, -1, T + 1, x, 20))
         c = _label(c, x, 2.5, T, f"{d:.2f}", 2.2)
-    # row 2: disc output-pin holes for the 6 mm pins (nominal 6 + 2e + 2 x CYC_PIN_CLR: S 7.82, L 7.92; plus -0.10 and +0.10 around them) in a 6 mm pad
+    # row 2: disc output-pin holes for the 6 mm pins (CP5 nominal 6 + 2e + 2 x CYC_PIN_CLR: S 7.70, L 7.80; 7.90 / 8.00 = the looser CP4 fits) in a 6 mm pad
     c = c.union(box(4, 58, 44, 58, T - 0.01, T + H))
-    for k, d in enumerate([7.72, 7.82, 7.92, 8.02]):
+    for k, d in enumerate([7.70, 7.80, 7.90, 8.00]):
         x = 10.5 + 13.5 * k
         c = c.cut(cylz(d / 2, -1, T + H + 1, x, 51))
         c = _label(c, x, 40.5, T, f"{d:.2f}", 2.2)
@@ -866,7 +928,7 @@ place("fm_cap_J2", "fm_cap_30", "link1", Tm(0, SPRING_Y + 2.8 + CLR + 3.0 + CLR,
 # springs: free length 115; zero-pose stretch = |b - a|
 s_zero = abs(SPRING_B - SPRING_A)
 xa = -193.0
-for k, (y, z) in enumerate([(40, 22.5), (52, 22.5), (40, 34.0), (52, 34.0)]):
+for k, (y, z) in enumerate(SPRING_ROWS):
     place(f"Spring_ext_J2_{k}", "Spring_ext_1.2x10x115", "link1", Tm(xa + 2.0, y, z) @ Ry(90))
 place("spring_yoke", "spring_yoke", "link1", Tm(xa + 2.0 + SPRING[1] + s_zero + 0.5, 0, 0))
 
