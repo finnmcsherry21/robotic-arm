@@ -34,7 +34,7 @@ WALL_RAY_MIN_MM = 0.02
 # Cap so a very detailed part cannot make the check run forever.
 MAX_FACES_PER_SOLID = 400
 
-# Bearings, pins, dowels, and steel rods are meant to touch their holes.
+# Bearings, pins, dowels, steel rods, magnets, and a cam pressed on a motor shaft are meant to touch their holes.
 # "pin" does not match "pinion", so a gear pinion is still checked normally.
 PRESS_FIT_RE = re.compile(
     r"bearing"
@@ -43,7 +43,8 @@ PRESS_FIT_RE = re.compile(
     r"|(?<![a-z])pins?(?![a-z])"
     r"|(?<![a-z])dowels?(?![a-z])"
     r"|(?<![a-z])rods?(?![a-z])"
-    r"|(?<![a-z])magnets?(?![a-z])",
+    r"|(?<![a-z])magnets?(?![a-z])"
+    r"|(?<![a-z])cam(?![a-z])",
     re.IGNORECASE,
 )
 # Parts that are not printed walls: bought steel springs, owned metal pulleys (names carry "_owned"), printed GT2

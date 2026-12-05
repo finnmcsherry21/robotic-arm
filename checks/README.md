@@ -13,7 +13,7 @@ If `step/` has no STEP files yet, the check passes and says there is nothing to 
 - **Parts colliding.** Two parts overlap by more than about 0.001 mm³. The report names both parts and the overlap. Move them apart in SolidWorks.
 - **Too tight for 3D printing.** The parts do not overlap, but the gap is under 0.15 mm. Printed parts that need to move should have at least that much clearance.
 - **Thin walls.** A printed part with a wall under 1.2 mm. The check samples points on the faces and measures inward. It can miss a thin spot that the sample points do not land on. On a very detailed part it only looks at the 400 largest faces. Bearings, pins, dowels, and rods are not checked for wall thickness.
-- **Expected press fits.** Bearings pressed into pockets, pins, dowels, and steel rods are supposed to touch. If a part name contains `bearing`, `608`, `6800`, `6705`, `688`, `MR` (for example MR105), `pin`, `dowel`, or `rod`, a touch or overlap with that part is listed as a press fit and does **not** fail the check. The word `pin` does not match `pinion`, so a gear pinion is still checked as a normal part.
+- **Expected press fits.** Bearings pressed into pockets, pins, dowels, and steel rods are supposed to touch. If a part name contains `bearing`, `608`, `6800`, `6705`, `688`, `MR` (for example MR105), `pin`, `dowel`, `rod`, `magnet`, or `cam` (a cam pressed on a motor shaft), a touch or overlap with that part is listed as a press fit and does **not** fail the check. The word `pin` does not match `pinion`, so a gear pinion is still checked as a normal part.
 
 Name the bought parts. A bearing called `Part1` looks like printed plastic, and a thin bearing race can then show up as a thin wall.
 

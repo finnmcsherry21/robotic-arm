@@ -178,7 +178,9 @@ def nema17(model="17HS16-2004S"):
     """Local frame: mounting face at z=0, body toward -z, shaft +z."""
     L = NEMA_L[model]; s = NEMA_W / 2
     body = box(-s, s, -s, s, -L, 0).edges("|Z").chamfer(3.0)
-    body = body.union(cylz(NEMA_BOSS[0] / 2, 0, NEMA_BOSS[1])).union(cylz(2.5, 0, NEMA_SHAFT[model]))
+    sh = NEMA_SHAFT[model]
+    shaft = cylz(2.5, 0, sh).cut(box(2.0, 3.0, -3.0, 3.0, sh - 15.0, sh + 1))       # CP6: 5 mm D shaft, 0.5 mm flat on the last 15 mm
+    body = body.union(cylz(NEMA_BOSS[0] / 2, 0, NEMA_BOSS[1])).union(shaft)
     return body
 
 def bearing(od, idd, w):

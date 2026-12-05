@@ -1,0 +1,224 @@
+{
+ "variant": "IC",
+ "params": {
+  "N": 21,
+  "R": 16.75,
+  "rp": 1.75,
+  "e": 0.5,
+  "clr": 0.16,
+  "OD": 41.0,
+  "foot": 42.3,
+  "foot_t": 4.0,
+  "boss": [
+   22.35,
+   2.2
+  ],
+  "mount_t": 7.7,
+  "neck_r": 18.8,
+  "ndisc": 4,
+  "phases": [
+   0.0,
+   180.0,
+   180.0,
+   0.0
+  ],
+  "t": 4.0,
+  "gap": 0.3,
+  "z_disc0": 4.4,
+  "cam_brg": [
+   10.0,
+   15.0,
+   4.0
+  ],
+  "seat_cam": 14.95,
+  "out_brg": [
+   30.0,
+   37.0,
+   4.0
+  ],
+  "seat_out": 37.05,
+  "pin_d": 3.0,
+  "pin_len": 25.0,
+  "pin_r": 11.0,
+  "n_pins": 8,
+  "pin_clr": 0.05,
+  "pin_press": 2.92,
+  "shaft": 5.0,
+  "shaft_flat": 4.5,
+  "cam_bore": 5.05,
+  "motor_hole": 31.0,
+  "m3_clr": 3.4,
+  "slot_r": 18.0,
+  "slot_w": 6.4,
+  "ins": [
+   4.0,
+   5.0
+  ],
+  "n_ins": 6,
+  "ins_r": 16.0
+ },
+ "ratio": 20,
+ "layout": {
+  "discs": [
+   [
+    4.4,
+    8.4
+   ],
+   [
+    8.7,
+    12.7
+   ],
+   [
+    13.0,
+    17.0
+   ],
+   [
+    17.299999999999997,
+    21.299999999999997
+   ]
+  ],
+  "brg": [
+   21.799999999999997,
+   25.799999999999997
+  ],
+  "housing_top": 25.799999999999997,
+  "flange": [
+   21.999999999999996,
+   32.55
+  ]
+ },
+ "profile": {
+  "lambda_": 0.6268656716417911,
+  "tip_radius": 1.028908305267221,
+  "undercut_margin": 1.0289084279997402,
+  "loop_free": true,
+  "cad_vs_analytic_max_mm": 0.0014997756955862627,
+  "seat_d": 14.950000000000003,
+  "pin_holes": 8,
+  "pin_hole_d": 4.100000000000012,
+  "pin_hole_r": 11.0,
+  "disc_wall_hole_to_root": 1.289999999999992,
+  "disc_wall_hole_to_seat": 1.4749999999999925,
+  "pass": true
+ },
+ "kinematics": {
+  "input_steps": 14400,
+  "output_turns": 1,
+  "ratio": 20,
+  "discs": {
+   "disc1": {
+    "min_lobe_gap": 0.15999624949309643,
+    "max_lobe_gap": 0.16000005185752464,
+    "min_pin_gap": 0.04999999999998239,
+    "max_pin_gap": 0.04999999999999327
+   },
+   "disc2": {
+    "min_lobe_gap": 0.15999624949309643,
+    "max_lobe_gap": 0.16000005185752375,
+    "min_pin_gap": 0.0499999999999825,
+    "max_pin_gap": 0.04999999999999333
+   },
+   "disc3": {
+    "min_lobe_gap": 0.15999624949309643,
+    "max_lobe_gap": 0.16000005185752375,
+    "min_pin_gap": 0.0499999999999825,
+    "max_pin_gap": 0.04999999999999333
+   },
+   "disc4": {
+    "min_lobe_gap": 0.15999624949309643,
+    "max_lobe_gap": 0.16000005185752464,
+    "min_pin_gap": 0.04999999999998239,
+    "max_pin_gap": 0.04999999999999327
+   }
+  },
+  "pass_": true
+ },
+ "capacity": {
+  "share": 1.2,
+  "p_allow_MPa": 84.0,
+  "T_lobe": 3.4728332110613365,
+  "T_pin_contact": 8.489456769956536,
+  "T_pin_bend": 5.381888521371544,
+  "T_rated": 3.4728332110613365,
+  "eta_grease": 0.6559297359115205,
+  "eta_dry": 0.529195164867586,
+  "lost_motion_arcmin_total": 142.42745530572313,
+  "lost_motion_lobes": 110.42073503971551,
+  "lost_motion_pins": 32.00672026600762,
+  "stiffness_Nm_per_arcmin": 0.09165545802830705
+ },
+ "clash": {
+  "real": [],
+  "press_fits": [
+   [
+    "ic_disc",
+    "Bearing",
+    4.7
+   ],
+   [
+    "ic_flange",
+    "Pin_3x",
+    2.7
+   ]
+  ],
+  "min_gap_printed": {
+   "ic_housing/ic_cam": 0.7615773105863912,
+   "ic_housing/ic_disc": 0.1599965771091657,
+   "ic_housing/ic_flange": 0.1999999999999993,
+   "ic_cam/ic_disc": 1.4826075003182722
+  },
+  "pass": true
+ },
+ "fits": {
+  "6700 in disc (grip, outer ring turns with disc)": {
+   "seat": 14.95,
+   "part": 15.0,
+   "fit": -0.05000000000000071
+  },
+  "6700 on cam (eccentric)": {
+   "seat": 10.0,
+   "part": 10.0,
+   "fit": 0.0,
+   "note": "line-to-line; PETG cam, coupon has no step: sand/ream if tight"
+  },
+  "6706 in housing (snug)": {
+   "seat": 37.05,
+   "part": 37.0,
+   "fit": 0.04999999999999716
+  },
+  "6706 on flange hub": {
+   "seat": 30.0,
+   "part": 30.0,
+   "fit": 0.0
+  },
+  "3 mm pin in flange (press)": {
+   "seat": 2.92,
+   "part": 3.0,
+   "fit": -0.08000000000000007,
+   "note": "coupon 2.88/2.92/2.96"
+  },
+  "3 mm pin in disc hole": {
+   "seat": 4.1,
+   "part": 4.0,
+   "fit": 0.1
+  },
+  "cam bore on 5 mm D shaft": {
+   "seat": 5.05,
+   "part": 5.0,
+   "fit": 0.04999999999999982,
+   "note": "coupon 5.00/5.05/5.10"
+  },
+  "motor boss pilot": {
+   "seat": 22.35,
+   "part": 22.0,
+   "fit": 0.3500000000000014
+  }
+ },
+ "envelope": {
+  "OD": 41.0,
+  "nema_square": 42.3,
+  "height_above_motor_face": 32.55,
+  "mass_g_printed": null
+ },
+ "pass": true
+}
