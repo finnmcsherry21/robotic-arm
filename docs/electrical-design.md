@@ -10,7 +10,7 @@ Related files:
 - Connector drawings, each labelled mating face or wire-entry side: `electrical/drawings/connectors.svg`
 - Schematic: `electrical/kicad/fm_arm.pdf` (ERC: 0 violations), netlist: `electrical/kicad/fm_arm.net`
 - Pin-to-pin harness: `electrical/harness/fm_harness.csv` (checked against the netlist by `electrical/tools/check_harness.py`)
-- Routing, service loops and travel limits: `docs/electrical-harness-routing.md`
+- Routing, service loops and travel limits: `docs/HARNESS_ROUTING.md`
 - Commissioning: `docs/commissioning.md`. Protocol: `docs/protocol.md`
 
 ## 1. Architecture (one paragraph per block)
@@ -88,76 +88,17 @@ Find it in one of two ways (commissioning step 7):
 Start at a low Vref (0.30 V) if unsure. That is at most 0.75 A even with R050 boards.
 Never turn the pot with a metal screwdriver touching other pins. Measure Vref from GND to the pot's metal top.
 
-## 3. Torque finding - the CP2 current factor is too optimistic (please read)
+## 3. Torque per joint (CP6)
 
-**What CP2 assumed.** In the sizing tables (`docs/calc/tables.md`, column `current_factor`), available torque =
-datasheet holding torque x (ITrip / rated current):
-- 17HS16-2004S (J1-J3): 1.2 / 2.0 = 0.60
-- 17HS13-1334S (J4-J5): 1.2 / 1.33 = 0.90
+Holding torque is rated with both phases at rated current, and the A4988 keeps the current *vector* at ITrip, so usable torque = holding torque x ITrip / (sqrt(2) x I_rated) (Oriental Motor holding-torque definition; Pololu/Allegro A4988 microstep table).
 
-**Why that is wrong by a factor of 1/sqrt(2) = 0.707.**
-- Stepper holding torque is rated with **rated current in both phases at once** ("2-phase excitation").
-  Oriental Motor's definition: "The holding torque (... 2-Phase: 2-Phase Excitation) is the maximum holding
-  power (torque) the stepping motor has when power (rated current) is being supplied but the motor is not
-  rotating". At rated current the current vector is therefore sqrt(2) x I_rated. StepperOnline's own drawing for
-  the 17HS16-2004S (`ref/17HS16-2004S-datasheet.png`) also states its ratings "FOR 2PHASE ENERGIZED" and
-  "FULL STEP 2 PHASE-Ex.".
-- The A4988 in microstep mode keeps the **vector** at ITrip. Pololu: "the magnitude of the current vector in
-  the stepper motor stays constant ... sqrt(I_COIL1^2 + I_COIL2^2) = I_MAX". At the 45° position each coil
-  gets only 70.71 % (Allegro Table 2).
-- So the correct factor is ITrip / (sqrt(2) x I_rated):
-  - 17HS16-2004S: 1.2 / (1.414 x 2.0) = **0.42** (CP2 used 0.60)
-  - 17HS13-1334S: 1.2 / (1.414 x 1.33) = **0.64** (CP2 used 0.90)
-- This assumes torque is proportional to current. That holds well below rated current. Oriental Motor's
-  handbook notes torque saturates **above** rated current, which does not apply here.
+| Joint | Motor | ITrip | Torque factor | Driver Tj (35 °C/W ASSUMED) |
+|---|---|---|---|---|
+| J1, J2 | 17HS16-2004S | 1.2 A | 0.42 | 87 °C |
+| J3 | 17HS16-2004S | 1.5 A | 0.53 | 113 °C (heat sink + base fan required) |
+| J4, J5 | 17HS08-1004S | 1.0 A | 0.71 | 73 °C |
 
-**Effect on the margins (table A, with the J2 spring, 2 lb at 454 mm, target 1.5).** All stepper margins
-multiply by 0.707. The sizing worker has since re-run its tables with the corrected factor
-(`docs/verification/stepper_current_recheck.md`, `docs/calc/current_fix.json`) and gets the same numbers:
-
-| joint | CP2 margin | corrected at 1.20 A | at 1.30 A | at 1.40 A | at 1.50 A | ITrip that restores CP2 |
-|---|---|---|---|---|---|---|
-| J1 | 1.61 | **1.14** | 1.23 | 1.33 | 1.42 | 1.70 A pk |
-| J2 | 1.80 | **1.27** | 1.38 | 1.49 | 1.59 | 1.70 A pk |
-| J3 | 1.56 | **1.10** | 1.19 | 1.28 | 1.38 | 1.70 A pk |
-| J4 | 1.60 | **1.13** | 1.23 | 1.32 | 1.42 | 1.69 A pk |
-| J5 | 2.40 | **1.70** | 1.84 | 1.98 | 2.13 | 1.69 A pk |
-
-(`electrical/calc/elec_checks.md` §2 has the same table. It can differ by ±0.01 because of rounding.)
-
-**What current would restore the CP2 margins: ITrip = 1.2 x sqrt(2) = 1.70 A peak (1.20 A RMS per coil)**
-(Vref 1.36 V with R100, 0.92 V with R068, 0.68 V with R050).
-- For the motors, 1.20 A RMS is below both rated currents. But on the 17HS13 (J4/J5, 1.33 A rated) it is 0.81 x the
-  rated copper loss. The sizing worker flags that the J4/J5 motors would then get too hot for their PETG brackets.
-- The **drivers** would run 2.05-2.69 W each. At the CP2 assumption of 35 °C/W (heat sink + fan, **ASSUMED**) and
-  40 °C inside the base, that gives Tj ≈ 112-134 °C, against TJ(max) 150 °C and shutdown at 165 °C.
-  Too little margin for an unmeasured thermal resistance.
-- **Not recommended.**
-
-**Driver temperature per current** (max Rds(on), 35 °C/W assumed):
-
-| ITrip | Tj |
-|---|---|
-| 1.20 A | 87 °C |
-| 1.30 A | 95 °C |
-| 1.40 A | 104 °C |
-| 1.50 A | 113 °C |
-| 1.70 A | 134 °C |
-
-**The sizing worker's recommendation** (`stepper_current_recheck.md`, not yet applied, Finn decides):
-- J1-J3 at **1.30 A** (Vref 1.04 V with R100), J4/J5 stay at 1.20 A.
-- Plus mechanical changes using belts Finn already owns:
-  - J1 acceleration 30 → 15 °/s² (firmware config, generated from `cad/fm_params.py`);
-  - J2 pulley 110T, J3 80T, J4 60T, which lowers top speeds.
-- Resulting margins: J1 1.51, J2 1.52, J3 1.58, J4 1.68, J5 1.70.
-
-Electrically this is fine:
-- Tj ≈ 95 °C on J1-J3.
-- VMOT current rises slightly.
-- The firmware needs no change beyond regenerating `joint_config.h` from the CAD parameters
-  (`software/tools/gen_joint_config.py`). Speeds, ratios and accelerations come from there.
-- If Finn picks it, the Vref table in commissioning step 7 needs the 1.30 A column for J1-J3, and the
-  `fmarm diag current` printout should show it.
+Margins at 0.5 lb and 460 mm (20:1 inline cycloids, greased / dry): J2 1.75 / 1.40, J3 1.51 / 1.19, J4 1.67 / 1.36, J5 3.0 / 2.5 (`cad/fm_dynamics.py`). J3 at 1.5 A gives 3.44 N·m at stall, just under the 3.47 N·m lobe rating.
 
 ## 4. Voltage drop (peak load, worst-case PSU tolerance)
 
@@ -288,9 +229,7 @@ What happens:
   - raises ESTOP;
   - sends `@A,0,ESTOP` to the Mega up to 10 times (every 200 ms).
 - The Mega also sees VMOT < 16 V and disables the drivers.
-- **The arm is then unpowered.** CP2's power-off table (`docs/calc/tables.md`) says J2-J5 hold the *empty* arm on
-  detent torque, but **not** with the 0.9 kg payload. So with a load in the gripper, an E-stop lets the arm sag or
-  drop. Keep clear, and keep a hand under heavy loads during tests.
+- **The arm is then unpowered.** The 20:1 cycloids are not self-locking, so expect the arm to sag or drop on E-stop, more with a payload (J2's springs carry most of the empty upper arm). Not measured yet: keep clear, and keep a hand under the gripper during the first tests.
 - Recovery: twist the mushroom to release it, then `fmarm power on` (box RESET + POWER,ON + arm RESET) and `fmarm enable`.
 
 **Power loss (wall unplugged or brick fails).**
@@ -349,7 +288,7 @@ These are listed in `docs/commissioning.md` with the step that settles each one:
 - Oriental Motor, holding torque definition (2-phase excitation, rated current): https://www.orientalmotor.com/products/pdfs/C_VEXTA/StIntro.pdf
 - Oriental Motor stepper handbook (torque saturation above rated current): https://www.orientalmotor.eu/system/files/document/products/ome_stepper-handbook_en.pdf
 - StepperOnline 17HS16-2004S (2 A, 0.45 N*m, 1.10 ohm, "2 phase energized"): https://www.omc-stepperonline.com/nema-17-bipolar-45ncm-64oz-in-2a-42x42x40mm-4-wires-w-1m-cable-connector-17hs16-2004s1 (datasheet https://files.omc-stepperonline.com/17HS16-2004S1_Full_Datasheet.pdf)
-- StepperOnline 17HS13-1334S (1.33 A, 0.22 N*m, 2.1 ohm): https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-22ncm-31oz-in-1-33a-2-8v-42x42x34mm-4-wires-17hs13-1334s
+- StepperOnline 17HS08-1004S (1.0 A, 0.13-0.16 N*m, 3.5 ohm): https://www.omc-stepperonline.com/nema-17-bipolar-1-8deg-13ncm-18-4oz-in-1a-3-5v-42x42x20mm-4-wires-17hs08-1004s
 - AS5600: https://files.seeedstudio.com/wiki/Grove-12-bit-Magnetic-Rotary-Position-Sensor-AS5600/res/Magnetic%20Rotary%20Position%20Sensor%20AS5600%20Datasheet.pdf
 - TCA9548A: https://www.ti.com/lit/ds/symlink/tca9548a.pdf
 - ULN2003A: https://www.ti.com/lit/ds/symlink/uln2003a.pdf

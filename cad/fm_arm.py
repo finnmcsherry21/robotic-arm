@@ -156,7 +156,7 @@ def act_cover(model, bay=False):
             c = c.union(cylz(3.2, z0, z1, x, y).intersect(_rsq(ho, 4.0 + COVER_WALL, z0, z1))).cut(cylz(M3_TAP / 2, z0 - 0.1, z0 + 8.0, x, y))
         hx, hy = LM2596[3]
         for (sx, sy) in ((1, 1), (-1, -1)):                                 # module standoffs hang from the end wall
-            c = c.union(cylz(3.0, z1 - 4.0, z1 + 0.01, sx * hx, sy * hy)).cut(cylz(M3_TAP / 2, z1 - 4.1, z1 + 1.5, sx * hx, sy * hy))
+            c = c.union(cylz(3.0, z1 - 4.0, z1 + 0.01, sx * hx, sy * hy)).cut(cylz(M3_TAP / 2, z1 - 4.1, z1 + COVER_END + 0.1, sx * hx, sy * hy))   # pilot runs through the end wall (no 0.5 skin)
         c = c.cut(box(-5, 5, -ho - 1, -hi + 0.5, z1 - 6.0, z1).edges("|Y").fillet(2.4))   # lead notch: 24 V in, 6 V out to the wrist
         c = c.cut(cylz(3.0, z1 - 0.1, z1 + COVER_END + 0.1, 0, -hi + 6.0))   # leads pass the end wall to the motor side
         return c.cut(fm_text_cover(z0)) if False else c
@@ -166,12 +166,12 @@ def act_cover(model, bay=False):
         ear = ear.union(cq.Workplane("XY").add(cq.Solid.makeCone(0.01, 3.6, 3.6, cq.Vector(x, y, zt - 12.6))))   # 45 deg underside: no overhang
         c = c.union(ear).cut(cylz(INS_M3[0] / 2, zt - INS_M3[1], zt + 0.1, x, y)).cut(cylz(M3_CLR / 2, zt - 9.0, zt, x, y))   # M3x6 insert (owned)
     c = c.cut(_rsq(hi, 4.0, zb, zt + 1))                                     # ears must not reach inside
-    notch = box(-6, 6, hi - 1, ho + 1, zt - 7, zt + 1).edges("|Y").fillet(2.9)
+    notch = box(-6, 6, hi - 1, ho + 1, zt - 7, zt + 4).edges("|Y").fillet(2.9)       # top +4: its upper fillets sit above the rim (no 1.17 sliver)
     c = c.cut(notch)
     c = c.cut(fm_text_cover(zb - COVER_END))                                # FM engraved 0.6 deep in the end face
     return c
 def fm_text_cover(z):
-    t = cq.Workplane("XY").workplane(offset=z - 0.01).text("FM", 12, 0.61, combine=False, halign="center", valign="center", kind="bold")
+    t = cq.Workplane("XY").workplane(offset=z - 0.01).text("FM", 22, 0.61, combine=False, halign="center", valign="center", kind="bold")   # 22 mm: ribs between the letter grooves >= 1.2 (repo wall rule)
     return t.mirror("YZ")                                                   # reads correctly from outside (the end faces -z)
 part("act_cover_17HS16", "printed", "PLA", "orange actuator cover, J2/J3 (2x M3x6 inserts; M3x12 from the cheek)")(lambda: act_cover("17HS16-2004S"))
 part("act_cover_17HS08", "printed", "PLA", "orange actuator cover, J5 (2x M3x6 inserts; M3x12 from the cheek)")(lambda: act_cover("17HS08-1004S"))
@@ -400,6 +400,7 @@ def turret_cheek_idle():
     c = cyly(30, y0, y1, 0, J2_DZ).union(box(-30, 30, y0, y1, 46.2, J2_DZ))
     c = c.cut(cyly(SEAT_6802 / 2, y0 - 1, y1 + 1, 0, J2_DZ))
     c = c.cut(cyly(3.5, y0 - 1, y1 + 1, ACT["ins_r"], J2_DZ))                 # hub-screw access hole
+    c = c.cut(box(SEAT_6802 / 2 - 1.0, ACT["ins_r"], y0 - 1, y1 + 1, J2_DZ - 3.5, J2_DZ + 3.5))   # joined to the seat (was a 0.47 mm wall)
     for (x, y) in J2_IDLE_FEET:
         c = c.cut(cylz(INS_M3x10[0] / 2, 46.2 - 0.01, 46.2 + INS_M3x10[1], x, y))   # M3x10 inserts in the bottom edge
     # encoder bracket over the axis (top half only: the spring crank swings through the lower half)
@@ -497,6 +498,7 @@ def upper_arm():
     arm = arm.union(cyly(30, yi0, yi1, 0, A2)).union(box(-22, 22, yi0, yi1, 100, A2)).union(box(-22, 22, yi1 - 0.01, -21.9, 100, 140))
     arm = arm.cut(cyly(SEAT_6802 / 2, yi0 - 1, yi1 + 1, 0, A2))
     arm = arm.cut(cyly(3.5, yi0 - 1, yi1 + 1, ACT["ins_r"], A2))               # J3 hub-screw access hole
+    arm = arm.cut(box(SEAT_6802 / 2 - 1.0, ACT["ins_r"], yi0 - 1, yi1 + 1, A2 - 3.5, A2 + 3.5))   # joined to the seat (was a 0.47 mm wall)
     yb1 = cheek_face("J3")                        # 0.2 mm short of the J3 drive cheek (screwed on)
     arm = arm.union(box(-22, 22, 21.9, yb1, 96, 132.5))
     for (x, y) in CHEEK_LINK_SCREWS["J3"]:                                    # CP5: M3x10 inserts for the J3 drive cheek screws
@@ -736,8 +738,8 @@ def stadium_panel(x0, t, yc, zc, w, h, chamfer=0.8):
 # +x wall above the side shell. All slot edges rounded (r 3), so no sharp edge on the cable; bend radius set by the routing
 # (docs/HARNESS_ROUTING.md: >= 25 mm on the motor leads, 60 mm service loop at each joint).
 WIRE_SLOTS = {
-    "upper_arm": dict(hub=(-1, 30.0, 34.5), top=(22.0, 132.0, 139.0, 2.0, 127.0)),   # hub hole toward -x; exit +x wall z 132-139
-    "forearm":   dict(hub=(+1, 30.0, 34.5), top=(21.0, 65.0, 72.5, 2.0, 71.0)),      # hub hole toward +x (the upper arm's exit side)
+    "upper_arm": dict(hub=(-1, 30.0, 34.5), top=(22.0, 131.0, 138.0, 2.0, 127.0)),   # hub hole toward -x; exit +x wall z 131-138 (2 mm under the beam top)
+    "forearm":   dict(hub=(+1, 30.0, 34.5), top=(21.0, 66.5, 73.0, 2.0, 71.0)),   # z 66.5: 2.25 mm over the z 63 shell pilot      # hub hole toward +x (the upper arm's exit side)
 }
 def wire_channel(part_, name):
     w = WIRE_SLOTS[name]

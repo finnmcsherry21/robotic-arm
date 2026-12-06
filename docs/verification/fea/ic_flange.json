@@ -1,0 +1,116 @@
+{
+ "part": "ic_flange",
+ "material": "PETG",
+ "profile": "STRONG",
+ "orientation": "flip",
+ "nel": 84633,
+ "fixed": [
+  [
+   "hub screws (inserts)",
+   1397
+  ],
+  [
+   "outer face on the link",
+   3182
+  ],
+  [
+   "hub in the housing bore (radial)",
+   418
+  ]
+ ],
+ "cases": {
+  "LC1": {
+   "part": "ic_flange",
+   "material": "PETG",
+   "profile": "STRONG",
+   "orient": "flip",
+   "ndof": 393504,
+   "nel": 84633,
+   "iters": 273,
+   "relres": 9.03646200064491e-09,
+   "seconds": 278.94154596328735,
+   "max_disp_mm": 0.18492854659099067,
+   "vm_max_MPa": 26.20382609908471,
+   "vm_p99_MPa": 10.751199178339617,
+   "fi_max": 0.7100697834275815,
+   "fi_raw_max": 0.7100697834275815,
+   "layer_index_max": 0.7100697834275815,
+   "szz_max_MPa": 18.089711067861586,
+   "SF": 1.408312286114887,
+   "SF_raw": 1.408312286114887,
+   "SF_mode": "layers",
+   "at_mm": [
+    9.1,
+    7.0,
+    22.3
+   ],
+   "vm_true_max_MPa": 26.20382609908471,
+   "steel_vm_max_MPa": 292.897272741306,
+   "note": "LC1: output 2.74 N m, one pin carries 48 N at the far disc (z 4.4-8.4)",
+   "loads": [
+    {
+     "kind": "bearing",
+     "n": 225,
+     "F": [
+      -33.63600771951274,
+      33.63600771951275,
+      0.0
+     ],
+     "p0": 4.972538288040593,
+     "resultant": [
+      -33.63490281822445,
+      33.63711262080105,
+      0.114599635671491
+     ]
+    }
+   ]
+  },
+  "LC2": {
+   "part": "ic_flange",
+   "material": "PETG",
+   "profile": "STRONG",
+   "orient": "flip",
+   "ndof": 393504,
+   "nel": 84633,
+   "iters": 273,
+   "relres": 9.05182425299945e-09,
+   "seconds": 151.15794205665588,
+   "max_disp_mm": 0.22323896241736924,
+   "vm_max_MPa": 31.632298298427195,
+   "vm_p99_MPa": 12.97845353533985,
+   "fi_max": 0.8571702131256206,
+   "fi_raw_max": 0.8571702131256206,
+   "layer_index_max": 0.8571702131256206,
+   "szz_max_MPa": 21.83723607638031,
+   "SF": 1.1666294333228857,
+   "SF_raw": 1.1666294333228857,
+   "SF_mode": "layers",
+   "at_mm": [
+    9.1,
+    7.0,
+    22.3
+   ],
+   "vm_true_max_MPa": 31.632298298427195,
+   "steel_vm_max_MPa": 353.57485075509965,
+   "note": "LC2: output 3.54 N m, one pin carries 57 N at the far disc (z 4.4-8.4)",
+   "loads": [
+    {
+     "kind": "bearing",
+     "n": 225,
+     "F": [
+      -40.6041555049378,
+      40.60415550493781,
+      0.0
+     ],
+     "p0": 6.002665940189119,
+     "resultant": [
+      -40.602821708605546,
+      40.605489301270055,
+      0.13834047923930745
+     ]
+    }
+   ]
+  }
+ },
+ "seconds": 605.3773951530457
+}

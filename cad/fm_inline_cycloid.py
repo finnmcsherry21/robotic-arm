@@ -25,7 +25,7 @@ IC = dict(
     ndisc=4, phases=(0.0, 180.0, 180.0, 0.0), t=4.0, gap=0.3, z_disc0=4.4,   # 4 discs a-b-b-a (balanced, no rocking couple); one disc part
     cam_brg=(10.0, 15.0, 4.0), seat_cam=14.95,         # 6700ZZ, grip seat in the disc (outer ring turns with the disc)
     out_brg=(30.0, 37.0, 4.0), seat_out=37.05,         # output support zone 30 x 37 x 4 (6706 envelope)
-    plain=True, bush_d=30.3,                           # CP6 cost cut: flange hub (PETG) runs in a 30.3 printed bore, greased (0.15 gap).
+    plain=True, bush_d=30.5,                           # CP6 cost cut: flange hub (PETG) runs in a 30.5 printed bore, greased (0.25 gap; FDM bores print ~0.1 small).
                                                        # plain=False: drop-in 6706 in a 37.05 seat (+$16.14 for 4), same flange
     pin_d=3.0, pin_len=25.0, pin_r=11.0, n_pins=8, pin_clr=0.05, pin_press=2.92,
     shaft=5.0, shaft_flat=4.5, cam_bore=5.05,

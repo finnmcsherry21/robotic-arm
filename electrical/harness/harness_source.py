@@ -6,7 +6,7 @@ Then: python electrical/tools/check_harness.py      -> compares it with the KiCa
 Each row is one conductor (or one connection that is not a wire: plug mating, PCB trace,
 breadboard contact, solder bridge). Endpoints use the schematic reference + pin number.
 Refs starting with SP are solder splices (only in the harness). Columns are documented in
-docs/electrical-harness-routing.md.
+docs/HARNESS_ROUTING.md.
 """
 import csv
 import pathlib

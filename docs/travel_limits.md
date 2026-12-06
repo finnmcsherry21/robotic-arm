@@ -4,7 +4,7 @@ How these were found: cad/fm_limits.py turns one joint at a time (others at zero
 
 | Joint | Software limit (deg) | First contact (deg) and what touches | CP2 plan | Change |
 |---|---|---|---|---|
-| J1 base | -150 / +150 | none up to ±175 | ±150 | kept at ±150, set by the cable twist in the post (electrical-harness-routing.md §4) |
+| J1 base | -150 / +150 | none up to ±175 | ±150 | kept at ±150, set by the cable twist in the post (HARNESS_ROUTING.md §4) |
 | J2 shoulder | -80 / +110 | -90: J3 drive cheek on the turret deck; +117.5: upper arm on the boss ring | ±100 | can't lean back past 80° (the longer deck carries the spring anchor) |
 | J3 elbow | -110 / +110 | ±117.5: forearm on the upper arm | ±130 | -20° each way |
 | J4 wrist pitch | -70 / +85 | +95 / -80: wrist frame (J5 encoder bracket / J4 plate) on the forearm beam end | ±115 | biggest loss; see note |
@@ -20,4 +20,4 @@ Notes:
 - J4 -70/+85 and J5 -95/+70 are smaller than CP2's ±115/±90. Widening J4 needs the forearm beam end and the J5 encoder bracket reshaped; that wasn't done in CP3.
 - The firmware's joint table (electrical work: firmware/fm_mega/joint_config.h) is generated from cad/fm_params.py LIMITS and must be regenerated with these values.
 - SolidWorks limit mates can only hold the larger magnitude (unsigned angle), so they allow ±max; the firmware enforces the real asymmetric limits.
-- The service loops in electrical-harness-routing.md were sized for the older, wider ranges, so they are on the safe side.
+- The service loops in HARNESS_ROUTING.md were sized for the older, wider ranges, so they are on the safe side.

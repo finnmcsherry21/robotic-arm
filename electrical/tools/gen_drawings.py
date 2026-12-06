@@ -131,7 +131,7 @@ def wiring_diagram():
     wire(ax, [(110, 26), (153, 26), (153, 48), (150, 48)], C["SIG"], "W6 D44 / D45 servo signals", lpos=0.3)
     wire(ax, [(110, 28), (154, 28), (154, 73), (150, 73)], C["SIG"], "W6 Y-/Z- limit loops", lpos=0.6, dy=-2)
     wire(ax, [(132, 48), (135, 48)], C["5V"], "6 V")
-    ax.text(142, 12, "All Cat6 offcuts: 24 AWG stranded.\nSplices: solder, stagger, tape (no heat gun).\nService loops: docs/electrical-harness-routing.md",
+    ax.text(142, 12, "All Cat6 offcuts: 24 AWG stranded.\nSplices: solder, stagger, tape (no heat gun).\nService loops: docs/HARNESS_ROUTING.md",
             fontsize=7, ha="center", bbox=dict(fc="#eef", ec="grey"))
     handles = [plt.Line2D([], [], color=v, lw=2, label=k) for k, v in
                {"+24 V (always on)": C["24"], "VMOT_SW (switched by E-stop relay)": C["VM"], "GND": C["GND"], "logic signal": C["SIG"],

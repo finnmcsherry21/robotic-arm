@@ -73,8 +73,8 @@ Safety rules for every step:
 | 3.8 | CNC shield header order and endstops | beep from each motor-header pin to the A4988 socket pins 2B/2A/1A/1B; from Z- endstop S pin to Mega D11; X- to D9, Y- to D10 | matches the drawing; Z- beeps to D11 | |
 | 3.9 | AS5600 modules: pull-ups and VDD jumper | ohms from VCC to SDA and VCC to SCL on each module; look for the 3.3 V jumper/pad on the module | 2-10k = on-board pull-ups present, **do not** fit R20-R29. Open = fit 4.7k pull-ups. 3V3 jumper: module set for 3.3 V operation (VDD3V3 tied to VDD5V, per AS5600 datasheet) | |
 | 3.10 | Lever connector port counts | count the ports on each lever | WL1/WL3/WL7/WL8 = 3 ports (1:2), WL2 = 4 (1:3), WL4/WL5 = 5 (1:4), WL6 = 6 (1:5, port 6 spare). If a lever has fewer ports than assumed (1:N = N+1 ports), tell the designer: the harness changes | |
-| 3.11 | Motor coils (each motor, at its plug) | ohms pin 1-2 and pin 3-4; pin 1 to pin 3; any pin to the motor case | J1-J3: 1.0-1.3 ohm per pair (1.10 ±10 % + leads). J4-J5 at the shield/proto end of W3: 2.1-2.6 ohm (2.1 + 0.19 extension). No beep 1-3, no beep to the case | |
-| 3.12 | Limit loops | `X-`, `Y-`, `Z-` endstop S to GND with the switches released | beeps (two NC in series); press either switch: opens | |
+| 3.11 | Motor coils (each motor, at its plug) | ohms pin 1-2 and pin 3-4; pin 1 to pin 3; any pin to the motor case | J1-J3: 1.0-1.3 ohm per pair (1.10 ±10 % + leads). J4-J5 (17HS08-1004S) at the shield/proto end of W3: 3.3-4.1 ohm (3.5 ±10 % + 0.19 extension). No beep 1-3, no beep to the case | |
+| 3.12 | Limit loops | `X-`, `Y-`, `Z-` endstop S to GND with the switches released | X- (J1) beeps through its two NC switches; press either: opens. Y- (J2) and Z- (J3) have no switches in CP6: fit a wire jumper on each, and both beep | |
 
 ## 4. Unpowered resistance between rails (catches shorts and swapped wires)
 
