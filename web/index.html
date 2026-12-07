@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f4f1" />
+  <title>FM-6 arm</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff4d1c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='white'%3EFM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-mode="sim">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">FM</div>
+      <div>
+        <div class="name">FM-6</div>
+        <div class="sub">Desktop arm</div>
+      </div>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="dot" id="dot"></span>
+      <span id="statusText">Simulation</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn orange" id="enableBtn" hidden>Enable</button>
+      <button type="button" class="btn" id="disableBtn" hidden>Motors off</button>
+      <button type="button" class="btn primary" id="connectBtn">Connect</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage">
+      <div id="viewport"></div>
+      <div class="hud" id="hud">
+        <div><span>X</span><b id="tx">0</b><i>mm</i></div>
+        <div><span>Y</span><b id="ty">0</b><i>mm</i></div>
+        <div><span>Z</span><b id="tz">624</b><i>mm</i></div>
+      </div>
+      <p class="drag-hint" id="dragHint">Drag to look around</p>
+      <p class="note" id="note" hidden></p>
+      <button type="button" class="view-reset" id="viewReset">Reset view</button>
+    </section>
+
+    <aside>
+      <div class="estop-wrap">
+        <button type="button" class="estop" id="estop">E-STOP</button>
+        <button type="button" class="btn reset" id="resetBtn" hidden>Reset</button>
+        <p class="banner" id="banner" hidden></p>
+      </div>
+
+      <section>
+        <h2>Joints</h2>
+        <div id="joints"></div>
+      </section>
+
+      <section>
+        <h2>Gripper</h2>
+        <div class="grip-row">
+          <button type="button" class="btn" id="gripClose">Close</button>
+          <div class="slider-grow">
+            <input type="range" id="grip" min="10" max="90" step="1" value="36" aria-label="Gripper opening" />
+          </div>
+          <button type="button" class="btn" id="gripOpen">Open</button>
+          <input type="number" id="gripNum" min="10" max="90" step="1" value="36" aria-label="Gripper opening in millimetres" />
+        </div>
+        <p class="fine">Opening between the pads, 10 to 90 mm.</p>
+      </section>
+
+      <section>
+        <h2>Motion</h2>
+        <div class="pair">
+          <label>Speed <b id="speedLabel">70%</b>
+            <input type="range" id="speed" min="10" max="100" step="5" value="70" />
+          </label>
+          <label>Accel <b id="accelLabel">80%</b>
+            <input type="range" id="accel" min="10" max="100" step="5" value="80" />
+          </label>
+        </div>
+        <p class="fine">100% is the arm’s top speed.</p>
+        <div class="row">
+          <button type="button" class="btn" id="homeBtn">Home</button>
+          <button type="button" class="btn" id="readyBtn">Ready</button>
+        </div>
+        <p class="fine">Home stands the arm straight up. Ready reaches out in front.</p>
+      </section>
+
+      <section>
+        <h2>Move the gripper</h2>
+        <div class="steps" id="steps">
+          <label><input type="radio" name="step" value="1" />1 mm</label>
+          <label><input type="radio" name="step" value="5" />5</label>
+          <label><input type="radio" name="step" value="10" checked />10</label>
+          <label><input type="radio" name="step" value="25" />25</label>
+        </div>
+        <div class="jog">
+          <button type="button" data-dx="0" data-dy="0" data-dz="1">Up</button>
+          <button type="button" data-dx="0" data-dy="1" data-dz="0">Left</button>
+          <button type="button" data-dx="1" data-dy="0" data-dz="0">Forward</button>
+          <button type="button" data-dx="0" data-dy="-1" data-dz="0">Right</button>
+          <button type="button" data-dx="-1" data-dy="0" data-dz="0">Back</button>
+          <button type="button" data-dx="0" data-dy="0" data-dz="-1">Down</button>
+        </div>
+        <p class="fine">From the middle of the base. Forward is the orange FM mark. Straight up, it cannot climb higher.</p>
+      </section>
+
+      <section>
+        <h2>Poses</h2>
+        <div class="row">
+          <input type="text" id="poseName" maxlength="32" placeholder="Name this pose" aria-label="Pose name" />
+          <button type="button" class="btn" id="savePose">Save</button>
+        </div>
+        <ul id="poseList" class="poses"></ul>
+        <div class="row">
+          <button type="button" class="btn primary" id="playBtn">Play</button>
+          <button type="button" class="btn" id="stopPlay" hidden>Stop</button>
+          <button type="button" class="btn" id="downloadBtn">Download</button>
+          <label class="btn file">Load
+            <input type="file" id="loadFile" accept="application/json,.json" hidden />
+          </label>
+        </div>
+        <p class="fine">Saved in this browser. Download keeps a copy you can load later.</p>
+        <button type="button" class="text-btn" id="zeroBtn" hidden>Arm is straight up</button>
+        <p class="fine" id="zeroHint" hidden>Motors off, arm standing straight. This sets zero.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="log">
+    <div class="log-bar">
+      <span>Link</span>
+      <span class="log-hint">Space bar stops the arm</span>
+      <button type="button" class="text-btn light" id="clearLog">Clear</button>
+    </div>
+    <pre id="log"></pre>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

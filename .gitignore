@@ -1,5 +1,1 @@
-__pycache__/
-*.pyc
-.venv/
-venv/
-software/fmarm.egg-info/
+.DS_Store
